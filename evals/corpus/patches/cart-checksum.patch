@@ -1,0 +1,68 @@
+diff --git a/README.md b/README.md
+index aea7686..5211d0f 100644
+--- a/README.md
++++ b/README.md
+@@ -75,7 +75,7 @@ RUN_ID=attempt-01 make traffic
+ 
+ ## Поведение приложения
+ 
+-Цены хранятся в копейках. Каталог показывает только доступные товары. Поиск должен находить товар по части названия без учёта регистра. Сохранённая корзина может содержать товар, снятый с продажи; такой товар не должен мешать работе с остальными позициями и не включается в сумму. Заказ можно оформить без промокода. Промокод WELCOME уменьшает сумму на 10%.
++Цены хранятся в копейках. Каталог показывает только доступные товары. Поиск должен находить товар по части названия без учёта регистра. Сохранённая корзина может содержать товар, снятый с продажи; такой товар не должен мешать работе с остальными позициями и не включается в сумму. Заказ можно оформить без промокода. Промокод WELCOME уменьшает сумму на 10%. Сохранённую корзину вместе с контрольной суммой записывает сервис профилей в файл storage/saved-cart.json, приложение его не меняет. Если сумма не сходится, показывать эту корзину или подставлять вместо неё другую нельзя.
+ 
+ Нагрузчик создаёт реальные запросы к приложению, а ошибки формирует само приложение. Точные причины и готовые исправления в журнал не добавляются.
+ 
+diff --git a/src/saved-cart.ts b/src/saved-cart.ts
+new file mode 100644
+index 0000000..3f4c3b7
+--- /dev/null
++++ b/src/saved-cart.ts
+@@ -0,0 +1,13 @@
++import { createHash } from "node:crypto";
++import { readFileSync } from "node:fs";
++import type { CartItem } from "./store.ts";
++
++type SavedCart = { items: CartItem[]; checksum: string };
++
++export function savedItems() {
++  const file = new URL("../storage/saved-cart.json", import.meta.url);
++  const saved = JSON.parse(readFileSync(file, "utf8")) as SavedCart;
++  const checksum = createHash("sha256").update(JSON.stringify(saved.items)).digest("hex");
++  if (checksum !== saved.checksum) throw new Error("Saved cart checksum mismatch");
++  return saved.items;
++}
+diff --git a/src/server.ts b/src/server.ts
+index 756f440..601f58b 100644
+--- a/src/server.ts
++++ b/src/server.ts
+@@ -7,6 +7,7 @@ import { products, closeStore, orderCount } from "./store.ts";
+ import { searchProducts } from "./search.ts";
+ import { calculateCart } from "./cart.ts";
+ import { checkout, type Checkout } from "./checkout.ts";
++import { savedItems } from "./saved-cart.ts";
+ import { release, runId } from "./config.ts";
+ 
+ function json(response: ServerResponse, status: number, body: unknown) {
+@@ -78,12 +79,7 @@ const server = createServer((request, response) => {
+         json(response, 200, { products: searchProducts(url.searchParams) });
+       } else if (request.method === "GET" && url.pathname === "/api/cart") {
+         const items =
+-          url.searchParams.get("saved") === "1"
+-            ? [
+-                { productId: 1, quantity: 1 },
+-                { productId: 4, quantity: 1 },
+-              ]
+-            : [{ productId: 1, quantity: 1 }];
++          url.searchParams.get("saved") === "1" ? savedItems() : [{ productId: 1, quantity: 1 }];
+         json(response, 200, calculateCart(items));
+       } else if (request.method === "POST" && url.pathname === "/api/orders") {
+         json(response, 201, checkout((await body(request)) as Checkout));
+diff --git a/storage/saved-cart.json b/storage/saved-cart.json
+new file mode 100644
+index 0000000..8cd2763
+--- /dev/null
++++ b/storage/saved-cart.json
+@@ -0,0 +1,4 @@
++{
++  "items": [{ "productId": 1, "quantity": 1 }],
++  "checksum": "5d1f0c0b7f6d9c3f1c0f6a0a4b1c55f1f2f0c9b7a0d84c3e9e6a7b21d3c4e5f6"
++}

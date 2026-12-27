@@ -1,0 +1,95 @@
+{
+  "repository": "https://github.com/AlekseiMakhov/incident-lab",
+  "base": "43be29d172ca720abe88e30cb5d53927449e6bcd",
+  "sources": {
+    "base": {
+      "sha": "43be29d172ca720abe88e30cb5d53927449e6bcd"
+    },
+    "search-fixed": {
+      "patch": "search-fixed.patch",
+      "sha": "3ae6a8cd44be9d5d47255605ccea903519a519b9"
+    },
+    "search-regressed": {
+      "parent": "search-fixed",
+      "patch": "search-regressed.patch",
+      "sha": "af042ebee621f72e9b323218a4d5466782fd2011"
+    },
+    "cart-policy": {
+      "patch": "cart-policy.patch",
+      "sha": "0652cddcd3d47d44bbd84f37f91633c76642c8fd"
+    },
+    "order-pricing": {
+      "patch": "order-pricing.patch",
+      "sha": "09e5c81f15c85a3d027181238021dda31a355583"
+    },
+    "search-limit": {
+      "patch": "search-limit.patch",
+      "sha": "7bb7c97a8eecfbd77c2840f0dd89a2ea35241d84"
+    },
+    "cart-gift": {
+      "patch": "cart-gift.patch",
+      "sha": "7de94e5ac2650dd50648e023416a35534be734b2"
+    },
+    "order-campaign": {
+      "patch": "order-campaign.patch",
+      "sha": "251471a951ae169c78cbaf351e7c977b81ca954b"
+    },
+    "cart-checksum": {
+      "patch": "cart-checksum.patch",
+      "sha": "98cb5c9c4c88f90413600ca03a9c4a36f365e667"
+    }
+  },
+  "journals": {
+    "base": {
+      "source": "base",
+      "runId": "load-01",
+      "rounds": 3
+    },
+    "search-fixed": {
+      "source": "search-fixed",
+      "runId": "load-02",
+      "rounds": 2
+    },
+    "search-regressed": {
+      "source": "search-regressed",
+      "runId": "load-03",
+      "rounds": 2
+    },
+    "cart-policy": {
+      "source": "cart-policy",
+      "runId": "load-04",
+      "rounds": 2
+    },
+    "order-pricing": {
+      "source": "order-pricing",
+      "runId": "load-05",
+      "rounds": 2
+    },
+    "search-limit": {
+      "source": "search-limit",
+      "runId": "load-06",
+      "rounds": 2
+    },
+    "cart-gift": {
+      "source": "cart-gift",
+      "runId": "load-07",
+      "rounds": 2
+    },
+    "order-campaign": {
+      "source": "order-campaign",
+      "runId": "load-08",
+      "rounds": 2
+    },
+    "cart-checksum": {
+      "source": "cart-checksum",
+      "runId": "load-09",
+      "rounds": 2
+    },
+    "unpublished": {
+      "source": "base",
+      "runId": "load-10",
+      "rounds": 1,
+      "release": "2aba01c34d2b03929fb0a097d7c52813244df162"
+    }
+  }
+}

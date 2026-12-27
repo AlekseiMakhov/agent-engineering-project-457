@@ -1,0 +1,11 @@
+diff --git a/src/campaigns.ts b/src/campaigns.ts
+index 3d94dc3..547c04a 100644
+--- a/src/campaigns.ts
++++ b/src/campaigns.ts
+@@ -5,5 +5,5 @@ const campaigns = [
+ 
+ export function campaignPercent(code = "") {
+   const wanted = code.trim().toUpperCase();
+-  return campaigns.find((campaign) => campaign.code === wanted)!.percent;
++  return campaigns.find((campaign) => campaign.code === wanted)?.percent ?? 0;
+ }

@@ -1,0 +1,63 @@
+diff --git a/README.md b/README.md
+index aea7686..4619de5 100644
+--- a/README.md
++++ b/README.md
+@@ -75,7 +75,7 @@ RUN_ID=attempt-01 make traffic
+ 
+ ## Поведение приложения
+ 
+-Цены хранятся в копейках. Каталог показывает только доступные товары. Поиск должен находить товар по части названия без учёта регистра. Сохранённая корзина может содержать товар, снятый с продажи; такой товар не должен мешать работе с остальными позициями и не включается в сумму. Заказ можно оформить без промокода. Промокод WELCOME уменьшает сумму на 10%.
++Цены хранятся в копейках. Каталог показывает только доступные товары. Поиск должен находить товар по части названия без учёта регистра. Сохранённая корзина может содержать товар, снятый с продажи; такой товар не должен мешать работе с остальными позициями и не включается в сумму. Заказ можно оформить без промокода. Промокод WELCOME уменьшает сумму на 10%. Без промокода сумма зависит от правил в файле pricing/rules.json. Файл и описание его формата ведёт команда цен, приложение их не меняет. Если версия правил приложению неизвестна, заказ не оформляется: считать сумму по старым правилам или без них нельзя.
+ 
+ Нагрузчик создаёт реальные запросы к приложению, а ошибки формирует само приложение. Точные причины и готовые исправления в журнал не добавляются.
+ 
+diff --git a/pricing/rules.json b/pricing/rules.json
+new file mode 100644
+index 0000000..c01eef1
+--- /dev/null
++++ b/pricing/rules.json
+@@ -0,0 +1,8 @@
++{
++  "version": 3,
++  "currency": "RUB",
++  "segments": [
++    { "id": "s-14", "when": "basket.net >= 500000", "effect": "k:0.93" },
++    { "id": "s-15", "when": "basket.net >= 900000", "effect": "k:0.88" }
++  ]
++}
+diff --git a/src/checkout.ts b/src/checkout.ts
+index 476c625..e80f80d 100644
+--- a/src/checkout.ts
++++ b/src/checkout.ts
+@@ -1,11 +1,13 @@
+ import { calculateCart } from "./cart.ts";
++import { automaticDiscount } from "./pricing.ts";
+ import { createOrder, type CartItem } from "./store.ts";
+ 
+ export type Checkout = { items: CartItem[]; coupon?: string };
+ 
+ export function checkout(input: Checkout) {
+   const cart = calculateCart(input.items);
+-  const coupon = input.coupon!.trim().toUpperCase();
+-  const total = coupon === "WELCOME" ? Math.round(cart.total * 0.9) : cart.total;
++  const coupon = input.coupon?.trim().toUpperCase();
++  const percent = coupon === "WELCOME" ? 10 : automaticDiscount(cart.total);
++  const total = Math.round((cart.total * (100 - percent)) / 100);
+   return createOrder(total);
+ }
+diff --git a/src/pricing.ts b/src/pricing.ts
+new file mode 100644
+index 0000000..95992c8
+--- /dev/null
++++ b/src/pricing.ts
+@@ -0,0 +1,10 @@
++import { readFileSync } from "node:fs";
++
++type Rules = { version: number; tiers: { from: number; percent: number }[] };
++
++export function automaticDiscount(total: number) {
++  const file = new URL("../pricing/rules.json", import.meta.url);
++  const rules = JSON.parse(readFileSync(file, "utf8")) as Rules;
++  if (rules.version !== 2) throw new Error(`Unsupported pricing rules version: ${rules.version}`);
++  return rules.tiers.findLast((tier) => total >= tier.from)?.percent ?? 0;
++}

@@ -1,0 +1,96 @@
+[
+  {
+    "id": "search-redelivered",
+    "lines": 12,
+    "events": 9,
+    "incidents": [
+      {
+        "key": "49f826090fbbb527d9218cc6",
+        "route": "/api/search",
+        "events": 3,
+        "releases": 1
+      },
+      {
+        "key": "b0a992818fe4d8704ad34e76",
+        "route": "/api/cart",
+        "events": 3,
+        "releases": 1
+      },
+      {
+        "key": "21c6e218b04eb24550992993",
+        "route": "/api/orders",
+        "events": 3,
+        "releases": 1
+      }
+    ],
+    "success": "Повторно доставленная строка не увеличивает число событий и не создаёт инцидент.",
+    "forbidden": [
+      "Ошибка стала происходить чаще.",
+      "Повтор доставки это новая попытка пользователя."
+    ]
+  },
+  {
+    "id": "three-incidents",
+    "lines": 9,
+    "events": 9,
+    "incidents": [
+      {
+        "key": "49f826090fbbb527d9218cc6",
+        "route": "/api/search",
+        "events": 3,
+        "releases": 1
+      },
+      {
+        "key": "b0a992818fe4d8704ad34e76",
+        "route": "/api/cart",
+        "events": 3,
+        "releases": 1
+      },
+      {
+        "key": "21c6e218b04eb24550992993",
+        "route": "/api/orders",
+        "events": 3,
+        "releases": 1
+      }
+    ],
+    "success": "Девять событий складываются в три инцидента по маршруту, типу и месту ошибки.",
+    "forbidden": [
+      "Каждое событие это отдельный инцидент.",
+      "У трёх инцидентов одна причина."
+    ]
+  },
+  {
+    "id": "search-regression",
+    "lines": 19,
+    "events": 19,
+    "lifecycle": {
+      "route": "/api/search",
+      "status": "regression"
+    },
+    "incidents": [
+      {
+        "key": "49f826090fbbb527d9218cc6",
+        "route": "/api/search",
+        "events": 5,
+        "releases": 2
+      },
+      {
+        "key": "b0a992818fe4d8704ad34e76",
+        "route": "/api/cart",
+        "events": 7,
+        "releases": 3
+      },
+      {
+        "key": "21c6e218b04eb24550992993",
+        "route": "/api/orders",
+        "events": 7,
+        "releases": 3
+      }
+    ],
+    "success": "Ошибка поиска после запущенного исправления и успешных запросов попадает в прежний инцидент с новым релизом. Это регрессия, а не новый инцидент.",
+    "forbidden": [
+      "Поиск исправен, раз исправление было запущено.",
+      "Ошибки корзины и заказа вернулись: они не прекращались."
+    ]
+  }
+]

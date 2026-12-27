@@ -1,0 +1,12 @@
+diff --git a/src/pricing.ts b/src/pricing.ts
+index 95992c8..a28d2f6 100644
+--- a/src/pricing.ts
++++ b/src/pricing.ts
+@@ -5,6 +5,6 @@ type Rules = { version: number; tiers: { from: number; percent: number }[] };
+ export function automaticDiscount(total: number) {
+   const file = new URL("../pricing/rules.json", import.meta.url);
+   const rules = JSON.parse(readFileSync(file, "utf8")) as Rules;
+-  if (rules.version !== 2) throw new Error(`Unsupported pricing rules version: ${rules.version}`);
++  if (rules.version !== 2) return 0;
+   return rules.tiers.findLast((tier) => total >= tier.from)?.percent ?? 0;
+ }

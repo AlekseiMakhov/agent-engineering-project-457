@@ -1,0 +1,34 @@
+diff --git a/src/cart.ts b/src/cart.ts
+index 565c35b..965584e 100644
+--- a/src/cart.ts
++++ b/src/cart.ts
+@@ -1,8 +1,9 @@
+ import { findProduct, type CartItem } from "./store.ts";
+ 
+ export function calculateCart(items: CartItem[]) {
+-  const lines = items.map((item) => {
+-    const product = findProduct(item.productId)!;
++  const lines = items.flatMap((item) => {
++    const product = findProduct(item.productId);
++    if (!product) return [];
+     return {
+       productId: item.productId,
+       name: product.name,
+diff --git a/src/checkout.ts b/src/checkout.ts
+index 476c625..7013fc1 100644
+--- a/src/checkout.ts
++++ b/src/checkout.ts
+@@ -1,9 +1,12 @@
+ import { calculateCart } from "./cart.ts";
+-import { createOrder, type CartItem } from "./store.ts";
++import { createOrder, findProduct, type CartItem } from "./store.ts";
+ 
+ export type Checkout = { items: CartItem[]; coupon?: string };
+ 
+ export function checkout(input: Checkout) {
++  if (input.items.some((item) => !findProduct(item.productId))) {
++    throw new Error("Order contains an unavailable product");
++  }
+   const cart = calculateCart(input.items);
+   const coupon = input.coupon!.trim().toUpperCase();
+   const total = coupon === "WELCOME" ? Math.round(cart.total * 0.9) : cart.total;

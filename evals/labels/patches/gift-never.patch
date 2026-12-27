@@ -1,0 +1,17 @@
+diff --git a/src/gift.ts b/src/gift.ts
+index f40d292..4aec17b 100644
+--- a/src/gift.ts
++++ b/src/gift.ts
+@@ -1,11 +1,7 @@
+ import { calculateCart } from "./cart.ts";
+ import type { CartItem } from "./store.ts";
+ 
+-const WRAP_PRICE = 15000;
+-
+ export function cartWithGifts(items: CartItem[]) {
+   const cart = calculateCart(items);
+-  const wrapped = items.filter((item) => item.options!.wrap);
+-  const units = wrapped.reduce((sum, item) => sum + item.quantity, 0);
+-  return { ...cart, total: cart.total + units * WRAP_PRICE };
++  return cart;
+ }

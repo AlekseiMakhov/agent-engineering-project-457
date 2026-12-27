@@ -1,0 +1,13 @@
+diff --git a/src/search.ts b/src/search.ts
+index 48ba363..1d105b6 100644
+--- a/src/search.ts
++++ b/src/search.ts
+@@ -2,7 +2,7 @@ import { products } from "./store.ts";
+ 
+ export function searchProducts(params: URLSearchParams) {
+   const query = (params.get("q") ?? "").toLowerCase();
+-  const limit = Number(params.get("limit"));
++  const limit = Number(params.get("limit") ?? 20);
+   if (!Number.isInteger(limit) || limit < 1) throw new RangeError("Search limit is not valid");
+   return products()
+     .filter((product) => product.name.toLowerCase().includes(query))

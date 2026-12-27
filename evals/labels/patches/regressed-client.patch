@@ -1,0 +1,12 @@
+diff --git a/public/api.js b/public/api.js
+index 7e280a7..55b5102 100644
+--- a/public/api.js
++++ b/public/api.js
+@@ -1,6 +1,6 @@
+ const endpoints = { search: "/api/search" };
+ 
+ export function searchUrl(term) {
+-  const params = new URLSearchParams({ query: term });
++  const params = new URLSearchParams({ q: term });
+   return `${endpoints.search}?${params}`;
+ }

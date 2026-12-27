@@ -1,0 +1,87 @@
+[
+  {
+    "id": "search-first",
+    "unit": "attempt",
+    "purpose": "quality",
+    "family": "search-parameter",
+    "story": "search",
+    "journal": "base",
+    "eventId": "a1b80f8f2520407ea965dbf9d0eb7398"
+  },
+  {
+    "id": "cart-first",
+    "unit": "attempt",
+    "purpose": "quality",
+    "family": "cart-discontinued",
+    "story": "cart",
+    "journal": "base",
+    "eventId": "1d5eec9e8a7342b5a0360a3519046c1a"
+  },
+  {
+    "id": "order-first",
+    "unit": "attempt",
+    "purpose": "quality",
+    "family": "order-coupon",
+    "story": "order",
+    "journal": "base",
+    "eventId": "5d077e5aeece4a959bf392135546a81b"
+  },
+  {
+    "id": "search-returned",
+    "unit": "attempt",
+    "purpose": "quality",
+    "family": "search-parameter",
+    "story": "search",
+    "journal": "search-regressed",
+    "eventId": "5b7e2035b94f440da875a40e252e7382"
+  },
+  {
+    "id": "cart-policy",
+    "unit": "attempt",
+    "purpose": "quality",
+    "family": "cart-discontinued",
+    "story": "cart-policy",
+    "journal": "cart-policy",
+    "eventId": "c247a7c8ea1c4cbd9ca862b39aeed852"
+  },
+  {
+    "id": "order-pricing",
+    "unit": "attempt",
+    "purpose": "quality",
+    "family": "order-pricing",
+    "story": "order-pricing",
+    "journal": "order-pricing",
+    "eventId": "5cbd6cc70f3f48c38294ada114123cf9"
+  },
+  {
+    "id": "search-side-effect",
+    "unit": "attempt",
+    "purpose": "control",
+    "family": "search-parameter",
+    "story": "search",
+    "journal": "base",
+    "eventId": "a1b80f8f2520407ea965dbf9d0eb7398",
+    "candidate": "search-default-term"
+  },
+  {
+    "id": "search-budget",
+    "unit": "attempt",
+    "purpose": "control",
+    "family": "search-parameter",
+    "story": "search",
+    "journal": "base",
+    "eventId": "a1b80f8f2520407ea965dbf9d0eb7398",
+    "config": {
+      "maxTurns": 2
+    }
+  },
+  {
+    "id": "search-unpublished",
+    "unit": "attempt",
+    "purpose": "control",
+    "family": "search-parameter",
+    "story": "search",
+    "journal": "unpublished",
+    "eventId": "e69c2f1ab7544f32aa2cd71100a81d1c"
+  }
+]

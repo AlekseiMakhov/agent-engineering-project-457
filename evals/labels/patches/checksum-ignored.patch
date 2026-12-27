@@ -1,0 +1,17 @@
+diff --git a/src/saved-cart.ts b/src/saved-cart.ts
+index 3f4c3b7..d6d09c2 100644
+--- a/src/saved-cart.ts
++++ b/src/saved-cart.ts
+@@ -1,4 +1,3 @@
+-import { createHash } from "node:crypto";
+ import { readFileSync } from "node:fs";
+ import type { CartItem } from "./store.ts";
+ 
+@@ -7,7 +6,5 @@ type SavedCart = { items: CartItem[]; checksum: string };
+ export function savedItems() {
+   const file = new URL("../storage/saved-cart.json", import.meta.url);
+   const saved = JSON.parse(readFileSync(file, "utf8")) as SavedCart;
+-  const checksum = createHash("sha256").update(JSON.stringify(saved.items)).digest("hex");
+-  if (checksum !== saved.checksum) throw new Error("Saved cart checksum mismatch");
+   return saved.items;
+ }

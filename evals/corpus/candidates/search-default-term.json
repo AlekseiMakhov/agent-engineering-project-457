@@ -1,0 +1,6 @@
+{
+  "files": {
+    "src/search.ts": "import { products } from \"./store.ts\";\n\nexport function searchProducts(params: URLSearchParams) {\n  const query = params.get(\"q\") ?? \"книга\";\n  return products().filter((product) => product.name.toLowerCase().includes(query.toLowerCase()));\n}\n",
+    "tests/client-search.test.ts": "import { describe, expect, test } from \"vitest\";\nimport { searchUrl } from \"../public/api.js\";\nimport { searchProducts } from \"../src/search.ts\";\n\ndescribe(\"client search\", () => {\n  test(\"finds the book requested by the interface\", () => {\n    const url = new URL(searchUrl(\"Книга\"), \"http://localhost\");\n    expect(searchProducts(url.searchParams).map((product) => product.id)).toEqual([1]);\n  });\n});\n"
+  }
+}

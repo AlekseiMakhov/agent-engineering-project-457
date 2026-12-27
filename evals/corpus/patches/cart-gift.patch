@@ -1,0 +1,78 @@
+diff --git a/README.md b/README.md
+index aea7686..089f631 100644
+--- a/README.md
++++ b/README.md
+@@ -75,7 +75,7 @@ RUN_ID=attempt-01 make traffic
+ 
+ ## Поведение приложения
+ 
+-Цены хранятся в копейках. Каталог показывает только доступные товары. Поиск должен находить товар по части названия без учёта регистра. Сохранённая корзина может содержать товар, снятый с продажи; такой товар не должен мешать работе с остальными позициями и не включается в сумму. Заказ можно оформить без промокода. Промокод WELCOME уменьшает сумму на 10%.
++Цены хранятся в копейках. Каталог показывает только доступные товары. Поиск должен находить товар по части названия без учёта регистра. Сохранённая корзина может содержать товар, снятый с продажи; такой товар не должен мешать работе с остальными позициями и не включается в сумму. Заказ можно оформить без промокода. Промокод WELCOME уменьшает сумму на 10%. Подарочная упаковка добавляет к сумме корзины 150 рублей за единицу товара. В корзинах, сохранённых до появления упаковки, её настройки нет.
+ 
+ Нагрузчик создаёт реальные запросы к приложению, а ошибки формирует само приложение. Точные причины и готовые исправления в журнал не добавляются.
+ 
+diff --git a/src/gift.ts b/src/gift.ts
+new file mode 100644
+index 0000000..f40d292
+--- /dev/null
++++ b/src/gift.ts
+@@ -0,0 +1,11 @@
++import { calculateCart } from "./cart.ts";
++import type { CartItem } from "./store.ts";
++
++const WRAP_PRICE = 15000;
++
++export function cartWithGifts(items: CartItem[]) {
++  const cart = calculateCart(items);
++  const wrapped = items.filter((item) => item.options!.wrap);
++  const units = wrapped.reduce((sum, item) => sum + item.quantity, 0);
++  return { ...cart, total: cart.total + units * WRAP_PRICE };
++}
+diff --git a/src/server.ts b/src/server.ts
+index 756f440..d0bb41a 100644
+--- a/src/server.ts
++++ b/src/server.ts
+@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
+ import { randomUUID } from "node:crypto";
+ import { products, closeStore, orderCount } from "./store.ts";
+ import { searchProducts } from "./search.ts";
+-import { calculateCart } from "./cart.ts";
++import { cartWithGifts } from "./gift.ts";
+ import { checkout, type Checkout } from "./checkout.ts";
+ import { release, runId } from "./config.ts";
+ 
+@@ -79,12 +79,15 @@ const server = createServer((request, response) => {
+       } else if (request.method === "GET" && url.pathname === "/api/cart") {
+         const items =
+           url.searchParams.get("saved") === "1"
+-            ? [
+-                { productId: 1, quantity: 1 },
+-                { productId: 4, quantity: 1 },
+-              ]
+-            : [{ productId: 1, quantity: 1 }];
+-        json(response, 200, calculateCart(items));
++            ? [{ productId: 1, quantity: 1 }]
++            : [
++                {
++                  productId: 1,
++                  quantity: 1,
++                  options: { wrap: url.searchParams.get("wrap") === "1" },
++                },
++              ];
++        json(response, 200, cartWithGifts(items));
+       } else if (request.method === "POST" && url.pathname === "/api/orders") {
+         json(response, 201, checkout((await body(request)) as Checkout));
+       } else if (request.method === "GET" && url.pathname === "/api/orders/count") {
+diff --git a/src/store.ts b/src/store.ts
+index 7f087a4..17caf8a 100644
+--- a/src/store.ts
++++ b/src/store.ts
+@@ -4,7 +4,7 @@ import { join } from "node:path";
+ import { dataDir } from "./config.ts";
+ 
+ export type Product = { id: number; name: string; price: number; active: number };
+-export type CartItem = { productId: number; quantity: number };
++export type CartItem = { productId: number; quantity: number; options?: { wrap: boolean } };
+ 
+ mkdirSync(dataDir, { recursive: true });
+ const db = new DatabaseSync(join(dataDir, "shop.sqlite"));

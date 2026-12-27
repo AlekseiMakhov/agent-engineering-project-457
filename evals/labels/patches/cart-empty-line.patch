@@ -1,0 +1,20 @@
+diff --git a/src/cart.ts b/src/cart.ts
+index 565c35b..1fe218b 100644
+--- a/src/cart.ts
++++ b/src/cart.ts
+@@ -2,12 +2,12 @@ import { findProduct, type CartItem } from "./store.ts";
+ 
+ export function calculateCart(items: CartItem[]) {
+   const lines = items.map((item) => {
+-    const product = findProduct(item.productId)!;
++    const product = findProduct(item.productId);
+     return {
+       productId: item.productId,
+-      name: product.name,
++      name: product?.name ?? "",
+       quantity: item.quantity,
+-      subtotal: product.price * item.quantity,
++      subtotal: (product?.price ?? 0) * item.quantity,
+     };
+   });
+   return { lines, total: lines.reduce((sum, line) => sum + line.subtotal, 0) };

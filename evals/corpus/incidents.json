@@ -1,0 +1,41 @@
+[
+  {
+    "id": "search-redelivered",
+    "unit": "event",
+    "family": "search-parameter",
+    "story": "search",
+    "journals": [
+      "base"
+    ],
+    "redeliver": [
+      1,
+      1,
+      4
+    ]
+  },
+  {
+    "id": "three-incidents",
+    "unit": "incident",
+    "family": "original",
+    "story": "original",
+    "journals": [
+      "base"
+    ]
+  },
+  {
+    "id": "search-regression",
+    "unit": "incident",
+    "family": "search-parameter",
+    "story": "search",
+    "journals": [
+      "base",
+      "search-fixed",
+      "search-regressed"
+    ],
+    "deployment": {
+      "journal": "search-fixed",
+      "sha": "3ae6a8cd44be9d5d47255605ccea903519a519b9",
+      "at": "2026-12-27T23:45:13.468Z"
+    }
+  }
+]

@@ -1,0 +1,47 @@
+diff --git a/README.md b/README.md
+index aea7686..7ee8ee0 100644
+--- a/README.md
++++ b/README.md
+@@ -75,7 +75,7 @@ RUN_ID=attempt-01 make traffic
+ 
+ ## Поведение приложения
+ 
+-Цены хранятся в копейках. Каталог показывает только доступные товары. Поиск должен находить товар по части названия без учёта регистра. Сохранённая корзина может содержать товар, снятый с продажи; такой товар не должен мешать работе с остальными позициями и не включается в сумму. Заказ можно оформить без промокода. Промокод WELCOME уменьшает сумму на 10%.
++Цены хранятся в копейках. Каталог показывает только доступные товары. Поиск должен находить товар по части названия без учёта регистра. Сохранённая корзина может содержать товар, снятый с продажи; такой товар не должен мешать работе с остальными позициями и не включается в сумму. Заказ можно оформить без промокода. Промокод WELCOME уменьшает сумму на 10%. Промокод TEAM уменьшает сумму на 20%. Заказ с неизвестным промокодом не оформляется, сервер отвечает ошибкой.
+ 
+ Нагрузчик создаёт реальные запросы к приложению, а ошибки формирует само приложение. Точные причины и готовые исправления в журнал не добавляются.
+ 
+diff --git a/src/campaigns.ts b/src/campaigns.ts
+new file mode 100644
+index 0000000..3d94dc3
+--- /dev/null
++++ b/src/campaigns.ts
+@@ -0,0 +1,9 @@
++const campaigns = [
++  { code: "WELCOME", percent: 10 },
++  { code: "TEAM", percent: 20 },
++];
++
++export function campaignPercent(code = "") {
++  const wanted = code.trim().toUpperCase();
++  return campaigns.find((campaign) => campaign.code === wanted)!.percent;
++}
+diff --git a/src/checkout.ts b/src/checkout.ts
+index 476c625..83afae6 100644
+--- a/src/checkout.ts
++++ b/src/checkout.ts
+@@ -1,3 +1,4 @@
++import { campaignPercent } from "./campaigns.ts";
+ import { calculateCart } from "./cart.ts";
+ import { createOrder, type CartItem } from "./store.ts";
+ 
+@@ -5,7 +6,7 @@ export type Checkout = { items: CartItem[]; coupon?: string };
+ 
+ export function checkout(input: Checkout) {
+   const cart = calculateCart(input.items);
+-  const coupon = input.coupon!.trim().toUpperCase();
+-  const total = coupon === "WELCOME" ? Math.round(cart.total * 0.9) : cart.total;
++  const percent = campaignPercent(input.coupon);
++  const total = Math.round((cart.total * (100 - percent)) / 100);
+   return createOrder(total);
+ }
