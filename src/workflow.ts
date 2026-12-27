@@ -10,16 +10,17 @@ import {
 import { waitForCi } from "./ci.ts";
 import { assertTarget, githubSchema } from "./github.ts";
 import { Application, type Checks } from "./application.ts";
-import { investigate } from "./investigate.ts";
+import { INVESTIGATE_INSTRUCTIONS, investigate } from "./investigate.ts";
 import { publishIssue } from "./issue.ts";
 import { createModel, modelSchema } from "./model.ts";
 import { commitMessage, publishPullRequest } from "./pull-request.ts";
-import { repair, validateCandidate, type Candidate } from "./repair.ts";
+import { REPAIR_INSTRUCTIONS, repair, validateCandidate, type Candidate } from "./repair.ts";
+import { reportOutputType } from "./report.ts";
 import { createWorkspace, repositoryName, repositorySchema } from "./repository.ts";
 import type { Secrets } from "./secrets.ts";
 import type { Stage } from "./stage.ts";
 import { StateFile, type State } from "./state.ts";
-import { Toolbox } from "./tools.ts";
+import { repairTools, Toolbox } from "./tools.ts";
 import { assertRoute, type Verification } from "./verify.ts";
 
 export const inputSchema = z.object({
@@ -61,6 +62,20 @@ export type RunResult = Candidate & {
 
 export type Environment = { secrets: Secrets; workRoot: string };
 
+/** Отпечаток всего, что определяет поведение агента. Одинаков при любом исходе запуска. */
+function hashConfiguration(input: z.output<typeof inputSchema>, secrets: Secrets): string {
+  const { model, config } = input;
+  const baseUrl =
+    model?.provider === "compatible" ? (model.baseUrl ?? secrets.modelBaseUrl) : undefined;
+  return sha256({
+    config,
+    model: { provider: model?.provider, id: model?.id, baseUrl },
+    instructions: [INVESTIGATE_INSTRUCTIONS, REPAIR_INSTRUCTIONS],
+    tools: repairTools,
+    report: reportOutputType,
+  });
+}
+
 /** Проход по инциденту. Модель влияет только на отчёт, переходы между этапами решает код. */
 export async function runWorkflow(value: unknown, env: Environment): Promise<RunResult> {
   const started = performance.now();
@@ -75,7 +90,7 @@ export async function runWorkflow(value: unknown, env: Environment): Promise<Run
     stop: "",
     event,
     durationMs: 0,
-    configHash: sha256(config),
+    configHash: hashConfiguration(input, env.secrets),
     inputHash: sha256({ repository: input.repository, event }),
   };
 

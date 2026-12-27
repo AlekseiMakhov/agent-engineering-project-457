@@ -10,6 +10,7 @@ const replySchema = z.object({
   report: z.unknown().optional(),
   inputTokens: z.number().nullish(),
   outputTokens: z.number().nullish(),
+  costUsd: z.number().nullish(),
 });
 type Reply = z.infer<typeof replySchema>;
 
@@ -23,18 +24,20 @@ export const modelSchema = z.discriminatedUnion("provider", [
   z.object({
     provider: z.literal("compatible"),
     id: z.string().min(1),
-    baseUrl: z.url(),
+    /** Без поля берётся MODEL_BASE_URL. */
+    baseUrl: z.url().optional(),
   }),
 ]);
 export type ModelSpec = z.infer<typeof modelSchema>;
 
-export type Tokens = { input: number | null; output: number | null };
+/** Расход одного обращения. Неизвестное значение остаётся null. */
+export type Spending = { input: number | null; output: number | null; costUsd: number | null };
 
 export type ModelSession = {
   mode: "mock" | "live";
   id: string;
   model: Model;
-  tokens(response: ModelResponse): Tokens;
+  spending(response: ModelResponse): Spending;
   /** Обращения к модели за весь проход, общие для всех этапов. */
   calls: number;
 };
@@ -65,11 +68,11 @@ function scriptedModel(replies: Reply[]): Model {
           content: [{ type: "output_text", text: JSON.stringify(reply.report) }],
         });
       }
-      const { inputTokens = null, outputTokens = null } = reply;
+      const { inputTokens = null, outputTokens = null, costUsd = null } = reply;
       return {
         usage: new Usage(),
         output,
-        providerData: { tokens: { input: inputTokens, output: outputTokens } },
+        providerData: { spending: { input: inputTokens, output: outputTokens, costUsd } },
       };
     },
     getStreamedResponse() {
@@ -84,28 +87,31 @@ export async function createModel(spec: ModelSpec, secrets: Secrets): Promise<Mo
       mode: "mock",
       id: spec.id ?? "scripted",
       model: scriptedModel(spec.replies),
-      tokens: (response) => response.providerData?.tokens as Tokens,
+      spending: (response) => response.providerData?.spending as Spending,
       calls: 0,
     };
   }
   const openai = spec.provider === "openai";
-  const apiKey = openai ? secrets.openaiKey : secrets.modelKey;
-  if (!apiKey) {
-    throw new CodeError("MODEL_KEY_REQUIRED", openai ? "OPENAI_API_KEY" : "MODEL_API_KEY");
-  }
+  const apiKey = secrets.modelKey;
+  if (!apiKey) throw new CodeError("MODEL_KEY_REQUIRED", "MODEL_API_KEY");
+  const baseURL = openai ? undefined : (spec.baseUrl ?? secrets.modelBaseUrl);
+  // Без адреса SDK отправил бы ключ другого провайдера в OpenAI.
+  if (!openai && !baseURL) throw new CodeError("MODEL_BASE_URL_REQUIRED", "MODEL_BASE_URL");
   const provider = new OpenAIProvider({
     apiKey,
     useResponses: openai,
-    ...(openai ? {} : { baseURL: spec.baseUrl }),
+    ...(baseURL ? { baseURL } : {}),
   });
   return {
     mode: "live",
     id: spec.id,
     model: await provider.getModel(spec.id),
     // Настоящий запрос не бывает бесплатным: ноль означает, что провайдер не прислал учёт.
-    tokens: ({ usage }) => ({
+    spending: ({ usage }) => ({
       input: usage.inputTokens || null,
       output: usage.outputTokens || null,
+      // SDK не передаёт стоимость. Её считают по токенам и прайсу отдельно от записи запуска.
+      costUsd: null,
     }),
     calls: 0,
   };

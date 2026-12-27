@@ -5,7 +5,7 @@ import type { ChangedFiles, Workspace } from "./repository.ts";
 import { runStage, type Stage, type StageOptions } from "./stage.ts";
 import type { Verification } from "./verify.ts";
 
-const INSTRUCTIONS = `Ты исправляешь расследованный дефект веб-приложения и доказываешь исправление тестом.
+export const REPAIR_INSTRUCTIONS = `Ты исправляешь расследованный дефект веб-приложения и доказываешь исправление тестом.
 
 Порядок работы:
 1. Изучи отчёт расследования и прочитанный код из задания. Недостающее прочитай инструментами. Прочитай README.md и существующие тесты в tests целиком. Если read_file вернул 80 строк, файл почти наверняка длиннее: прочитай следующий диапазон, начиная с 81-й строки.
@@ -52,7 +52,7 @@ export function repair(options: Options, investigation: Stage): Promise<Stage> {
   return runStage({
     ...options,
     name: "Incident repairer",
-    instructions: INSTRUCTIONS,
+    instructions: REPAIR_INSTRUCTIONS,
     task,
     priorEvidence: investigation.evidence,
   });

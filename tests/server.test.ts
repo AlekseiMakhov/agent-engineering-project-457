@@ -87,7 +87,7 @@ test("настоящий токен не уходит на подставной 
 });
 
 test("ключи забираются из окружения", () => {
-  const env = { OPENAI_API_KEY: "a", GITHUB_TOKEN: " b ", MODEL_API_KEY: "", PATH: "/bin" };
-  assert.deepEqual(takeSecrets(env), { openaiKey: "a", modelKey: undefined, githubToken: "b" });
+  const env = { MODEL_API_KEY: "a", GITHUB_TOKEN: " b ", MODEL_BASE_URL: "", PATH: "/bin" };
+  assert.deepEqual(takeSecrets(env), { modelKey: "a", modelBaseUrl: undefined, githubToken: "b" });
   assert.deepEqual(env, { PATH: "/bin" });
 });

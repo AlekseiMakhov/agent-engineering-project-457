@@ -52,6 +52,16 @@ test("модель читает данные через SDK Runner и возвр
   assert.deepEqual([turns, calls, inputTokens, outputTokens, costUsd], [3, 2, 60, 9, null]);
 });
 
+test("стоимость складывается, а неизвестная остаётся null", async (t) => {
+  const last = { calls: [], report: makeReport() };
+  const known = await runScript(t, [
+    { ...reading, costUsd: 0.25 },
+    { ...last, costUsd: 0.5 },
+  ]);
+  assert.equal(known.costUsd, 0.75);
+  assert.equal((await runScript(t, [{ ...reading, costUsd: 0.25 }, last])).costUsd, null);
+});
+
 test("неизвестный расход токенов остаётся null", async (t) => {
   const stage = await runScript(t, [{ ...reading, inputTokens: 5 }, { report: makeReport() }]);
   assert.deepEqual([stage.stop, stage.inputTokens, stage.outputTokens], ["COMPLETE", null, null]);
@@ -74,7 +84,7 @@ test("зависшая модель останавливается по врем
     mode: "mock",
     id: "stuck",
     calls: 0,
-    tokens: () => ({ input: null, output: null }),
+    spending: () => ({ input: null, output: null, costUsd: null }),
     model: {
       getResponse: () => new Promise(() => {}),
       getStreamedResponse: () => {

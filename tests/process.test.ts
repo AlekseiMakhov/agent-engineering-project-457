@@ -15,10 +15,10 @@ const isAlive = (pid: number) => {
 
 test("команды приложения не видят ключей и личных настроек", async (t) => {
   const home = temporaryDirectory(t);
-  process.env.OPENAI_API_KEY = "secret-key";
+  process.env.MODEL_API_KEY = "secret-key";
   process.env.GITHUB_TOKEN = "secret-token";
   t.after(() => {
-    delete process.env.OPENAI_API_KEY;
+    delete process.env.MODEL_API_KEY;
     delete process.env.GITHUB_TOKEN;
   });
   const { code, output } = await runCommand("env", [], {

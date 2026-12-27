@@ -73,9 +73,10 @@ function meteredModel(
         session.model.getResponse(request),
         rejectOnAbort(signal),
       ]);
-      const tokens = session.tokens(response);
-      stage.inputTokens = add(stage.inputTokens, tokens.input);
-      stage.outputTokens = add(stage.outputTokens, tokens.output);
+      const spending = session.spending(response);
+      stage.inputTokens = add(stage.inputTokens, spending.input);
+      stage.outputTokens = add(stage.outputTokens, spending.output);
+      stage.costUsd = add(stage.costUsd, spending.costUsd);
       for (const item of response.output) {
         if (item.type === "function_call") args.set(item.callId, item.arguments);
       }
@@ -117,7 +118,7 @@ export async function runStage(options: StageOptions): Promise<Stage> {
     turns: 0,
     inputTokens: 0,
     outputTokens: 0,
-    costUsd: null,
+    costUsd: 0,
     toolsHash: sha256(toolbox.definitions),
   };
   const signal = AbortSignal.timeout(config.timeoutMs);

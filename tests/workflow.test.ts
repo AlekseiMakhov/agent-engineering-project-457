@@ -125,7 +125,39 @@ test("нехватка ключей и запрещённый адрес вид�
   assert.equal(token.stop, "GITHUB_TOKEN_REQUIRED");
   assert.equal(token.investigation, undefined);
   const live = await run({ model: { provider: "openai", id: "any" } });
-  assert.deepEqual([live.stop, live.detail], ["MODEL_KEY_REQUIRED", "OPENAI_API_KEY"]);
+  assert.deepEqual([live.stop, live.detail], ["MODEL_KEY_REQUIRED", "MODEL_API_KEY"]);
+  const keyed = makeEnvironment(t, { modelKey: "secret-key" });
+  const input = makeInput({ model: { provider: "compatible", id: "any" } });
+  const address = (await check({ operation: "run", input }, keyed)) as RunResult;
+  assert.equal(address.stop, "MODEL_BASE_URL_REQUIRED");
+});
+
+test("configHash различает модель, адрес и настройки, но не ответы и событие", async (t) => {
+  // Отказ до запуска модели: отпечаток не зависит от исхода.
+  const hash = async (overrides: object, secrets = {}) => {
+    const input = makeInput({ github: { repository: "denied" }, ...overrides });
+    const env = makeEnvironment(t, secrets);
+    return ((await check({ operation: "run", input }, env)) as RunResult).configHash;
+  };
+  const scripted = { provider: "scripted", replies: [{ calls: [] }] };
+  const base = await hash({ model: scripted });
+  assert.match(base, /^[\da-f]{64}$/);
+  const other = { model: { ...scripted, replies: [] }, event: makeEvent({ event_id: "e2" }) };
+  assert.equal(await hash(other), base);
+
+  const compatible = { provider: "compatible", id: "a", baseUrl: "http://one" };
+  const { baseUrl: modelBaseUrl, ...short } = compatible;
+  const live = await hash({ model: compatible });
+  assert.equal(await hash({ model: short }, { modelBaseUrl }), live);
+  const variants = [
+    base,
+    live,
+    await hash({ model: scripted, config: { maxTurns: 3 } }),
+    await hash({ model: scripted, config: { system: "Другая инструкция" } }),
+    await hash({ model: { ...compatible, id: "b" } }),
+    await hash({ model: { ...compatible, baseUrl: "http://two" } }),
+  ];
+  assert.equal(new Set(variants).size, variants.length);
 });
 
 const evidence: Evidence[] = [

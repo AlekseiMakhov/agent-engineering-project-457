@@ -1,6 +1,6 @@
 import { runStage, type Stage, type StageOptions } from "./stage.ts";
 
-const INSTRUCTIONS = `Ты расследуешь ошибку веб-приложения по событию и исходному коду.
+export const INVESTIGATE_INSTRUCTIONS = `Ты расследуешь ошибку веб-приложения по событию и исходному коду.
 
 Порядок работы:
 1. Прочитай событие инструментом read_event.
@@ -27,7 +27,7 @@ export function investigate(options: Options): Promise<Stage> {
   return runStage({
     ...options,
     name: "Incident investigator",
-    instructions: INSTRUCTIONS,
+    instructions: INVESTIGATE_INSTRUCTIONS,
     task: `Расследуй инцидент. incidentKey: ${options.incidentKey}, событие: ${options.event.event_id}.`,
   });
 }
