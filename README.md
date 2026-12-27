@@ -4,10 +4,54 @@
 
 Проект измеряет качество агента разбора инцидентов. Агент получает ошибку работающего приложения, находит причину в исходном коде, пишет регрессионный тест и исправление и открывает проверенный PR. Измеритель должен показать, на каких случаях агенту можно доверять и что меняют правки его поведения.
 
-**Состояние.** Перенесён агент из проекта [agent-engineering-project-453](https://github.com/AlekseiMakhov/agent-engineering-project-453), базовая версия описана в [docs/baseline.md](docs/baseline.md). Корпуса, грейдеров, раннера и экспериментов пока нет.
+**Состояние.** Перенесён агент из первого проекта и зафиксирована его базовая версия. Корпуса, грейдеров, раннера и экспериментов пока нет.
 
 Учебный проект Хекслета: https://ru.hexlet.io/programs/agent-engineering
 
+
+## Базовая версия
+
+С этой версией сравниваются все изменения агента. Подробности, хеши и результаты живых проходов записаны в [docs/baseline.md](docs/baseline.md).
+
+| Что | Версия |
+| --- | --- |
+| Источник агента | https://github.com/AlekseiMakhov/agent-engineering-project-453, коммит `eb5410bdc79c81c93ba57c5e4a841a94b96ed0c7` |
+| Перенос без изменений | [`0eb1626`](https://github.com/AlekseiMakhov/agent-engineering-project-457/commit/0eb1626) |
+| Базовый коммит, тег `baseline` | `790af57f18567c3543783fb3e639cb012440ce8c` |
+| Приложение с ошибками | https://github.com/AlekseiMakhov/incident-lab, коммит `43be29d172ca720abe88e30cb5d53927449e6bcd` |
+| Живая публикация | [issue #7](https://github.com/AlekseiMakhov/incident-lab/issues/7), [PR #8](https://github.com/AlekseiMakhov/incident-lab/pull/8), [CI](https://github.com/AlekseiMakhov/incident-lab/actions/runs/52188393497/job/161382085493) |
+
+Базовый коммит отличается от переноса только подгонкой под контракт этого проекта: именем ключа модели, учётом стоимости и составом `configHash`.
+
+Чтобы повторить проход базовой версии, подготовьте среду и файл `.env` по разделу «Установка» и выполните команды. Записей в GitHub не будет.
+
+```bash
+git clone https://github.com/AlekseiMakhov/incident-lab.git
+git clone https://github.com/AlekseiMakhov/agent-engineering-project-457.git
+
+# Приложение на исходном SHA и события настоящих ошибок
+cd incident-lab
+git checkout 43be29d172ca720abe88e30cb5d53927449e6bcd
+RELEASE=$(git rev-parse HEAD) RUN_ID=baseline make up
+RUN_ID=baseline make traffic
+
+# Агент базовой версии
+cd ../agent-engineering-project-457
+git checkout baseline
+make setup
+make lint
+make test
+mkdir -p var
+cat > var/run-input.json <<'JSON'
+{
+  "repository": { "url": "https://github.com/AlekseiMakhov/incident-lab" },
+  "model": { "provider": "compatible", "id": "claude-haiku-5-5", "baseUrl": "https://api.anthropic.com/v1" }
+}
+JSON
+make run EVENTS=../incident-lab/var/events.jsonl INCIDENT=21c6e218b04eb24550992993 ARGS=--dry-run
+```
+
+Успешный проход заканчивается итогом `DRY_RUN` и сохраняет в `var/runs/` исправление, тест и результаты проверок. Модель может написать другой патч, поэтому дословно результат не повторяется.
 
 ## Что делает агент
 
