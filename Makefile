@@ -1,4 +1,4 @@
-.PHONY: setup start test lint format incidents run corpus corpus-check corpus-collect attempt graders judge-worksheet judge judge-report
+.PHONY: setup start test lint format incidents run corpus corpus-check corpus-collect suite graders judge-worksheet judge judge-report
 
 INPUT ?= var/run-input.json
 EVENTS ?=
@@ -26,8 +26,8 @@ corpus-check:
 	@node src/evals/check.ts
 corpus-collect:
 	@node src/evals/collect.ts
-attempt:
-	@node --env-file-if-exists=.env src/evals/attempt.ts $(INPUT) $(CASE)
+suite:
+	@node --env-file-if-exists=.env src/evals/suite-cli.ts --input $(INPUT) $(ARGS) $(CASE)
 graders:
 	@node src/evals/graders.ts
 judge-worksheet:

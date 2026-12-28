@@ -63,7 +63,7 @@ export type RunResult = Candidate & {
 export type Environment = { secrets: Secrets; workRoot: string };
 
 /** Отпечаток всего, что определяет поведение агента. Одинаков при любом исходе запуска. */
-function hashConfiguration(input: z.output<typeof inputSchema>, secrets: Secrets): string {
+export function hashConfiguration(input: z.output<typeof inputSchema>, secrets: Secrets): string {
   const { model, config } = input;
   const baseUrl =
     model?.provider === "compatible" ? (model.baseUrl ?? secrets.modelBaseUrl) : undefined;

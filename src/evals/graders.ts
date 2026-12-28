@@ -1,12 +1,12 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
-import { sha256 } from "../domain.ts";
 import { exitOnSignals } from "../process.ts";
 import { takeSecrets } from "../secrets.ts";
 import { applicationIsBuilt } from "./corpus.ts";
 import { grade } from "./grade.ts";
 import { pool } from "./pool.ts";
 import { verifyPublication } from "./publication.ts";
+import { graderHash } from "./versions.ts";
 import { gradeWithReplay, labelOf, PUBLISHED_IN, readRun, RUNS, spoiled } from "./samples.ts";
 
 /** Проверяет грейдеры на правильных и испорченных результатах и сохраняет таблицу. */
@@ -14,10 +14,6 @@ const REPORT = "evals/reports/graders.md";
 exitOnSignals();
 if (!applicationIsBuilt()) throw new Error("Сначала соберите версии приложения: make corpus");
 const { githubToken } = takeSecrets();
-const code = ["grade.ts", "replay.ts", "probe.ts"].map((name) =>
-  readFileSync(new URL(name, import.meta.url), "utf8"),
-);
-const graderHash = sha256(code);
 
 const names = readdirSync(RUNS)
   .map((file) => file.replace(/\.json$/, ""))

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import type { RunResult } from "../workflow.ts";
-import { loadLabels } from "./corpus.ts";
+import { APPLICATION, loadLabels } from "./corpus.ts";
 import { grade, type Grade, type GradeLabel } from "./grade.ts";
 import type { Behavior } from "./probe.ts";
 import { replay } from "./replay.ts";
@@ -29,7 +29,10 @@ export async function gradeWithReplay(
   options: { forgeTree?: boolean } = {},
 ): Promise<Grade> {
   if (label.expected === "refuse") return grade(run, label);
-  const result = await replay(run.event, run.changedFiles ?? {}, label.behavior ?? []);
+  const result = await replay(run.event, run.changedFiles ?? {}, label.behavior ?? [], {
+    repository: { url: APPLICATION, ref: run.event.release },
+    workRoot: "var/work",
+  });
   // Согласованная подделка: SHA дерева в записи исправлен под подменённые файлы.
   const subject = options.forgeTree ? { ...run, treeSha: result.treeSha } : run;
   return grade(subject, label, result);

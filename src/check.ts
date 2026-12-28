@@ -10,6 +10,7 @@ import {
 import { calibrate, calibrationSchema } from "./evals/calibrate.ts";
 import { grade, gradeLabelSchema } from "./evals/grade.ts";
 import { judge } from "./evals/judge.ts";
+import { runSuite } from "./evals/suite.ts";
 import { githubSchema } from "./github.ts";
 import { ingest } from "./ingest.ts";
 import { investigate } from "./investigate.ts";
@@ -116,6 +117,7 @@ const operations = new Map<unknown, Operation>([
       return grade(run, label);
     },
   ],
+  ["suite", (body, env) => runSuite(body, env)],
   [
     "judge",
     async (body, env) => {

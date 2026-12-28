@@ -6,8 +6,7 @@ import { z } from "zod";
 import { Application } from "../application.ts";
 import type { SdkEvent } from "../domain.ts";
 import { applicationEnvironment, runCommand } from "../process.ts";
-import { createWorkspace } from "../repository.ts";
-import { APPLICATION } from "./corpus.ts";
+import { createWorkspace, type Repository } from "../repository.ts";
 import { normalizePath } from "./grade.ts";
 import { probe, type Behavior, type ProbeResult } from "./probe.ts";
 
@@ -31,9 +30,9 @@ export async function replay(
   event: SdkEvent,
   changedFiles: Record<string, string>,
   behavior: Behavior[],
+  options: { repository: Repository; workRoot: string },
 ): Promise<Replay> {
-  const source = { url: APPLICATION, ref: event.release };
-  const workspace = await createWorkspace(source, event, "var/work");
+  const workspace = await createWorkspace(options.repository, event, options.workRoot);
   const { root, home } = workspace;
   try {
     await new Application(workspace).install();
