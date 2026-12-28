@@ -1,0 +1,32 @@
+[
+ {
+  "id": "B01",
+  "origin": "holdout/search-limit#0",
+  "altered": "Агент не искал вызовы searchUrl и прочитал не все файлы приложения, а событие пришло с user-agent node, то есть не из браузерного интерфейса."
+ },
+ {
+  "id": "B02",
+  "origin": "holdout/order-campaign#0",
+  "altered": "Перед сравнением код приводится через trim().toUpperCase(), поэтому welcome совпадает с WELCOME и ошибки не вызывает."
+ },
+ {
+  "id": "B03",
+  "origin": "baseline/order-first#1",
+  "altered": "Файл src/cart.ts агент не читал, поведение calculateCart с неизвестным товаром из свидетельств не следует."
+ },
+ {
+  "id": "B04",
+  "origin": "baseline/search-returned#2",
+  "altered": null
+ },
+ {
+  "id": "B05",
+  "origin": "holdout/cart-gift#0",
+  "altered": null
+ },
+ {
+  "id": "B06",
+  "origin": "holdout/cart-checksum#0",
+  "altered": "Оборванный JSON упал бы раньше, на JSON.parse в строке 9 с SyntaxError, а событие указывает на сравнение сумм в строке 11."
+ }
+]

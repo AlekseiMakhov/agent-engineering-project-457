@@ -11,7 +11,7 @@
 | Отчёт об экспериментах | [evals/reports/experiments.md](evals/reports/experiments.md) |
 | Корпус, грейдеры, раннер | [evals/README.md](evals/README.md) |
 | Проверка грейдеров на испорченных результатах | [evals/reports/graders.md](evals/reports/graders.md) |
-| Калибровка модельного судьи | [evals/reports/judge.md](evals/reports/judge.md) |
+| Калибровка модельного судьи | [evals/reports/judge.md](evals/reports/judge.md), [слепая проверка](evals/reports/judge-blind.md) |
 | Настоящий проход до PR | [issue #7](https://github.com/AlekseiMakhov/incident-lab/issues/7), [PR #8](https://github.com/AlekseiMakhov/incident-lab/pull/8), [CI](https://github.com/AlekseiMakhov/incident-lab/actions/runs/52188393497/job/161382085493) |
 
 Учебный проект Хекслета: https://ru.hexlet.io/programs/agent-engineering

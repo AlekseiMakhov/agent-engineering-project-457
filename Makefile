@@ -3,6 +3,7 @@
 INPUT ?= var/run-input.json
 EVENTS ?=
 INCIDENT ?=
+SET ?=
 
 setup:
 	npm ci
@@ -31,8 +32,8 @@ suite:
 graders:
 	@node src/evals/graders.ts
 judge-worksheet:
-	@node src/evals/calibration.ts worksheet
+	@node src/evals/calibration.ts worksheet $(SET)
 judge:
-	@node --env-file-if-exists=.env src/evals/calibration.ts judge
+	@node --env-file-if-exists=.env src/evals/calibration.ts judge $(SET)
 judge-report:
-	@node src/evals/calibration.ts report
+	@node src/evals/calibration.ts report $(SET)

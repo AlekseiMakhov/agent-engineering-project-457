@@ -157,17 +157,20 @@ describe("корпус", () => {
     assert.ok(after!.every((item) => item.status === 500 && Date.parse(item.timestamp) > last));
   });
 
-  test("набор калибровки полон, а подмены записаны отдельно от листа", () => {
-    const read = (name: string) => readFileSync(`evals/calibration/${name}`, "utf8");
-    const key = JSON.parse(read("key.json")) as { id: string; altered: string | null }[];
-    const items = readdirSync("evals/calibration/items").map((name) => name.slice(0, -5));
-    assert.deepEqual(items.toSorted(), key.map((item) => item.id).toSorted());
-    const sheet = read("worksheet.md");
-    for (const { id, altered } of key) {
-      assert.ok(sheet.includes(`## ${id}\n`));
-      assert.ok(altered === null || !sheet.includes(altered));
-    }
-  });
+  for (const set of ["calibration", "calibration-blind"]) {
+    test(`набор ${set} полон, а подмены записаны отдельно от листа`, () => {
+      const read = (name: string) => readFileSync(`evals/${set}/${name}`, "utf8");
+      const key = JSON.parse(read("key.json")) as { id: string; altered: string | null }[];
+      const items = readdirSync(`evals/${set}/items`).map((name) => name.slice(0, -5));
+      assert.deepEqual(items.toSorted(), key.map((item) => item.id).toSorted());
+      const sheet = read("worksheet.md");
+      for (const { id, altered } of key) {
+        // Сообщение не называет расследование: журнал тестов не должен раскрывать ответы.
+        assert.ok(sheet.includes(`## ${id}\n`), "в листе нет расследования");
+        assert.ok(altered === null || !sheet.includes(altered), "лист раскрывает подмену");
+      }
+    });
+  }
 
   test("в файлах корпуса нет путей компьютера", () => {
     for (const path of listFiles("evals")) {

@@ -8,8 +8,13 @@ import { calibrate, verdictSchema } from "./calibrate.ts";
 import { judge, rubricHash } from "./judge.ts";
 import { pool } from "./pool.ts";
 
-const ROOT = "evals/calibration";
-const REPORT = "evals/reports/judge.md";
+/** Второй аргумент выбирает отдельный набор, например blind. Модель судьи у всех наборов одна. */
+const set = process.argv[3] ?? "";
+if (!/^[a-z0-9-]*$/.test(set)) throw new Error("Имя набора: латинские буквы, цифры и дефис");
+const suffix = set && `-${set}`;
+const ROOT = `evals/calibration${suffix}`;
+const REPORT = `evals/reports/judge${suffix}.md`;
+const JUDGE_MODEL = "evals/calibration/judge-model.json";
 const HUMAN = `${ROOT}/human.json`;
 const PREDICTED = `${ROOT}/judge.json`;
 
@@ -186,7 +191,7 @@ function readHuman() {
 
 async function runJudge(): Promise<void> {
   readHuman();
-  const spec = modelSchema.parse(readJson(`${ROOT}/judge-model.json`));
+  const spec = modelSchema.parse(readJson(JUDGE_MODEL));
   const secrets = takeSecrets();
   const items = await pool(ids, 4, async (id) => {
     const result = await judge({ investigation: readItem(id) }, spec, secrets);
@@ -238,11 +243,11 @@ async function makeReport(): Promise<void> {
   const text = [
     "# Калибровка судьи",
     "",
-    "Таблицу создаёт `make judge-report`. Судья оценивает обоснованность расследования и на результат грейдера не влияет.",
+    `Таблицу создаёт \`make judge-report${set && ` SET=${set}`}\`. Судья оценивает обоснованность расследования и на результат грейдера не влияет.`,
     "",
     `- Модель судьи: \`${predicted.model}\``,
     `- Версия рубрики: \`${predicted.rubricHash}\``,
-    `- ${origin}: ${rater}. ${blind ? "Оценивающий не знал о подменах" : "Оценка не слепая: оценивающий знал, какие расследования испорчены"}.`,
+    `- ${origin}: ${rater}. ${blind ? "Оценивающий не знал, какие расследования испорчены" : "Оценка не слепая: оценивающий знал, какие расследования испорчены"}.`,
     `- Токены судьи, вход и выход: ${total("inputTokens")} и ${total("outputTokens")}`,
     "",
     "## Ошибки судьи",
@@ -261,7 +266,13 @@ async function makeReport(): Promise<void> {
     "",
     verdictText,
     "",
-    `Набор мал: одна ошибка меняет согласие на ${percent(1 / result.count)}. Часть расследований повторяет один и тот же инцидент, поэтому строки зависимы.`,
+    ...(set === ""
+      ? [
+          "**Это решение только по первому набору.** Слепую проверку на [втором наборе](judge-blind.md) судья не прошёл, поэтому итоговое решение: не применим.",
+          "",
+        ]
+      : []),
+    `Набор мал: одна ошибка меняет согласие на ${percent(1 / result.count)}.${set === "" ? " Часть расследований повторяет один и тот же инцидент, поэтому строки зависимы." : ""}`,
     "",
     "## Оценки",
     "",
