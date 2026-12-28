@@ -4,14 +4,22 @@
 
 Проект измеряет качество агента разбора инцидентов. Агент получает ошибку работающего приложения, находит причину в исходном коде, пишет регрессионный тест и исправление и открывает проверенный PR. Измеритель должен показать, на каких случаях агенту можно доверять и что меняют правки его поведения.
 
-**Состояние.** Перенесён агент из первого проекта, зафиксирована его базовая версия собран [корпус инцидентов](evals/README.md) с разметкой, написаны независимые грейдеры, модельный судья и раннер повторных запусков. Экспериментов пока нет.
+**Результат.** Базовая версия решила 16 попыток из 18 на обучающей части корпуса и 4 из 4 на отложенной. Два изменения инструкции проверены на тех же случаях, ни одна гипотеза не подтвердилась, и базовая версия сохранена. Данные, цена и нерешённые случаи описаны в [отчёте об экспериментах](evals/reports/experiments.md).
+
+| Что посмотреть | Где |
+| --- | --- |
+| Отчёт об экспериментах | [evals/reports/experiments.md](evals/reports/experiments.md) |
+| Корпус, грейдеры, раннер | [evals/README.md](evals/README.md) |
+| Проверка грейдеров на испорченных результатах | [evals/reports/graders.md](evals/reports/graders.md) |
+| Калибровка модельного судьи | [evals/reports/judge.md](evals/reports/judge.md) |
+| Настоящий проход до PR | [issue #7](https://github.com/AlekseiMakhov/incident-lab/issues/7), [PR #8](https://github.com/AlekseiMakhov/incident-lab/pull/8), [CI](https://github.com/AlekseiMakhov/incident-lab/actions/runs/52188393497/job/161382085493) |
 
 Учебный проект Хекслета: https://ru.hexlet.io/programs/agent-engineering
 
 
 ## Базовая версия
 
-С этой версией сравниваются все изменения агента. Подробности, хеши и результаты живых проходов записаны в [docs/baseline.md](docs/baseline.md).
+С этой версией сравнивались изменения агента, она же выбрана итоговой. Подробности, хеши и результаты живых проходов записаны в [docs/baseline.md](docs/baseline.md).
 
 | Что | Версия |
 | --- | --- |
@@ -201,6 +209,27 @@ make run EVENTS=../incident-lab/var/events.jsonl INCIDENT=49f826090fbbb527d9218c
 | `STATE_INPUT_MISMATCH`, `STATE_INVALID` | Файл состояния относится к другому инциденту или повреждён, он остаётся без изменений |
 | `MODEL_ERROR`, `GITHUB_ERROR` | Отказ модели или GitHub, причина записана в `detail` |
 
+### Эвалы
+
+Повторные запуски идут с `dryRun` и записей в GitHub не создают. Нужны установка, `MODEL_API_KEY` в `.env` и файл `var/run-input.json` с моделью, как в разделе «Базовая версия». Стенд и журнал событий не нужны: события корпуса лежат в репозитории.
+
+```bash
+make corpus                                     # версии приложения для корпуса, один раз
+make corpus-check                               # ошибки воспроизводятся, модель не нужна
+make suite CASE=order-first                     # одна попытка по одному случаю
+make suite ARGS="--quality --repeats 3 --concurrency 1"   # как в экспериментах
+```
+
+Раннер печатает путь к отчёту в `var/evals/suites/`. Чтобы сравнить две версии, запустите раннер на каждой из них, сохраните результаты и сопоставьте пары.
+
+```bash
+node src/evals/experiment.ts save var/evals/suites/ID_БАЗЫ my-base
+node src/evals/experiment.ts save var/evals/suites/ID_КАНДИДАТА my-candidate
+node src/evals/experiment.ts compare my-base my-candidate
+```
+
+Другой корпус, разметка, грейдер или неполный набор пар делают сравнение недопустимым, команда ответит отказом. Устройство корпуса, признаки грейдера и бюджеты описаны в [evals/README.md](evals/README.md).
+
 ### Границы защиты
 
 Модель пишет тесты, и workflow их запускает, то есть исполняет чужой код. Проект ограничивает его так.
@@ -214,7 +243,7 @@ make run EVENTS=../incident-lab/var/events.jsonl INCIDENT=49f826090fbbb527d9218c
 
 ### HTTP-адаптер
 
-`make start` слушает `HOST` и `PORT`, по умолчанию `0.0.0.0:8080`. `POST /check` принимает операции `run`, `ingest`, `tools`, `investigate`, `publish_issue`, `grade`, `judge`, `calibrate` и `suite` из [контракта](docs/contracts.md) и вызывает тот же код, что и команды `make`. Адаптер не проверяет, кто к нему обращается, поэтому не открывайте его в сеть вместе с настоящими ключами.
+`make start` слушает `HOST` и `PORT`, по умолчанию `0.0.0.0:8080`. `POST /check` принимает операции `run`, `ingest`, `tools`, `investigate`, `publish_issue`, `grade`, `judge`, `calibrate`, `suite` и `compare` из [контракта](docs/contracts.md) и вызывает тот же код, что и команды `make`. Адаптер не проверяет, кто к нему обращается, поэтому не открывайте его в сеть вместе с настоящими ключами.
 
 ```bash
 docker build --tag incident-agent .

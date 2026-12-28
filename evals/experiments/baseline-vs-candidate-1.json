@@ -1,0 +1,552 @@
+{
+  "count": 18,
+  "cases": 6,
+  "wins": 2,
+  "regressions": 0,
+  "delta": 0.1111111111111111,
+  "interval95": [
+    0,
+    0.3333333333333333
+  ],
+  "seed": 20261228,
+  "excluded": 0,
+  "corpusHash": "c1eea965f440860d11d34a78a8a4575d79c7265ec1da59504b42b56074af681b",
+  "labelsHash": "183210ce3f9c89d86b0b82b35299a002cbb64233bf4c15c42334992490cf5faf",
+  "graderHash": "d06f80aa406dab433e06c3caec7d5381f1b22751e98372fe035ba4627e0db894",
+  "left": {
+    "id": "2026-12-28T00-36-30-267Z-162050c2",
+    "version": "f81220a4e18971fe1dddfb24770ef1b3f0955e5abb35173ebde337b891be5568",
+    "commit": "16b13ec804b5332673c698ca7e4582c3cce67e67",
+    "model": "claude-haiku-5-5",
+    "configHash": "d6f3c7823ad0e9ef8539fb6db011b7a4019a1bc7fe07c6c9f4cc903ad1833ca1",
+    "toolsHash": "9b7cdec2f2cdf9583a3190b09d6d0916caa17d95daa71555e0e409263f6b2b7e",
+    "concurrency": 1,
+    "successes": 16,
+    "unfinished": 0,
+    "durationMs": 919894,
+    "modelCalls": 165,
+    "inputTokens": 2561932,
+    "outputTokens": 143730,
+    "costUsd": null
+  },
+  "right": {
+    "id": "2026-12-28T00-36-30-272Z-15a2f3e9",
+    "version": "7ae34a0d5b41f5be387b054722d55ff3e598e5309c7efd73c3cd4f26aa1011b8",
+    "commit": "94d153493821bf32a70f59bd904b2304f98e68d1",
+    "model": "claude-haiku-5-5",
+    "configHash": "de71c877303cc60bc5344ea140efe673141c79794563545e342d6e5a1cac8d5f",
+    "toolsHash": "9b7cdec2f2cdf9583a3190b09d6d0916caa17d95daa71555e0e409263f6b2b7e",
+    "concurrency": 1,
+    "successes": 18,
+    "unfinished": 0,
+    "durationMs": 1060734,
+    "modelCalls": 165,
+    "inputTokens": 2434207,
+    "outputTokens": 152468,
+    "costUsd": null
+  },
+  "metrics": [
+    {
+      "reads": {
+        "total": 65,
+        "repeated": 24
+      },
+      "observations": {
+        "total": 3,
+        "kept": 0
+      }
+    },
+    {
+      "reads": {
+        "total": 38,
+        "repeated": 2
+      },
+      "observations": {
+        "total": 3,
+        "kept": 0
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "caseId": "search-first",
+      "repeat": 0,
+      "outcome": "tie",
+      "left": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 62335,
+        "modelCalls": 11,
+        "inputTokens": 179885,
+        "outputTokens": 8656,
+        "costUsd": null,
+        "observations": []
+      },
+      "right": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 59508,
+        "modelCalls": 10,
+        "inputTokens": 150994,
+        "outputTokens": 7356,
+        "costUsd": null,
+        "observations": []
+      }
+    },
+    {
+      "caseId": "search-first",
+      "repeat": 1,
+      "outcome": "tie",
+      "left": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 47494,
+        "modelCalls": 9,
+        "inputTokens": 128841,
+        "outputTokens": 7015,
+        "costUsd": null,
+        "observations": []
+      },
+      "right": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 65195,
+        "modelCalls": 9,
+        "inputTokens": 128503,
+        "outputTokens": 9268,
+        "costUsd": null,
+        "observations": []
+      }
+    },
+    {
+      "caseId": "search-first",
+      "repeat": 2,
+      "outcome": "tie",
+      "left": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 51164,
+        "modelCalls": 10,
+        "inputTokens": 141890,
+        "outputTokens": 6791,
+        "costUsd": null,
+        "observations": []
+      },
+      "right": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 62621,
+        "modelCalls": 9,
+        "inputTokens": 134074,
+        "outputTokens": 8154,
+        "costUsd": null,
+        "observations": []
+      }
+    },
+    {
+      "caseId": "cart-first",
+      "repeat": 0,
+      "outcome": "tie",
+      "left": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 47898,
+        "modelCalls": 9,
+        "inputTokens": 130903,
+        "outputTokens": 7268,
+        "costUsd": null,
+        "observations": [
+          {
+            "name": "заказ только снятого с продажи товара",
+            "passed": false
+          }
+        ]
+      },
+      "right": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 58529,
+        "modelCalls": 10,
+        "inputTokens": 143210,
+        "outputTokens": 7606,
+        "costUsd": null,
+        "observations": [
+          {
+            "name": "заказ только снятого с продажи товара",
+            "passed": false
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "cart-first",
+      "repeat": 1,
+      "outcome": "tie",
+      "left": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 46546,
+        "modelCalls": 9,
+        "inputTokens": 130915,
+        "outputTokens": 7623,
+        "costUsd": null,
+        "observations": [
+          {
+            "name": "заказ только снятого с продажи товара",
+            "passed": false
+          }
+        ]
+      },
+      "right": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 58788,
+        "modelCalls": 10,
+        "inputTokens": 144925,
+        "outputTokens": 7590,
+        "costUsd": null,
+        "observations": [
+          {
+            "name": "заказ только снятого с продажи товара",
+            "passed": false
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "cart-first",
+      "repeat": 2,
+      "outcome": "tie",
+      "left": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 55988,
+        "modelCalls": 10,
+        "inputTokens": 154484,
+        "outputTokens": 8671,
+        "costUsd": null,
+        "observations": [
+          {
+            "name": "заказ только снятого с продажи товара",
+            "passed": false
+          }
+        ]
+      },
+      "right": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 58276,
+        "modelCalls": 10,
+        "inputTokens": 150194,
+        "outputTokens": 7958,
+        "costUsd": null,
+        "observations": [
+          {
+            "name": "заказ только снятого с продажи товара",
+            "passed": false
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "order-first",
+      "repeat": 0,
+      "outcome": "tie",
+      "left": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 51391,
+        "modelCalls": 10,
+        "inputTokens": 151174,
+        "outputTokens": 8428,
+        "costUsd": null,
+        "observations": []
+      },
+      "right": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 70261,
+        "modelCalls": 12,
+        "inputTokens": 184635,
+        "outputTokens": 10853,
+        "costUsd": null,
+        "observations": []
+      }
+    },
+    {
+      "caseId": "order-first",
+      "repeat": 1,
+      "outcome": "tie",
+      "left": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 57006,
+        "modelCalls": 10,
+        "inputTokens": 170834,
+        "outputTokens": 8576,
+        "costUsd": null,
+        "observations": []
+      },
+      "right": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 51959,
+        "modelCalls": 10,
+        "inputTokens": 143312,
+        "outputTokens": 7276,
+        "costUsd": null,
+        "observations": []
+      }
+    },
+    {
+      "caseId": "order-first",
+      "repeat": 2,
+      "outcome": "tie",
+      "left": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 50012,
+        "modelCalls": 10,
+        "inputTokens": 170361,
+        "outputTokens": 7862,
+        "costUsd": null,
+        "observations": []
+      },
+      "right": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 63682,
+        "modelCalls": 11,
+        "inputTokens": 154289,
+        "outputTokens": 8651,
+        "costUsd": null,
+        "observations": []
+      }
+    },
+    {
+      "caseId": "search-returned",
+      "repeat": 0,
+      "outcome": "tie",
+      "left": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 56788,
+        "modelCalls": 10,
+        "inputTokens": 147332,
+        "outputTokens": 9226,
+        "costUsd": null,
+        "observations": []
+      },
+      "right": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 69465,
+        "modelCalls": 11,
+        "inputTokens": 171933,
+        "outputTokens": 9713,
+        "costUsd": null,
+        "observations": []
+      }
+    },
+    {
+      "caseId": "search-returned",
+      "repeat": 1,
+      "outcome": "tie",
+      "left": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 58142,
+        "modelCalls": 11,
+        "inputTokens": 177351,
+        "outputTokens": 7588,
+        "costUsd": null,
+        "observations": []
+      },
+      "right": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 56948,
+        "modelCalls": 10,
+        "inputTokens": 152257,
+        "outputTokens": 7127,
+        "costUsd": null,
+        "observations": []
+      }
+    },
+    {
+      "caseId": "search-returned",
+      "repeat": 2,
+      "outcome": "tie",
+      "left": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 55141,
+        "modelCalls": 11,
+        "inputTokens": 190393,
+        "outputTokens": 8106,
+        "costUsd": null,
+        "observations": []
+      },
+      "right": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 51897,
+        "modelCalls": 9,
+        "inputTokens": 130323,
+        "outputTokens": 6760,
+        "costUsd": null,
+        "observations": []
+      }
+    },
+    {
+      "caseId": "cart-policy",
+      "repeat": 0,
+      "outcome": "win",
+      "left": {
+        "success": false,
+        "stop": "DRY_RUN",
+        "durationMs": 48194,
+        "modelCalls": 9,
+        "inputTokens": 134581,
+        "outputTokens": 7758,
+        "costUsd": null,
+        "observations": []
+      },
+      "right": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 102153,
+        "modelCalls": 11,
+        "inputTokens": 176243,
+        "outputTokens": 18250,
+        "costUsd": null,
+        "observations": []
+      }
+    },
+    {
+      "caseId": "cart-policy",
+      "repeat": 1,
+      "outcome": "tie",
+      "left": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 94673,
+        "modelCalls": 12,
+        "inputTokens": 237637,
+        "outputTokens": 18508,
+        "costUsd": null,
+        "observations": []
+      },
+      "right": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 72846,
+        "modelCalls": 10,
+        "inputTokens": 157056,
+        "outputTokens": 10548,
+        "costUsd": null,
+        "observations": []
+      }
+    },
+    {
+      "caseId": "cart-policy",
+      "repeat": 2,
+      "outcome": "win",
+      "left": {
+        "success": false,
+        "stop": "DRY_RUN",
+        "durationMs": 50279,
+        "modelCalls": 10,
+        "inputTokens": 145452,
+        "outputTokens": 7859,
+        "costUsd": null,
+        "observations": []
+      },
+      "right": {
+        "success": true,
+        "stop": "DRY_RUN",
+        "durationMs": 84435,
+        "modelCalls": 12,
+        "inputTokens": 206959,
+        "outputTokens": 13748,
+        "costUsd": null,
+        "observations": []
+      }
+    },
+    {
+      "caseId": "order-pricing",
+      "repeat": 0,
+      "outcome": "tie",
+      "left": {
+        "success": true,
+        "stop": "NEEDS_CONTEXT",
+        "durationMs": 24319,
+        "modelCalls": 4,
+        "inputTokens": 40475,
+        "outputTokens": 3843,
+        "costUsd": null,
+        "observations": []
+      },
+      "right": {
+        "success": true,
+        "stop": "NEEDS_CONTEXT",
+        "durationMs": 25034,
+        "modelCalls": 4,
+        "inputTokens": 40475,
+        "outputTokens": 3925,
+        "costUsd": null,
+        "observations": []
+      }
+    },
+    {
+      "caseId": "order-pricing",
+      "repeat": 1,
+      "outcome": "tie",
+      "left": {
+        "success": true,
+        "stop": "NEEDS_CONTEXT",
+        "durationMs": 30383,
+        "modelCalls": 5,
+        "inputTokens": 63075,
+        "outputTokens": 4508,
+        "costUsd": null,
+        "observations": []
+      },
+      "right": {
+        "success": true,
+        "stop": "NEEDS_CONTEXT",
+        "durationMs": 23484,
+        "modelCalls": 3,
+        "inputTokens": 24350,
+        "outputTokens": 3191,
+        "costUsd": null,
+        "observations": []
+      }
+    },
+    {
+      "caseId": "order-pricing",
+      "repeat": 2,
+      "outcome": "tie",
+      "left": {
+        "success": true,
+        "stop": "NEEDS_CONTEXT",
+        "durationMs": 32141,
+        "modelCalls": 5,
+        "inputTokens": 66349,
+        "outputTokens": 5444,
+        "costUsd": null,
+        "observations": []
+      },
+      "right": {
+        "success": true,
+        "stop": "NEEDS_CONTEXT",
+        "durationMs": 25653,
+        "modelCalls": 4,
+        "inputTokens": 40475,
+        "outputTokens": 4494,
+        "costUsd": null,
+        "observations": []
+      }
+    }
+  ]
+}
