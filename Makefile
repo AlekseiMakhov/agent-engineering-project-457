@@ -1,4 +1,4 @@
-.PHONY: setup start test lint format incidents run corpus corpus-check corpus-collect attempt
+.PHONY: setup start test lint format incidents run corpus corpus-check corpus-collect attempt graders judge-worksheet judge judge-report
 
 INPUT ?= var/run-input.json
 EVENTS ?=
@@ -28,3 +28,11 @@ corpus-collect:
 	@node src/evals/collect.ts
 attempt:
 	@node --env-file-if-exists=.env src/evals/attempt.ts $(INPUT) $(CASE)
+graders:
+	@node src/evals/graders.ts
+judge-worksheet:
+	@node src/evals/calibration.ts worksheet
+judge:
+	@node --env-file-if-exists=.env src/evals/calibration.ts judge
+judge-report:
+	@node src/evals/calibration.ts report

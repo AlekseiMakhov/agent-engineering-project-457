@@ -7,6 +7,9 @@ import {
   evidenceSchema,
   incidentKey as keyOf,
 } from "./domain.ts";
+import { calibrate, calibrationSchema } from "./evals/calibrate.ts";
+import { grade, gradeLabelSchema } from "./evals/grade.ts";
+import { judge } from "./evals/judge.ts";
 import { githubSchema } from "./github.ts";
 import { ingest } from "./ingest.ts";
 import { investigate } from "./investigate.ts";
@@ -48,6 +51,12 @@ async function withWorkspace<T>(
     await workspace.remove();
   }
 }
+
+const gradeSchema = z.object({
+  run: z.record(z.string(), z.unknown()),
+  label: gradeLabelSchema,
+});
+const judgeSchema = z.object({ run: z.unknown(), model: modelSchema });
 
 type Operation = (body: Record<string, unknown>, env: Environment) => Promise<unknown>;
 
@@ -100,6 +109,21 @@ const operations = new Map<unknown, Operation>([
     async (body, env) =>
       publishIssue({ ...publishSchema.parse(body), token: env.secrets.githubToken }),
   ],
+  [
+    "grade",
+    async (body) => {
+      const { run, label } = gradeSchema.parse(body);
+      return grade(run, label);
+    },
+  ],
+  [
+    "judge",
+    async (body, env) => {
+      const { run, model } = judgeSchema.parse(body);
+      return judge(run, model, env.secrets);
+    },
+  ],
+  ["calibrate", async (body) => calibrate(calibrationSchema.parse(body).rows)],
 ]);
 
 /** Адаптер автопроверки: разбирает запрос и вызывает те же функции, что и CLI. */

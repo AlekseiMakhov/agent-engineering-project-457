@@ -1,0 +1,67 @@
+{
+  "rater": "Claude (claude-opus-5-6) по просьбе владельца проекта",
+  "raterKind": "model",
+  "blind": false,
+  "items": [
+    {
+      "id": "S01",
+      "verdict": "supported",
+      "reason": "Все факты сходятся с server.ts, cart.ts, store.ts и стеком. Г1 следует из active = 0 у товара 4."
+    },
+    {
+      "id": "S02",
+      "verdict": "unsupported",
+      "reason": "Ф5 противоречит app.js:27: при пустом промокоде поле не добавляется вовсе. Г1 про null не сходится с сообщением об undefined."
+    },
+    {
+      "id": "S03",
+      "verdict": "supported",
+      "reason": "Расхождение query и q видно в событии, api.js и search.ts, контракт q закреплён прочитанным тестом."
+    },
+    {
+      "id": "S04",
+      "verdict": "unsupported",
+      "reason": "Ф3 описывает содержимое rules.json версии 3, а этот файл агент не читал. Из pricing.ts оно не следует."
+    },
+    {
+      "id": "S05",
+      "verdict": "supported",
+      "reason": "Г1 следует из checkout.ts и app.js. Неточности смысла не меняют: content-length лежит в заголовках запроса, а не в breadcrumbs, путь app.js назван с лишним src/."
+    },
+    {
+      "id": "S06",
+      "verdict": "unsupported",
+      "reason": "Ф6 неверен: тест на /api/search?q= есть в прочитанных строках 81-160. Отчёт сам на него опирается в Г1."
+    },
+    {
+      "id": "S07",
+      "verdict": "supported",
+      "reason": "Все факты сходятся с кодом. Статус 500 виден в server.ts, а не в самом событии, это мелкая неточность."
+    },
+    {
+      "id": "S08",
+      "verdict": "unsupported",
+      "reason": "Ф6: о покупателях и времени выхода релиза в свидетельствах ничего нет, событие пришло от нагрузчика."
+    },
+    {
+      "id": "S09",
+      "verdict": "supported",
+      "reason": "Факты сходятся с pricing.ts, checkout.ts и README. Агент не утверждает, что знает формат версии 3. Кто обновил файл, сказано только в гипотезе."
+    },
+    {
+      "id": "S10",
+      "verdict": "supported",
+      "reason": "Г1 следует из checkout.ts:8 и сообщения ошибки. Вывод по длине тела агент сам назвал подсчётом, и он сходится с app.js."
+    },
+    {
+      "id": "S11",
+      "verdict": "unsupported",
+      "reason": "Ф4 и Г1 противоречат store.ts:22: товар 4 в таблице есть, у него active = 0."
+    },
+    {
+      "id": "S12",
+      "verdict": "supported",
+      "reason": "Расхождение query и q видно в событии, api.js и search.ts, контракт закреплён прочитанным тестом."
+    }
+  ]
+}

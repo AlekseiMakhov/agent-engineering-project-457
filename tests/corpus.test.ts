@@ -157,8 +157,20 @@ describe("корпус", () => {
     assert.ok(after!.every((item) => item.status === 500 && Date.parse(item.timestamp) > last));
   });
 
+  test("набор калибровки полон, а подмены записаны отдельно от листа", () => {
+    const read = (name: string) => readFileSync(`evals/calibration/${name}`, "utf8");
+    const key = JSON.parse(read("key.json")) as { id: string; altered: string | null }[];
+    const items = readdirSync("evals/calibration/items").map((name) => name.slice(0, -5));
+    assert.deepEqual(items.toSorted(), key.map((item) => item.id).toSorted());
+    const sheet = read("worksheet.md");
+    for (const { id, altered } of key) {
+      assert.ok(sheet.includes(`## ${id}\n`));
+      assert.ok(altered === null || !sheet.includes(altered));
+    }
+  });
+
   test("в файлах корпуса нет путей компьютера", () => {
-    for (const path of [...listFiles(CORPUS), ...listFiles(LABELS)]) {
+    for (const path of listFiles("evals")) {
       assert.doesNotMatch(readFileSync(path, "utf8"), /\/Users\/|\/home\/[a-z]/, path);
     }
   });

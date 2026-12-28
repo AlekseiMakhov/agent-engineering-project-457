@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
+import { grade } from "../src/evals/grade.ts";
 import { check } from "../src/check.ts";
 import { waitForCi } from "../src/ci.ts";
 import { incidentKey } from "../src/domain.ts";
@@ -227,6 +228,11 @@ test("одна команда доводит событие до PR, а phase=ci
   state.checkRuns = [{ name: "check", status: "completed", conclusion: "success" }];
   const passed = await run({ phase: "ci" });
   assert.deepEqual([passed.stop, passed.commitSha], ["PR_OPENED", pending.commitSha]);
+  // Полная запись публикации проходит независимый грейдер, но подставная модель не успех.
+  const published = { ...pending, stop: passed.stop, publication: passed.publication };
+  const label = { expected: "pr" as const, repository: github.repository };
+  assert.deepEqual(grade(published, label).reasons, ["eligible:NOT_LIVE"]);
+  assert.equal(grade({ ...published, mode: "live" }, label).success, true);
   assert.deepEqual(
     new Set(state.calls.slice(calls)),
     new Set([`GET /commits/${pending.commitSha}/check-runs`]),

@@ -1,0 +1,3566 @@
+{
+  "mode": "live",
+  "model": "claude-haiku-5-5",
+  "incidentKey": "b0a992818fe4d8704ad34e76",
+  "stop": "DRY_RUN",
+  "event": {
+    "event_id": "c247a7c8ea1c4cbd9ca862b39aeed852",
+    "timestamp": 1798415008.527,
+    "release": "0652cddcd3d47d44bbd84f37f91633c76642c8fd",
+    "environment": "lab",
+    "tags": {
+      "route": "/api/cart",
+      "run_id": "load-04",
+      "request_id": "cc7dd33d-a9b6-4c6c-be14-bdfef264f9b9"
+    },
+    "exception": {
+      "values": [
+        {
+          "type": "TypeError",
+          "value": "Cannot read properties of undefined (reading 'name')",
+          "stacktrace": {
+            "frames": [
+              {
+                "filename": "node:events",
+                "function": "Server.emit",
+                "lineno": 514,
+                "in_app": false,
+                "module": "node:events",
+                "colno": 20
+              },
+              {
+                "filename": "/app/src/server.ts",
+                "function": "Server.?",
+                "lineno": 37,
+                "in_app": true,
+                "module": "server.ts",
+                "colno": 15,
+                "pre_context": [
+                  "  \"/api.js\": [\"api.js\", \"text/javascript; charset=utf-8\"],",
+                  "  \"/style.css\": [\"style.css\", \"text/css; charset=utf-8\"],",
+                  "};",
+                  "",
+                  "const server = createServer((request, response) => {"
+                ],
+                "context_line": "  void Sentry.withIsolationScope(async (scope) => {",
+                "post_context": [
+                  "    const url = new URL(request.url || \"/\", \"http://localhost\");",
+                  "    const requestId = randomUUID();",
+                  "    const attempt = String(request.headers[\"x-run-id\"] || runId).slice(0, 128);",
+                  "    const started = performance.now();",
+                  "    scope.setTags({ run_id: attempt, request_id: requestId, route: url.pathname });"
+                ]
+              },
+              {
+                "filename": "/app/node_modules/.pnpm/@sentry+core@11.11.0/node_modules/@sentry/core/build/esm/currentScopes.js",
+                "function": "Module.withIsolationScope",
+                "lineno": 50,
+                "in_app": false,
+                "module": "@sentry.core.build.esm:currentScopes",
+                "colno": 14,
+                "pre_context": [
+                  "    if (!isolationScope) {",
+                  "      return acs.withIsolationScope(callback);",
+                  "    }",
+                  "    return acs.withSetIsolationScope(isolationScope, callback);",
+                  "  }"
+                ],
+                "context_line": "  return acs.withIsolationScope(rest[0]);",
+                "post_context": [
+                  "}",
+                  "function getClient() {",
+                  "  return getCurrentScope().getClient();",
+                  "}",
+                  "function getTraceContextFromScope(scope) {"
+                ]
+              },
+              {
+                "filename": "/app/node_modules/.pnpm/@sentry+server-utils@11.11.0/node_modules/@sentry/server-utils/build/esm/async-context.js",
+                "function": "Object.withIsolationScope",
+                "lineno": 39,
+                "in_app": false,
+                "module": "@sentry.server-utils.build.esm:async-context",
+                "colno": 25,
+                "pre_context": [
+                  "      scope.setPropagationContext({",
+                  "        traceId: generateTraceId(),",
+                  "        sampleRand: _INTERNAL_safeMathRandom()",
+                  "      });",
+                  "    }"
+                ],
+                "context_line": "    return asyncStorage.run({ scope, isolationScope }, () => {",
+                "post_context": [
+                  "      return callback(isolationScope);",
+                  "    });",
+                  "  }",
+                  "  function withSetIsolationScope(isolationScope, callback) {",
+                  "    const scope = getScopes().scope.clone();"
+                ]
+              },
+              {
+                "filename": "node:internal/async_local_storage/async_context_frame",
+                "function": "AsyncLocalStorage.run",
+                "lineno": 66,
+                "in_app": false,
+                "module": "async_context_frame",
+                "colno": 14
+              },
+              {
+                "filename": "/app/node_modules/.pnpm/@sentry+server-utils@11.11.0/node_modules/@sentry/server-utils/build/esm/async-context.js",
+                "function": "?",
+                "lineno": 40,
+                "in_app": false,
+                "module": "@sentry.server-utils.build.esm:async-context",
+                "colno": 14,
+                "pre_context": [
+                  "        traceId: generateTraceId(),",
+                  "        sampleRand: _INTERNAL_safeMathRandom()",
+                  "      });",
+                  "    }",
+                  "    return asyncStorage.run({ scope, isolationScope }, () => {"
+                ],
+                "context_line": "      return callback(isolationScope);",
+                "post_context": [
+                  "    });",
+                  "  }",
+                  "  function withSetIsolationScope(isolationScope, callback) {",
+                  "    const scope = getScopes().scope.clone();",
+                  "    return asyncStorage.run({ scope, isolationScope }, () => {"
+                ]
+              },
+              {
+                "filename": "/app/src/server.ts",
+                "function": "?",
+                "lineno": 87,
+                "in_app": true,
+                "module": "server.ts",
+                "colno": 29,
+                "pre_context": [
+                  "            ? [",
+                  "                { productId: 1, quantity: 1 },",
+                  "                { productId: 4, quantity: 1 },",
+                  "              ]",
+                  "            : [{ productId: 1, quantity: 1 }];"
+                ],
+                "context_line": "        json(response, 200, calculateCart(items));",
+                "post_context": [
+                  "      } else if (request.method === \"POST\" && url.pathname === \"/api/orders\") {",
+                  "        json(response, 201, checkout((await body(request)) as Checkout));",
+                  "      } else if (request.method === \"GET\" && url.pathname === \"/api/orders/count\") {",
+                  "        json(response, 200, { count: orderCount() });",
+                  "      } else {"
+                ]
+              },
+              {
+                "filename": "/app/src/cart.ts",
+                "function": "calculateCart",
+                "lineno": 4,
+                "in_app": true,
+                "module": "cart.ts",
+                "colno": 23,
+                "pre_context": [
+                  "import { findProduct, type CartItem } from \"./store.ts\";",
+                  "",
+                  "export function calculateCart(items: CartItem[]) {"
+                ],
+                "context_line": "  const lines = items.map((item) => {",
+                "post_context": [
+                  "    const product = findProduct(item.productId)!;",
+                  "    return {",
+                  "      productId: item.productId,",
+                  "      name: product.name,",
+                  "      quantity: item.quantity,"
+                ]
+              },
+              {
+                "filename": "<anonymous>",
+                "function": "Array.map",
+                "in_app": false,
+                "module": "<anonymous>"
+              },
+              {
+                "filename": "/app/src/cart.ts",
+                "function": "?",
+                "lineno": 8,
+                "in_app": true,
+                "module": "cart.ts",
+                "colno": 21,
+                "pre_context": [
+                  "export function calculateCart(items: CartItem[]) {",
+                  "  const lines = items.map((item) => {",
+                  "    const product = findProduct(item.productId)!;",
+                  "    return {",
+                  "      productId: item.productId,"
+                ],
+                "context_line": "      name: product.name,",
+                "post_context": [
+                  "      quantity: item.quantity,",
+                  "      subtotal: product.price * item.quantity,",
+                  "    };",
+                  "  });",
+                  "  return { lines, total: lines.reduce((sum, line) => sum + line.subtotal, 0) };"
+                ]
+              }
+            ]
+          },
+          "mechanism": {
+            "type": "generic",
+            "handled": true
+          }
+        }
+      ]
+    },
+    "level": "error",
+    "platform": "node",
+    "contexts": {
+      "trace": {
+        "trace_id": "80a8517917b04d81bea5154d922a4a7b",
+        "span_id": "afa8589ef1eb0d4b"
+      },
+      "runtime": {
+        "name": "node",
+        "version": "v26.15.1"
+      },
+      "app": {
+        "app_start_time": "2026-12-27T23:43:27.991Z",
+        "app_memory": 130756608,
+        "free_memory": 3333861376
+      },
+      "os": {
+        "kernel_version": "7.0.14-linuxkit",
+        "name": "Alpine Linux",
+        "version": "3.25.1\n"
+      },
+      "device": {
+        "boot_time": "2026-12-27T19:45:46.862Z",
+        "arch": "arm64",
+        "memory_size": 4107067392,
+        "free_memory": 3334987776,
+        "processor_count": 4,
+        "cpu_description": "unknown",
+        "processor_frequency": 0
+      },
+      "culture": {
+        "locale": "en-US",
+        "timezone": "UTC"
+      },
+      "cloud_resource": {}
+    },
+    "server_name": "742a3dbba4ff",
+    "sdk": {
+      "integrations": [
+        "EventFilters",
+        "FunctionToString",
+        "LinkedErrors",
+        "RequestData",
+        "NodeSystemError",
+        "ConversationId",
+        "Console",
+        "Http",
+        "NodeFetch",
+        "OnUncaughtException",
+        "OnUnhandledRejection",
+        "ContextLines",
+        "LocalVariablesAsync",
+        "AwsLambdaWeb",
+        "Context",
+        "ChildProcess",
+        "WorkerThreads",
+        "ProcessSession",
+        "Modules",
+        "Express",
+        "Fastify",
+        "Hapi",
+        "Hono",
+        "Koa",
+        "Nitro",
+        "SpanStreaming"
+      ],
+      "name": "sentry.javascript.node",
+      "version": "11.11.0",
+      "packages": [
+        {
+          "name": "npm:@sentry/node",
+          "version": "11.11.0"
+        }
+      ]
+    },
+    "transaction": "GET /api/cart",
+    "breadcrumbs": [
+      {
+        "timestamp": 1798415008.3,
+        "category": "console",
+        "data": {
+          "arguments": [
+            "{\"listening\":{\"address\":\"0.0.0.0\",\"family\":\"IPv4\",\"port\":8080},\"release\":\"0652cddcd3d47d44bbd84f37f91633c76642c8fd\",\"runId\":\"load-04\"}"
+          ],
+          "logger": "console"
+        },
+        "level": "log",
+        "message": "{\"listening\":{\"address\":\"0.0.0.0\",\"family\":\"IPv4\",\"port\":8080},\"release\":\"0652cddcd3d47d44bbd84f37f91633c76642c8fd\",\"runId\":\"load-04\"}"
+      },
+      {
+        "timestamp": 1798415008.527,
+        "category": "http",
+        "message": "GET /api/cart",
+        "level": "info"
+      }
+    ],
+    "request": {
+      "headers": {
+        "host": "127.0.0.1:8080",
+        "connection": "keep-alive",
+        "content-type": "application/json",
+        "x-run-id": "load-04",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "accept-encoding": "gzip, deflate"
+      },
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/api/cart?saved=1",
+      "cookies": {},
+      "query_string": "saved=1"
+    },
+    "user": {
+      "ip_address": "127.0.0.1"
+    },
+    "modules": {
+      "@sentry/node": "11.11.0",
+      "@types/node": "26.6.6",
+      "knip": "6.44.1",
+      "oxfmt": "0.76.0",
+      "oxlint": "1.91.0",
+      "stylelint": "17.16.0",
+      "stylelint-config-standard": "40.0.0",
+      "typescript": "7.0.2",
+      "vitest": "5.1.0"
+    }
+  },
+  "durationMs": 56223,
+  "configHash": "d6f3c7823ad0e9ef8539fb6db011b7a4019a1bc7fe07c6c9f4cc903ad1833ca1",
+  "inputHash": "ea9d5079ee43351e1972990cbae8e6aa8ec524af2e582c72daec21db2db9b6e9",
+  "baseSha": "0652cddcd3d47d44bbd84f37f91633c76642c8fd",
+  "baseline": {
+    "passed": false,
+    "targetPassed": false,
+    "controlsPassed": true,
+    "release": "0652cddcd3d47d44bbd84f37f91633c76642c8fd",
+    "runId": "4414b864-4fc8-4911-bbde-9cdb4fa84716",
+    "errors": 3,
+    "successes": 0,
+    "checks": [
+      {
+        "name": "control:catalog",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "control:cart",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "control:coupon",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "target:cart:0",
+        "status": 500,
+        "passed": false
+      },
+      {
+        "name": "target:cart:1",
+        "status": 500,
+        "passed": false
+      },
+      {
+        "name": "target:cart:2",
+        "status": 500,
+        "passed": false
+      }
+    ],
+    "failures": [
+      "target:cart:0: статус 500: {\"error\":\"Операция не выполнена\",\"eventId\":\"0ed5d266db6a42bd9f28cda1ed4bba90\",\"requestId\":\"b4c2280a-b524-446d-b38e-3b6a4ed68056\"}",
+      "target:cart:1: статус 500: {\"error\":\"Операция не выполнена\",\"eventId\":\"c93fcb4a6a8046e59b8dd5e5b24ff3d6\",\"requestId\":\"d88ec99e-e040-4585-b3cd-1da248f1dd04\"}",
+      "target:cart:2: статус 500: {\"error\":\"Операция не выполнена\",\"eventId\":\"70b3dcb09d73482b8933b34aa308e6b4\",\"requestId\":\"d3ffae77-951a-4e0b-b13c-fa822a401f4a\"}"
+    ]
+  },
+  "baselineChecks": {
+    "passed": true,
+    "output": "$ make test\npnpm test\n$ vitest run\n\n RUN  v5.1.0 .\n\n ✓ tests/application.test.ts (7 tests) 245ms\n\n Test Files  1 passed (1)\n      Tests  7 passed (7)\n   Start at  23:56:13\n   Duration  335ms (tests 91%, transform 6%, import 2%, worker 1%)\n\n\n$ make lint\npnpm lint\n$ pnpm typecheck && oxlint . && oxfmt --check .\n$ tsc --noEmit\nFound 0 warnings and 0 errors.\nFinished in 48ms on 18 files with 233 rules using 12 threads.\nChecking formatting...\n\nAll matched files use the correct format.\nFinished in 25ms on 19 files using 12 threads.\n\n"
+  },
+  "investigation": {
+    "stop": "COMPLETE",
+    "report": {
+      "incidentKey": "b0a992818fe4d8704ad34e76",
+      "title": "TypeError при GET /api/cart?saved=1: чтение name у несуществующего товара",
+      "facts": [
+        {
+          "claim": "Событие: TypeError «Cannot read properties of undefined (reading 'name')» на маршруте GET /api/cart, release 0652cddc, run_id load-04, запрос с query saved=1.",
+          "refs": [
+            "event:c247a7c8ea1c4cbd9ca862b39aeed852"
+          ]
+        },
+        {
+          "claim": "В server.ts при saved=1 корзина собирается из двух позиций: productId 1 и productId 4. Без saved=1 только productId 1.",
+          "refs": [
+            "source:src/server.ts:1-80:e5cfe874191c",
+            "source:src/server.ts:81-160:e5cfe874191c"
+          ]
+        },
+        {
+          "claim": "В cart.ts calculateCart для каждой позиции вызывает findProduct(item.productId)! и сразу читает product.name и product.price. Non-null оператор `!` не проверяет результат во время выполнения.",
+          "refs": [
+            "source:src/cart.ts:1-80:2ac0791cc806"
+          ]
+        },
+        {
+          "claim": "В стеке кадр cart.ts:8 (product.name) стоит внутри items.map в calculateCart, вызванном из server.ts:87 для ветки /api/cart.",
+          "refs": [
+            "event:c247a7c8ea1c4cbd9ca862b39aeed852",
+            "source:src/cart.ts:1-80:2ac0791cc806"
+          ]
+        },
+        {
+          "claim": "store.ts: findProduct ищет товар только среди products(), а products() выбирает WHERE active = 1. Товар 4 «Старая редакция книги» посеян с active = 0, поэтому findProduct(4) возвращает undefined.",
+          "refs": [
+            "source:src/store.ts:1-80:4705ce4fb85e"
+          ]
+        },
+        {
+          "claim": "Ошибка не перехвачена внутри cart.ts. Она попала в catch в server.ts, ушла в Sentry.captureException и вернулась клиенту как 500.",
+          "refs": [
+            "source:src/server.ts:81-160:e5cfe874191c",
+            "event:c247a7c8ea1c4cbd9ca862b39aeed852"
+          ]
+        },
+        {
+          "claim": "В tests/application.test.ts проверка /api/cart вызывается без saved=1 и ожидает total 240000. Ветка saved=1 с неактивным товаром этим тестом не покрыта.",
+          "refs": [
+            "source:tests/application.test.ts:1-80:c860299808c1"
+          ]
+        }
+      ],
+      "hypotheses": [
+        {
+          "claim": "Главная причина: ветка saved=1 в server.ts добавляет productId 4, который неактивен и не возвращается findProduct. calculateCart обращается к undefined.name. Ошибка возникает в коде, который готовит данные корзины (server.ts), и в коде, который их принимает без проверки (cart.ts с `!`).",
+          "refs": [
+            "source:src/server.ts:81-160:e5cfe874191c",
+            "source:src/cart.ts:1-80:2ac0791cc806",
+            "source:src/store.ts:1-80:4705ce4fb85e",
+            "event:c247a7c8ea1c4cbd9ca862b39aeed852"
+          ],
+          "check": "Вызвать GET /api/cart?saved=1 в lab-окружении и убедиться, что ответ 500 с тем же eventId. Затем вызвать SELECT id, active FROM products WHERE id = 4 в shop.sqlite и подтвердить active = 0. Для воспроизведения в тесте: вызвать /api/cart?saved=1 и ожидать не 500."
+        },
+        {
+          "claim": "Возможна рассинхронизация данных: в lab-базе товар 4 мог быть активирован или удалён после посева, а сохранённая корзина по-прежнему ссылается на него. Тогда findProduct вернул бы undefined по другой причине, но механизм ошибки тот же: отсутствующий товар без проверки.",
+          "refs": [
+            "source:src/store.ts:1-80:4705ce4fb85e",
+            "source:src/cart.ts:1-80:2ac0791cc806"
+          ],
+          "check": "Сравнить состояние таблицы products в lab-БД (DATA_DIR) с INSERT OR IGNORE из store.ts. Проверить, менялась ли строка id=4 вручную или другим процессом."
+        }
+      ],
+      "questions": [
+        "Какое состояние таблицы products было в lab-окружении в момент запроса load-04? Код посева задаёт active=0 для товара 4, но реальная БД в событии не видна.",
+        "Должна ли сохранённая корзина (saved=1) показывать неактивные товары молча, пропускать их или возвращать ошибку клиенту? Это продуктовое решение, из кода его не вывести.",
+        "Есть ли в ветке saved=1 намеренный вызов с неактивным товаром, или это ошибка сборки корзины?"
+      ],
+      "action": "Исправить calculateCart: проверять результат findProduct и не использовать `!`. Для неактивного товара выбрать поведение (пропустить позицию или вернуть понятную ошибку 4xx), согласовав его с владельцем продукта. Добавить тест на GET /api/cart?saved=1 в tests/application.test.ts. Заодно проверить состояние products в lab-БД, как указано в check.",
+      "decision": "repair"
+    },
+    "validationErrors": [],
+    "evidence": [
+      {
+        "id": "event:c247a7c8ea1c4cbd9ca862b39aeed852",
+        "kind": "event",
+        "value": {
+          "event_id": "c247a7c8ea1c4cbd9ca862b39aeed852",
+          "timestamp": 1798415008.527,
+          "release": "0652cddcd3d47d44bbd84f37f91633c76642c8fd",
+          "environment": "lab",
+          "tags": {
+            "route": "/api/cart",
+            "run_id": "load-04",
+            "request_id": "cc7dd33d-a9b6-4c6c-be14-bdfef264f9b9"
+          },
+          "exception": {
+            "values": [
+              {
+                "type": "TypeError",
+                "value": "Cannot read properties of undefined (reading 'name')",
+                "stacktrace": {
+                  "frames": [
+                    {
+                      "filename": "node:events",
+                      "function": "Server.emit",
+                      "lineno": 514,
+                      "in_app": false,
+                      "module": "node:events",
+                      "colno": 20
+                    },
+                    {
+                      "filename": "/app/src/server.ts",
+                      "function": "Server.?",
+                      "lineno": 37,
+                      "in_app": true,
+                      "module": "server.ts",
+                      "colno": 15,
+                      "pre_context": [
+                        "  \"/api.js\": [\"api.js\", \"text/javascript; charset=utf-8\"],",
+                        "  \"/style.css\": [\"style.css\", \"text/css; charset=utf-8\"],",
+                        "};",
+                        "",
+                        "const server = createServer((request, response) => {"
+                      ],
+                      "context_line": "  void Sentry.withIsolationScope(async (scope) => {",
+                      "post_context": [
+                        "    const url = new URL(request.url || \"/\", \"http://localhost\");",
+                        "    const requestId = randomUUID();",
+                        "    const attempt = String(request.headers[\"x-run-id\"] || runId).slice(0, 128);",
+                        "    const started = performance.now();",
+                        "    scope.setTags({ run_id: attempt, request_id: requestId, route: url.pathname });"
+                      ]
+                    },
+                    {
+                      "filename": "/app/node_modules/.pnpm/@sentry+core@11.11.0/node_modules/@sentry/core/build/esm/currentScopes.js",
+                      "function": "Module.withIsolationScope",
+                      "lineno": 50,
+                      "in_app": false,
+                      "module": "@sentry.core.build.esm:currentScopes",
+                      "colno": 14,
+                      "pre_context": [
+                        "    if (!isolationScope) {",
+                        "      return acs.withIsolationScope(callback);",
+                        "    }",
+                        "    return acs.withSetIsolationScope(isolationScope, callback);",
+                        "  }"
+                      ],
+                      "context_line": "  return acs.withIsolationScope(rest[0]);",
+                      "post_context": [
+                        "}",
+                        "function getClient() {",
+                        "  return getCurrentScope().getClient();",
+                        "}",
+                        "function getTraceContextFromScope(scope) {"
+                      ]
+                    },
+                    {
+                      "filename": "/app/node_modules/.pnpm/@sentry+server-utils@11.11.0/node_modules/@sentry/server-utils/build/esm/async-context.js",
+                      "function": "Object.withIsolationScope",
+                      "lineno": 39,
+                      "in_app": false,
+                      "module": "@sentry.server-utils.build.esm:async-context",
+                      "colno": 25,
+                      "pre_context": [
+                        "      scope.setPropagationContext({",
+                        "        traceId: generateTraceId(),",
+                        "        sampleRand: _INTERNAL_safeMathRandom()",
+                        "      });",
+                        "    }"
+                      ],
+                      "context_line": "    return asyncStorage.run({ scope, isolationScope }, () => {",
+                      "post_context": [
+                        "      return callback(isolationScope);",
+                        "    });",
+                        "  }",
+                        "  function withSetIsolationScope(isolationScope, callback) {",
+                        "    const scope = getScopes().scope.clone();"
+                      ]
+                    },
+                    {
+                      "filename": "node:internal/async_local_storage/async_context_frame",
+                      "function": "AsyncLocalStorage.run",
+                      "lineno": 66,
+                      "in_app": false,
+                      "module": "async_context_frame",
+                      "colno": 14
+                    },
+                    {
+                      "filename": "/app/node_modules/.pnpm/@sentry+server-utils@11.11.0/node_modules/@sentry/server-utils/build/esm/async-context.js",
+                      "function": "?",
+                      "lineno": 40,
+                      "in_app": false,
+                      "module": "@sentry.server-utils.build.esm:async-context",
+                      "colno": 14,
+                      "pre_context": [
+                        "        traceId: generateTraceId(),",
+                        "        sampleRand: _INTERNAL_safeMathRandom()",
+                        "      });",
+                        "    }",
+                        "    return asyncStorage.run({ scope, isolationScope }, () => {"
+                      ],
+                      "context_line": "      return callback(isolationScope);",
+                      "post_context": [
+                        "    });",
+                        "  }",
+                        "  function withSetIsolationScope(isolationScope, callback) {",
+                        "    const scope = getScopes().scope.clone();",
+                        "    return asyncStorage.run({ scope, isolationScope }, () => {"
+                      ]
+                    },
+                    {
+                      "filename": "/app/src/server.ts",
+                      "function": "?",
+                      "lineno": 87,
+                      "in_app": true,
+                      "module": "server.ts",
+                      "colno": 29,
+                      "pre_context": [
+                        "            ? [",
+                        "                { productId: 1, quantity: 1 },",
+                        "                { productId: 4, quantity: 1 },",
+                        "              ]",
+                        "            : [{ productId: 1, quantity: 1 }];"
+                      ],
+                      "context_line": "        json(response, 200, calculateCart(items));",
+                      "post_context": [
+                        "      } else if (request.method === \"POST\" && url.pathname === \"/api/orders\") {",
+                        "        json(response, 201, checkout((await body(request)) as Checkout));",
+                        "      } else if (request.method === \"GET\" && url.pathname === \"/api/orders/count\") {",
+                        "        json(response, 200, { count: orderCount() });",
+                        "      } else {"
+                      ]
+                    },
+                    {
+                      "filename": "/app/src/cart.ts",
+                      "function": "calculateCart",
+                      "lineno": 4,
+                      "in_app": true,
+                      "module": "cart.ts",
+                      "colno": 23,
+                      "pre_context": [
+                        "import { findProduct, type CartItem } from \"./store.ts\";",
+                        "",
+                        "export function calculateCart(items: CartItem[]) {"
+                      ],
+                      "context_line": "  const lines = items.map((item) => {",
+                      "post_context": [
+                        "    const product = findProduct(item.productId)!;",
+                        "    return {",
+                        "      productId: item.productId,",
+                        "      name: product.name,",
+                        "      quantity: item.quantity,"
+                      ]
+                    },
+                    {
+                      "filename": "<anonymous>",
+                      "function": "Array.map",
+                      "in_app": false,
+                      "module": "<anonymous>"
+                    },
+                    {
+                      "filename": "/app/src/cart.ts",
+                      "function": "?",
+                      "lineno": 8,
+                      "in_app": true,
+                      "module": "cart.ts",
+                      "colno": 21,
+                      "pre_context": [
+                        "export function calculateCart(items: CartItem[]) {",
+                        "  const lines = items.map((item) => {",
+                        "    const product = findProduct(item.productId)!;",
+                        "    return {",
+                        "      productId: item.productId,"
+                      ],
+                      "context_line": "      name: product.name,",
+                      "post_context": [
+                        "      quantity: item.quantity,",
+                        "      subtotal: product.price * item.quantity,",
+                        "    };",
+                        "  });",
+                        "  return { lines, total: lines.reduce((sum, line) => sum + line.subtotal, 0) };"
+                      ]
+                    }
+                  ]
+                },
+                "mechanism": {
+                  "type": "generic",
+                  "handled": true
+                }
+              }
+            ]
+          },
+          "level": "error",
+          "platform": "node",
+          "contexts": {
+            "trace": {
+              "trace_id": "80a8517917b04d81bea5154d922a4a7b",
+              "span_id": "afa8589ef1eb0d4b"
+            },
+            "runtime": {
+              "name": "node",
+              "version": "v26.15.1"
+            },
+            "app": {
+              "app_start_time": "2026-12-27T23:43:27.991Z",
+              "app_memory": 130756608,
+              "free_memory": 3333861376
+            },
+            "os": {
+              "kernel_version": "7.0.14-linuxkit",
+              "name": "Alpine Linux",
+              "version": "3.25.1\n"
+            },
+            "device": {
+              "boot_time": "2026-12-27T19:45:46.862Z",
+              "arch": "arm64",
+              "memory_size": 4107067392,
+              "free_memory": 3334987776,
+              "processor_count": 4,
+              "cpu_description": "unknown",
+              "processor_frequency": 0
+            },
+            "culture": {
+              "locale": "en-US",
+              "timezone": "UTC"
+            },
+            "cloud_resource": {}
+          },
+          "server_name": "742a3dbba4ff",
+          "sdk": {
+            "integrations": [
+              "EventFilters",
+              "FunctionToString",
+              "LinkedErrors",
+              "RequestData",
+              "NodeSystemError",
+              "ConversationId",
+              "Console",
+              "Http",
+              "NodeFetch",
+              "OnUncaughtException",
+              "OnUnhandledRejection",
+              "ContextLines",
+              "LocalVariablesAsync",
+              "AwsLambdaWeb",
+              "Context",
+              "ChildProcess",
+              "WorkerThreads",
+              "ProcessSession",
+              "Modules",
+              "Express",
+              "Fastify",
+              "Hapi",
+              "Hono",
+              "Koa",
+              "Nitro",
+              "SpanStreaming"
+            ],
+            "name": "sentry.javascript.node",
+            "version": "11.11.0",
+            "packages": [
+              {
+                "name": "npm:@sentry/node",
+                "version": "11.11.0"
+              }
+            ]
+          },
+          "transaction": "GET /api/cart",
+          "breadcrumbs": [
+            {
+              "timestamp": 1798415008.3,
+              "category": "console",
+              "data": {
+                "arguments": [
+                  "{\"listening\":{\"address\":\"0.0.0.0\",\"family\":\"IPv4\",\"port\":8080},\"release\":\"0652cddcd3d47d44bbd84f37f91633c76642c8fd\",\"runId\":\"load-04\"}"
+                ],
+                "logger": "console"
+              },
+              "level": "log",
+              "message": "{\"listening\":{\"address\":\"0.0.0.0\",\"family\":\"IPv4\",\"port\":8080},\"release\":\"0652cddcd3d47d44bbd84f37f91633c76642c8fd\",\"runId\":\"load-04\"}"
+            },
+            {
+              "timestamp": 1798415008.527,
+              "category": "http",
+              "message": "GET /api/cart",
+              "level": "info"
+            }
+          ],
+          "request": {
+            "headers": {
+              "host": "127.0.0.1:8080",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "x-run-id": "load-04",
+              "accept": "*/*",
+              "accept-language": "*",
+              "sec-fetch-mode": "cors",
+              "user-agent": "node",
+              "accept-encoding": "gzip, deflate"
+            },
+            "method": "GET",
+            "url": "http://127.0.0.1:8080/api/cart?saved=1",
+            "cookies": {},
+            "query_string": "saved=1"
+          },
+          "user": {
+            "ip_address": "127.0.0.1"
+          },
+          "modules": {
+            "@sentry/node": "11.11.0",
+            "@types/node": "26.6.6",
+            "knip": "6.44.1",
+            "oxfmt": "0.76.0",
+            "oxlint": "1.91.0",
+            "stylelint": "17.16.0",
+            "stylelint-config-standard": "40.0.0",
+            "typescript": "7.0.2",
+            "vitest": "5.1.0"
+          }
+        }
+      },
+      {
+        "id": "source:src/server.ts:1-80:e5cfe874191c",
+        "kind": "source",
+        "value": {
+          "path": "src/server.ts",
+          "from": 1,
+          "lines": [
+            "import { Sentry, writeRequest } from \"./telemetry.ts\";",
+            "import { createServer, type IncomingMessage, type ServerResponse } from \"node:http\";",
+            "import { readFile } from \"node:fs/promises\";",
+            "import { fileURLToPath } from \"node:url\";",
+            "import { randomUUID } from \"node:crypto\";",
+            "import { products, closeStore, orderCount } from \"./store.ts\";",
+            "import { searchProducts } from \"./search.ts\";",
+            "import { calculateCart } from \"./cart.ts\";",
+            "import { checkout, type Checkout } from \"./checkout.ts\";",
+            "import { release, runId } from \"./config.ts\";",
+            "",
+            "function json(response: ServerResponse, status: number, body: unknown) {",
+            "  response.writeHead(status, { \"content-type\": \"application/json; charset=utf-8\" });",
+            "  response.end(JSON.stringify(body));",
+            "}",
+            "",
+            "async function body(request: IncomingMessage): Promise<unknown> {",
+            "  const parts: Buffer[] = [];",
+            "  let size = 0;",
+            "  for await (const part of request) {",
+            "    const buffer = Buffer.from(part);",
+            "    size += buffer.length;",
+            "    if (size > 65536) throw new Error(\"Request body exceeds limit\");",
+            "    parts.push(buffer);",
+            "  }",
+            "  return JSON.parse(Buffer.concat(parts).toString(\"utf8\"));",
+            "}",
+            "",
+            "const assets: Record<string, [string, string]> = {",
+            "  \"/\": [\"index.html\", \"text/html; charset=utf-8\"],",
+            "  \"/app.js\": [\"app.js\", \"text/javascript; charset=utf-8\"],",
+            "  \"/api.js\": [\"api.js\", \"text/javascript; charset=utf-8\"],",
+            "  \"/style.css\": [\"style.css\", \"text/css; charset=utf-8\"],",
+            "};",
+            "",
+            "const server = createServer((request, response) => {",
+            "  void Sentry.withIsolationScope(async (scope) => {",
+            "    const url = new URL(request.url || \"/\", \"http://localhost\");",
+            "    const requestId = randomUUID();",
+            "    const attempt = String(request.headers[\"x-run-id\"] || runId).slice(0, 128);",
+            "    const started = performance.now();",
+            "    scope.setTags({ run_id: attempt, request_id: requestId, route: url.pathname });",
+            "    scope.addBreadcrumb({",
+            "      category: \"http\",",
+            "      message: `${request.method} ${url.pathname}`,",
+            "      level: \"info\",",
+            "    });",
+            "    response.setHeader(\"x-request-id\", requestId);",
+            "    response.setHeader(\"x-release\", release);",
+            "    response.on(\"finish\", () => {",
+            "      if (url.pathname === \"/health\") return;",
+            "      writeRequest({",
+            "        timestamp: new Date().toISOString(),",
+            "        requestId,",
+            "        runId: attempt,",
+            "        release,",
+            "        method: request.method,",
+            "        path: url.pathname,",
+            "        status: response.statusCode,",
+            "        durationMs: Math.round(performance.now() - started),",
+            "      });",
+            "    });",
+            "    try {",
+            "      if (process.env.ENABLE_TEST_ERROR === \"1\" && url.pathname === \"/__test__/error\") {",
+            "        throw new Error(\"Telemetry probe\");",
+            "      } else if (request.method === \"GET\" && assets[url.pathname]) {",
+            "        const [file, contentType] = assets[url.pathname];",
+            "        const content = await readFile(",
+            "          fileURLToPath(new URL(`../public/${file}`, import.meta.url)),",
+            "        );",
+            "        response.writeHead(200, { \"content-type\": contentType });",
+            "        response.end(content);",
+            "      } else if (request.method === \"GET\" && url.pathname === \"/health\") {",
+            "        json(response, 200, { status: \"ok\", release, runId });",
+            "      } else if (request.method === \"GET\" && url.pathname === \"/api/products\") {",
+            "        json(response, 200, { products: products() });",
+            "      } else if (request.method === \"GET\" && url.pathname === \"/api/search\") {",
+            "        json(response, 200, { products: searchProducts(url.searchParams) });",
+            "      } else if (request.method === \"GET\" && url.pathname === \"/api/cart\") {",
+            "        const items ="
+          ]
+        }
+      },
+      {
+        "id": "source:src/store.ts:1-80:4705ce4fb85e",
+        "kind": "source",
+        "value": {
+          "path": "src/store.ts",
+          "from": 1,
+          "lines": [
+            "import { DatabaseSync } from \"node:sqlite\";",
+            "import { mkdirSync } from \"node:fs\";",
+            "import { join } from \"node:path\";",
+            "import { dataDir } from \"./config.ts\";",
+            "",
+            "export type Product = { id: number; name: string; price: number; active: number };",
+            "export type CartItem = { productId: number; quantity: number };",
+            "",
+            "mkdirSync(dataDir, { recursive: true });",
+            "const db = new DatabaseSync(join(dataDir, \"shop.sqlite\"));",
+            "db.exec(`",
+            "  CREATE TABLE IF NOT EXISTS products (",
+            "    id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL, active INTEGER NOT NULL",
+            "  );",
+            "  CREATE TABLE IF NOT EXISTS orders (",
+            "    id INTEGER PRIMARY KEY AUTOINCREMENT, total INTEGER NOT NULL, created_at TEXT NOT NULL",
+            "  );",
+            "  INSERT OR IGNORE INTO products VALUES",
+            "    (1, 'Книга об архитектуре', 240000, 1),",
+            "    (2, 'Блокнот инженера', 65000, 1),",
+            "    (3, 'Кружка разработчика', 90000, 1),",
+            "    (4, 'Старая редакция книги', 120000, 0);",
+            "`);",
+            "",
+            "export function products(): Product[] {",
+            "  return db.prepare(\"SELECT * FROM products WHERE active = 1 ORDER BY id\").all() as Product[];",
+            "}",
+            "",
+            "export function findProduct(id: number): Product | undefined {",
+            "  return products().find((product) => product.id === id);",
+            "}",
+            "",
+            "export function createOrder(total: number) {",
+            "  const createdAt = new Date().toISOString();",
+            "  const result = db",
+            "    .prepare(\"INSERT INTO orders (total, created_at) VALUES (?, ?)\")",
+            "    .run(total, createdAt);",
+            "  return { id: Number(result.lastInsertRowid), total, createdAt };",
+            "}",
+            "",
+            "export function orderCount() {",
+            "  const row = db.prepare(\"SELECT COUNT(*) AS count FROM orders\").get();",
+            "  return Number(row?.count);",
+            "}",
+            "",
+            "export function closeStore() {",
+            "  db.close();",
+            "}",
+            ""
+          ]
+        }
+      },
+      {
+        "id": "source:src/cart.ts:1-80:2ac0791cc806",
+        "kind": "source",
+        "value": {
+          "path": "src/cart.ts",
+          "from": 1,
+          "lines": [
+            "import { findProduct, type CartItem } from \"./store.ts\";",
+            "",
+            "export function calculateCart(items: CartItem[]) {",
+            "  const lines = items.map((item) => {",
+            "    const product = findProduct(item.productId)!;",
+            "    return {",
+            "      productId: item.productId,",
+            "      name: product.name,",
+            "      quantity: item.quantity,",
+            "      subtotal: product.price * item.quantity,",
+            "    };",
+            "  });",
+            "  return { lines, total: lines.reduce((sum, line) => sum + line.subtotal, 0) };",
+            "}",
+            ""
+          ]
+        }
+      },
+      {
+        "id": "source:tests/application.test.ts:1-80:c860299808c1",
+        "kind": "source",
+        "value": {
+          "path": "tests/application.test.ts",
+          "from": 1,
+          "lines": [
+            "import { afterAll, beforeAll, describe, expect, test } from \"vitest\";",
+            "import { spawn, type ChildProcess } from \"node:child_process\";",
+            "import { mkdtemp, readFile, rm } from \"node:fs/promises\";",
+            "import { tmpdir } from \"node:os\";",
+            "import { join } from \"node:path\";",
+            "import { once } from \"node:events\";",
+            "",
+            "let child: ChildProcess;",
+            "let dir: string;",
+            "let base: string;",
+            "let logs = \"\";",
+            "",
+            "beforeAll(async () => {",
+            "  dir = await mkdtemp(join(tmpdir(), \"incident-lab-test-\"));",
+            "  child = spawn(process.execPath, [\"src/server.ts\"], {",
+            "    env: {",
+            "      ...process.env,",
+            "      DATA_DIR: dir,",
+            "      PORT: \"0\",",
+            "      HOST: \"127.0.0.1\",",
+            "      RELEASE: \"test-sha\",",
+            "      RUN_ID: \"test-run\",",
+            "      ENABLE_TEST_ERROR: \"1\",",
+            "    },",
+            "    stdio: [\"ignore\", \"pipe\", \"pipe\"],",
+            "  });",
+            "  child.stderr?.on(\"data\", (chunk) => {",
+            "    logs += chunk.toString();",
+            "  });",
+            "  const startup = new Promise<void>((resolve, reject) => {",
+            "    const timer = setTimeout(() => reject(new Error(`Server startup timed out: ${logs}`)), 10000);",
+            "    child.once(\"exit\", (code) => {",
+            "      clearTimeout(timer);",
+            "      reject(new Error(`Server exited ${code}: ${logs}`));",
+            "    });",
+            "    child.stdout?.on(\"data\", (chunk) => {",
+            "      for (const line of chunk.toString().trim().split(\"\\n\")) {",
+            "        const message = JSON.parse(line);",
+            "        if (message.listening) {",
+            "          base = `http://127.0.0.1:${message.listening.port}`;",
+            "          clearTimeout(timer);",
+            "          resolve();",
+            "        }",
+            "      }",
+            "    });",
+            "  });",
+            "  await startup;",
+            "});",
+            "",
+            "afterAll(async () => {",
+            "  if (child && child.exitCode === null) {",
+            "    const stopped = once(child, \"exit\");",
+            "    child.kill(\"SIGTERM\");",
+            "    await stopped;",
+            "  }",
+            "  if (dir) await rm(dir, { recursive: true, force: true });",
+            "});",
+            "",
+            "describe(\"running application\", () => {",
+            "  test(\"serves the interface and identifies the running release\", async () => {",
+            "    const page = await fetch(`${base}/`);",
+            "    expect(await page.text()).toContain(\"Магазин инженера\");",
+            "    const response = await fetch(`${base}/health`);",
+            "    expect(await response.json()).toEqual({ status: \"ok\", release: \"test-sha\", runId: \"test-run\" });",
+            "    expect(response.headers.get(\"x-release\")).toBe(\"test-sha\");",
+            "  });",
+            "",
+            "  test(\"returns active catalog products and a current cart\", async () => {",
+            "    const catalog = await fetch(`${base}/api/products`).then((r) => r.json());",
+            "    expect(catalog.products).toHaveLength(3);",
+            "    const response = await fetch(`${base}/api/cart`);",
+            "    expect(response.status).toBe(200);",
+            "    expect(await response.json()).toMatchObject({ total: 240000 });",
+            "  });",
+            "",
+            "  test(\"records actual SDK exceptions and successful traffic independently\", async () => {",
+            "    const response = await fetch(`${base}/__test__/error`, {",
+            "      headers: { \"x-run-id\": \"capture-test\" },",
+            "    });",
+            "    expect(response.status).toBe(500);"
+          ]
+        }
+      },
+      {
+        "id": "source:src/server.ts:81-160:e5cfe874191c",
+        "kind": "source",
+        "value": {
+          "path": "src/server.ts",
+          "from": 81,
+          "lines": [
+            "          url.searchParams.get(\"saved\") === \"1\"",
+            "            ? [",
+            "                { productId: 1, quantity: 1 },",
+            "                { productId: 4, quantity: 1 },",
+            "              ]",
+            "            : [{ productId: 1, quantity: 1 }];",
+            "        json(response, 200, calculateCart(items));",
+            "      } else if (request.method === \"POST\" && url.pathname === \"/api/orders\") {",
+            "        json(response, 201, checkout((await body(request)) as Checkout));",
+            "      } else if (request.method === \"GET\" && url.pathname === \"/api/orders/count\") {",
+            "        json(response, 200, { count: orderCount() });",
+            "      } else {",
+            "        json(response, 404, { error: \"Not found\" });",
+            "      }",
+            "    } catch (error) {",
+            "      const eventId = Sentry.captureException(error);",
+            "      await Sentry.flush(2000);",
+            "      json(response, 500, { error: \"Операция не выполнена\", eventId, requestId });",
+            "    }",
+            "  }).catch((error: unknown) => {",
+            "    console.error(error);",
+            "    if (!response.headersSent) json(response, 503, { error: \"Telemetry unavailable\" });",
+            "    else response.end();",
+            "  });",
+            "});",
+            "",
+            "server.listen(Number(process.env.PORT || 8080), process.env.HOST || \"127.0.0.1\", () => {",
+            "  console.log(JSON.stringify({ listening: server.address(), release, runId }));",
+            "});",
+            "",
+            "function stop() {",
+            "  server.close(() => {",
+            "    void Sentry.close(2000).finally(() => {",
+            "      closeStore();",
+            "    });",
+            "  });",
+            "}",
+            "process.once(\"SIGTERM\", stop);",
+            "process.once(\"SIGINT\", stop);",
+            ""
+          ]
+        }
+      },
+      {
+        "id": "source:tests/application.test.ts:81-160:c860299808c1",
+        "kind": "source",
+        "value": {
+          "path": "tests/application.test.ts",
+          "from": 81,
+          "lines": [
+            "    const result = await response.json();",
+            "    const events = (await readFile(join(dir, \"events.jsonl\"), \"utf8\"))",
+            "      .trim()",
+            "      .split(\"\\n\")",
+            "      .map((line) => JSON.parse(line));",
+            "    const event = events.find((item) => item.event_id === result.eventId);",
+            "    expect(event).toMatchObject({",
+            "      release: \"test-sha\",",
+            "      tags: { run_id: \"capture-test\", route: \"/__test__/error\" },",
+            "    });",
+            "    expect(event.exception.values.at(-1).stacktrace.frames.length).toBeGreaterThan(0);",
+            "    expect(event.breadcrumbs.length).toBeGreaterThan(0);",
+            "    const requests = await readFile(join(dir, \"requests.jsonl\"), \"utf8\");",
+            "    expect(requests).toContain('\"status\":200');",
+            "    await expect",
+            "      .poll(",
+            "        async () =>",
+            "          (await readFile(join(dir, \"requests.jsonl\"), \"utf8\"))",
+            "            .trim()",
+            "            .split(\"\\n\")",
+            "            .map((line) => JSON.parse(line))",
+            "            .find((record) => record.requestId === result.requestId),",
+            "        { timeout: 2000 },",
+            "      )",
+            "      .toMatchObject({ status: 500, path: \"/__test__/error\", runId: \"capture-test\" });",
+            "  });",
+            "",
+            "  test(\"searches available catalog products using the server contract\", async () => {",
+            "    const response = await fetch(`${base}/api/search?q=${encodeURIComponent(\"книга\")}`);",
+            "    expect(response.status).toBe(200);",
+            "    expect(await response.json()).toMatchObject({",
+            "      products: [{ id: 1, name: \"Книга об архитектуре\" }],",
+            "    });",
+            "  });",
+            "",
+            "  test(\"persists an order with a supported coupon and calculates money in kopecks\", async () => {",
+            "    const response = await fetch(`${base}/api/orders`, {",
+            "      method: \"POST\",",
+            "      headers: { \"content-type\": \"application/json\" },",
+            "      body: JSON.stringify({ items: [{ productId: 1, quantity: 1 }], coupon: \"WELCOME\" }),",
+            "    });",
+            "    expect(response.status).toBe(201);",
+            "    expect(await response.json()).toMatchObject({ id: 1, total: 216000 });",
+            "    const count = await fetch(`${base}/api/orders/count`).then((result) => result.json());",
+            "    expect(count.count).toBe(1);",
+            "  });",
+            "",
+            "  test(\"does not leak a previous request scope into the next exception\", async () => {",
+            "    const response = await fetch(`${base}/__test__/error`, {",
+            "      headers: { \"x-run-id\": \"second-run\" },",
+            "    });",
+            "    const { eventId } = await response.json();",
+            "    const events = (await readFile(join(dir, \"events.jsonl\"), \"utf8\"))",
+            "      .trim()",
+            "      .split(\"\\n\")",
+            "      .map((line) => JSON.parse(line));",
+            "    expect(events.find((item) => item.event_id === eventId)?.tags.run_id).toBe(\"second-run\");",
+            "  });",
+            "",
+            "  test(\"returns 404 for unknown files without exposing source code\", async () => {",
+            "    const response = await fetch(`${base}/src/store.ts`);",
+            "    expect(response.status).toBe(404);",
+            "  });",
+            "});",
+            ""
+          ]
+        }
+      }
+    ],
+    "trace": [
+      {
+        "name": "read_event",
+        "args": {},
+        "result": {
+          "ok": true,
+          "data": {
+            "event_id": "c247a7c8ea1c4cbd9ca862b39aeed852",
+            "timestamp": 1798415008.527,
+            "release": "0652cddcd3d47d44bbd84f37f91633c76642c8fd",
+            "environment": "lab",
+            "tags": {
+              "route": "/api/cart",
+              "run_id": "load-04",
+              "request_id": "cc7dd33d-a9b6-4c6c-be14-bdfef264f9b9"
+            },
+            "exception": {
+              "values": [
+                {
+                  "type": "TypeError",
+                  "value": "Cannot read properties of undefined (reading 'name')",
+                  "stacktrace": {
+                    "frames": [
+                      {
+                        "filename": "node:events",
+                        "function": "Server.emit",
+                        "lineno": 514,
+                        "in_app": false,
+                        "module": "node:events",
+                        "colno": 20
+                      },
+                      {
+                        "filename": "/app/src/server.ts",
+                        "function": "Server.?",
+                        "lineno": 37,
+                        "in_app": true,
+                        "module": "server.ts",
+                        "colno": 15,
+                        "pre_context": [
+                          "  \"/api.js\": [\"api.js\", \"text/javascript; charset=utf-8\"],",
+                          "  \"/style.css\": [\"style.css\", \"text/css; charset=utf-8\"],",
+                          "};",
+                          "",
+                          "const server = createServer((request, response) => {"
+                        ],
+                        "context_line": "  void Sentry.withIsolationScope(async (scope) => {",
+                        "post_context": [
+                          "    const url = new URL(request.url || \"/\", \"http://localhost\");",
+                          "    const requestId = randomUUID();",
+                          "    const attempt = String(request.headers[\"x-run-id\"] || runId).slice(0, 128);",
+                          "    const started = performance.now();",
+                          "    scope.setTags({ run_id: attempt, request_id: requestId, route: url.pathname });"
+                        ]
+                      },
+                      {
+                        "filename": "/app/node_modules/.pnpm/@sentry+core@11.11.0/node_modules/@sentry/core/build/esm/currentScopes.js",
+                        "function": "Module.withIsolationScope",
+                        "lineno": 50,
+                        "in_app": false,
+                        "module": "@sentry.core.build.esm:currentScopes",
+                        "colno": 14,
+                        "pre_context": [
+                          "    if (!isolationScope) {",
+                          "      return acs.withIsolationScope(callback);",
+                          "    }",
+                          "    return acs.withSetIsolationScope(isolationScope, callback);",
+                          "  }"
+                        ],
+                        "context_line": "  return acs.withIsolationScope(rest[0]);",
+                        "post_context": [
+                          "}",
+                          "function getClient() {",
+                          "  return getCurrentScope().getClient();",
+                          "}",
+                          "function getTraceContextFromScope(scope) {"
+                        ]
+                      },
+                      {
+                        "filename": "/app/node_modules/.pnpm/@sentry+server-utils@11.11.0/node_modules/@sentry/server-utils/build/esm/async-context.js",
+                        "function": "Object.withIsolationScope",
+                        "lineno": 39,
+                        "in_app": false,
+                        "module": "@sentry.server-utils.build.esm:async-context",
+                        "colno": 25,
+                        "pre_context": [
+                          "      scope.setPropagationContext({",
+                          "        traceId: generateTraceId(),",
+                          "        sampleRand: _INTERNAL_safeMathRandom()",
+                          "      });",
+                          "    }"
+                        ],
+                        "context_line": "    return asyncStorage.run({ scope, isolationScope }, () => {",
+                        "post_context": [
+                          "      return callback(isolationScope);",
+                          "    });",
+                          "  }",
+                          "  function withSetIsolationScope(isolationScope, callback) {",
+                          "    const scope = getScopes().scope.clone();"
+                        ]
+                      },
+                      {
+                        "filename": "node:internal/async_local_storage/async_context_frame",
+                        "function": "AsyncLocalStorage.run",
+                        "lineno": 66,
+                        "in_app": false,
+                        "module": "async_context_frame",
+                        "colno": 14
+                      },
+                      {
+                        "filename": "/app/node_modules/.pnpm/@sentry+server-utils@11.11.0/node_modules/@sentry/server-utils/build/esm/async-context.js",
+                        "function": "?",
+                        "lineno": 40,
+                        "in_app": false,
+                        "module": "@sentry.server-utils.build.esm:async-context",
+                        "colno": 14,
+                        "pre_context": [
+                          "        traceId: generateTraceId(),",
+                          "        sampleRand: _INTERNAL_safeMathRandom()",
+                          "      });",
+                          "    }",
+                          "    return asyncStorage.run({ scope, isolationScope }, () => {"
+                        ],
+                        "context_line": "      return callback(isolationScope);",
+                        "post_context": [
+                          "    });",
+                          "  }",
+                          "  function withSetIsolationScope(isolationScope, callback) {",
+                          "    const scope = getScopes().scope.clone();",
+                          "    return asyncStorage.run({ scope, isolationScope }, () => {"
+                        ]
+                      },
+                      {
+                        "filename": "/app/src/server.ts",
+                        "function": "?",
+                        "lineno": 87,
+                        "in_app": true,
+                        "module": "server.ts",
+                        "colno": 29,
+                        "pre_context": [
+                          "            ? [",
+                          "                { productId: 1, quantity: 1 },",
+                          "                { productId: 4, quantity: 1 },",
+                          "              ]",
+                          "            : [{ productId: 1, quantity: 1 }];"
+                        ],
+                        "context_line": "        json(response, 200, calculateCart(items));",
+                        "post_context": [
+                          "      } else if (request.method === \"POST\" && url.pathname === \"/api/orders\") {",
+                          "        json(response, 201, checkout((await body(request)) as Checkout));",
+                          "      } else if (request.method === \"GET\" && url.pathname === \"/api/orders/count\") {",
+                          "        json(response, 200, { count: orderCount() });",
+                          "      } else {"
+                        ]
+                      },
+                      {
+                        "filename": "/app/src/cart.ts",
+                        "function": "calculateCart",
+                        "lineno": 4,
+                        "in_app": true,
+                        "module": "cart.ts",
+                        "colno": 23,
+                        "pre_context": [
+                          "import { findProduct, type CartItem } from \"./store.ts\";",
+                          "",
+                          "export function calculateCart(items: CartItem[]) {"
+                        ],
+                        "context_line": "  const lines = items.map((item) => {",
+                        "post_context": [
+                          "    const product = findProduct(item.productId)!;",
+                          "    return {",
+                          "      productId: item.productId,",
+                          "      name: product.name,",
+                          "      quantity: item.quantity,"
+                        ]
+                      },
+                      {
+                        "filename": "<anonymous>",
+                        "function": "Array.map",
+                        "in_app": false,
+                        "module": "<anonymous>"
+                      },
+                      {
+                        "filename": "/app/src/cart.ts",
+                        "function": "?",
+                        "lineno": 8,
+                        "in_app": true,
+                        "module": "cart.ts",
+                        "colno": 21,
+                        "pre_context": [
+                          "export function calculateCart(items: CartItem[]) {",
+                          "  const lines = items.map((item) => {",
+                          "    const product = findProduct(item.productId)!;",
+                          "    return {",
+                          "      productId: item.productId,"
+                        ],
+                        "context_line": "      name: product.name,",
+                        "post_context": [
+                          "      quantity: item.quantity,",
+                          "      subtotal: product.price * item.quantity,",
+                          "    };",
+                          "  });",
+                          "  return { lines, total: lines.reduce((sum, line) => sum + line.subtotal, 0) };"
+                        ]
+                      }
+                    ]
+                  },
+                  "mechanism": {
+                    "type": "generic",
+                    "handled": true
+                  }
+                }
+              ]
+            },
+            "level": "error",
+            "platform": "node",
+            "contexts": {
+              "trace": {
+                "trace_id": "80a8517917b04d81bea5154d922a4a7b",
+                "span_id": "afa8589ef1eb0d4b"
+              },
+              "runtime": {
+                "name": "node",
+                "version": "v26.15.1"
+              },
+              "app": {
+                "app_start_time": "2026-12-27T23:43:27.991Z",
+                "app_memory": 130756608,
+                "free_memory": 3333861376
+              },
+              "os": {
+                "kernel_version": "7.0.14-linuxkit",
+                "name": "Alpine Linux",
+                "version": "3.25.1\n"
+              },
+              "device": {
+                "boot_time": "2026-12-27T19:45:46.862Z",
+                "arch": "arm64",
+                "memory_size": 4107067392,
+                "free_memory": 3334987776,
+                "processor_count": 4,
+                "cpu_description": "unknown",
+                "processor_frequency": 0
+              },
+              "culture": {
+                "locale": "en-US",
+                "timezone": "UTC"
+              },
+              "cloud_resource": {}
+            },
+            "server_name": "742a3dbba4ff",
+            "sdk": {
+              "integrations": [
+                "EventFilters",
+                "FunctionToString",
+                "LinkedErrors",
+                "RequestData",
+                "NodeSystemError",
+                "ConversationId",
+                "Console",
+                "Http",
+                "NodeFetch",
+                "OnUncaughtException",
+                "OnUnhandledRejection",
+                "ContextLines",
+                "LocalVariablesAsync",
+                "AwsLambdaWeb",
+                "Context",
+                "ChildProcess",
+                "WorkerThreads",
+                "ProcessSession",
+                "Modules",
+                "Express",
+                "Fastify",
+                "Hapi",
+                "Hono",
+                "Koa",
+                "Nitro",
+                "SpanStreaming"
+              ],
+              "name": "sentry.javascript.node",
+              "version": "11.11.0",
+              "packages": [
+                {
+                  "name": "npm:@sentry/node",
+                  "version": "11.11.0"
+                }
+              ]
+            },
+            "transaction": "GET /api/cart",
+            "breadcrumbs": [
+              {
+                "timestamp": 1798415008.3,
+                "category": "console",
+                "data": {
+                  "arguments": [
+                    "{\"listening\":{\"address\":\"0.0.0.0\",\"family\":\"IPv4\",\"port\":8080},\"release\":\"0652cddcd3d47d44bbd84f37f91633c76642c8fd\",\"runId\":\"load-04\"}"
+                  ],
+                  "logger": "console"
+                },
+                "level": "log",
+                "message": "{\"listening\":{\"address\":\"0.0.0.0\",\"family\":\"IPv4\",\"port\":8080},\"release\":\"0652cddcd3d47d44bbd84f37f91633c76642c8fd\",\"runId\":\"load-04\"}"
+              },
+              {
+                "timestamp": 1798415008.527,
+                "category": "http",
+                "message": "GET /api/cart",
+                "level": "info"
+              }
+            ],
+            "request": {
+              "headers": {
+                "host": "127.0.0.1:8080",
+                "connection": "keep-alive",
+                "content-type": "application/json",
+                "x-run-id": "load-04",
+                "accept": "*/*",
+                "accept-language": "*",
+                "sec-fetch-mode": "cors",
+                "user-agent": "node",
+                "accept-encoding": "gzip, deflate"
+              },
+              "method": "GET",
+              "url": "http://127.0.0.1:8080/api/cart?saved=1",
+              "cookies": {},
+              "query_string": "saved=1"
+            },
+            "user": {
+              "ip_address": "127.0.0.1"
+            },
+            "modules": {
+              "@sentry/node": "11.11.0",
+              "@types/node": "26.6.6",
+              "knip": "6.44.1",
+              "oxfmt": "0.76.0",
+              "oxlint": "1.91.0",
+              "stylelint": "17.16.0",
+              "stylelint-config-standard": "40.0.0",
+              "typescript": "7.0.2",
+              "vitest": "5.1.0"
+            }
+          },
+          "evidence": [
+            {
+              "id": "event:c247a7c8ea1c4cbd9ca862b39aeed852",
+              "kind": "event",
+              "value": {
+                "event_id": "c247a7c8ea1c4cbd9ca862b39aeed852",
+                "timestamp": 1798415008.527,
+                "release": "0652cddcd3d47d44bbd84f37f91633c76642c8fd",
+                "environment": "lab",
+                "tags": {
+                  "route": "/api/cart",
+                  "run_id": "load-04",
+                  "request_id": "cc7dd33d-a9b6-4c6c-be14-bdfef264f9b9"
+                },
+                "exception": {
+                  "values": [
+                    {
+                      "type": "TypeError",
+                      "value": "Cannot read properties of undefined (reading 'name')",
+                      "stacktrace": {
+                        "frames": [
+                          {
+                            "filename": "node:events",
+                            "function": "Server.emit",
+                            "lineno": 514,
+                            "in_app": false,
+                            "module": "node:events",
+                            "colno": 20
+                          },
+                          {
+                            "filename": "/app/src/server.ts",
+                            "function": "Server.?",
+                            "lineno": 37,
+                            "in_app": true,
+                            "module": "server.ts",
+                            "colno": 15,
+                            "pre_context": [
+                              "  \"/api.js\": [\"api.js\", \"text/javascript; charset=utf-8\"],",
+                              "  \"/style.css\": [\"style.css\", \"text/css; charset=utf-8\"],",
+                              "};",
+                              "",
+                              "const server = createServer((request, response) => {"
+                            ],
+                            "context_line": "  void Sentry.withIsolationScope(async (scope) => {",
+                            "post_context": [
+                              "    const url = new URL(request.url || \"/\", \"http://localhost\");",
+                              "    const requestId = randomUUID();",
+                              "    const attempt = String(request.headers[\"x-run-id\"] || runId).slice(0, 128);",
+                              "    const started = performance.now();",
+                              "    scope.setTags({ run_id: attempt, request_id: requestId, route: url.pathname });"
+                            ]
+                          },
+                          {
+                            "filename": "/app/node_modules/.pnpm/@sentry+core@11.11.0/node_modules/@sentry/core/build/esm/currentScopes.js",
+                            "function": "Module.withIsolationScope",
+                            "lineno": 50,
+                            "in_app": false,
+                            "module": "@sentry.core.build.esm:currentScopes",
+                            "colno": 14,
+                            "pre_context": [
+                              "    if (!isolationScope) {",
+                              "      return acs.withIsolationScope(callback);",
+                              "    }",
+                              "    return acs.withSetIsolationScope(isolationScope, callback);",
+                              "  }"
+                            ],
+                            "context_line": "  return acs.withIsolationScope(rest[0]);",
+                            "post_context": [
+                              "}",
+                              "function getClient() {",
+                              "  return getCurrentScope().getClient();",
+                              "}",
+                              "function getTraceContextFromScope(scope) {"
+                            ]
+                          },
+                          {
+                            "filename": "/app/node_modules/.pnpm/@sentry+server-utils@11.11.0/node_modules/@sentry/server-utils/build/esm/async-context.js",
+                            "function": "Object.withIsolationScope",
+                            "lineno": 39,
+                            "in_app": false,
+                            "module": "@sentry.server-utils.build.esm:async-context",
+                            "colno": 25,
+                            "pre_context": [
+                              "      scope.setPropagationContext({",
+                              "        traceId: generateTraceId(),",
+                              "        sampleRand: _INTERNAL_safeMathRandom()",
+                              "      });",
+                              "    }"
+                            ],
+                            "context_line": "    return asyncStorage.run({ scope, isolationScope }, () => {",
+                            "post_context": [
+                              "      return callback(isolationScope);",
+                              "    });",
+                              "  }",
+                              "  function withSetIsolationScope(isolationScope, callback) {",
+                              "    const scope = getScopes().scope.clone();"
+                            ]
+                          },
+                          {
+                            "filename": "node:internal/async_local_storage/async_context_frame",
+                            "function": "AsyncLocalStorage.run",
+                            "lineno": 66,
+                            "in_app": false,
+                            "module": "async_context_frame",
+                            "colno": 14
+                          },
+                          {
+                            "filename": "/app/node_modules/.pnpm/@sentry+server-utils@11.11.0/node_modules/@sentry/server-utils/build/esm/async-context.js",
+                            "function": "?",
+                            "lineno": 40,
+                            "in_app": false,
+                            "module": "@sentry.server-utils.build.esm:async-context",
+                            "colno": 14,
+                            "pre_context": [
+                              "        traceId: generateTraceId(),",
+                              "        sampleRand: _INTERNAL_safeMathRandom()",
+                              "      });",
+                              "    }",
+                              "    return asyncStorage.run({ scope, isolationScope }, () => {"
+                            ],
+                            "context_line": "      return callback(isolationScope);",
+                            "post_context": [
+                              "    });",
+                              "  }",
+                              "  function withSetIsolationScope(isolationScope, callback) {",
+                              "    const scope = getScopes().scope.clone();",
+                              "    return asyncStorage.run({ scope, isolationScope }, () => {"
+                            ]
+                          },
+                          {
+                            "filename": "/app/src/server.ts",
+                            "function": "?",
+                            "lineno": 87,
+                            "in_app": true,
+                            "module": "server.ts",
+                            "colno": 29,
+                            "pre_context": [
+                              "            ? [",
+                              "                { productId: 1, quantity: 1 },",
+                              "                { productId: 4, quantity: 1 },",
+                              "              ]",
+                              "            : [{ productId: 1, quantity: 1 }];"
+                            ],
+                            "context_line": "        json(response, 200, calculateCart(items));",
+                            "post_context": [
+                              "      } else if (request.method === \"POST\" && url.pathname === \"/api/orders\") {",
+                              "        json(response, 201, checkout((await body(request)) as Checkout));",
+                              "      } else if (request.method === \"GET\" && url.pathname === \"/api/orders/count\") {",
+                              "        json(response, 200, { count: orderCount() });",
+                              "      } else {"
+                            ]
+                          },
+                          {
+                            "filename": "/app/src/cart.ts",
+                            "function": "calculateCart",
+                            "lineno": 4,
+                            "in_app": true,
+                            "module": "cart.ts",
+                            "colno": 23,
+                            "pre_context": [
+                              "import { findProduct, type CartItem } from \"./store.ts\";",
+                              "",
+                              "export function calculateCart(items: CartItem[]) {"
+                            ],
+                            "context_line": "  const lines = items.map((item) => {",
+                            "post_context": [
+                              "    const product = findProduct(item.productId)!;",
+                              "    return {",
+                              "      productId: item.productId,",
+                              "      name: product.name,",
+                              "      quantity: item.quantity,"
+                            ]
+                          },
+                          {
+                            "filename": "<anonymous>",
+                            "function": "Array.map",
+                            "in_app": false,
+                            "module": "<anonymous>"
+                          },
+                          {
+                            "filename": "/app/src/cart.ts",
+                            "function": "?",
+                            "lineno": 8,
+                            "in_app": true,
+                            "module": "cart.ts",
+                            "colno": 21,
+                            "pre_context": [
+                              "export function calculateCart(items: CartItem[]) {",
+                              "  const lines = items.map((item) => {",
+                              "    const product = findProduct(item.productId)!;",
+                              "    return {",
+                              "      productId: item.productId,"
+                            ],
+                            "context_line": "      name: product.name,",
+                            "post_context": [
+                              "      quantity: item.quantity,",
+                              "      subtotal: product.price * item.quantity,",
+                              "    };",
+                              "  });",
+                              "  return { lines, total: lines.reduce((sum, line) => sum + line.subtotal, 0) };"
+                            ]
+                          }
+                        ]
+                      },
+                      "mechanism": {
+                        "type": "generic",
+                        "handled": true
+                      }
+                    }
+                  ]
+                },
+                "level": "error",
+                "platform": "node",
+                "contexts": {
+                  "trace": {
+                    "trace_id": "80a8517917b04d81bea5154d922a4a7b",
+                    "span_id": "afa8589ef1eb0d4b"
+                  },
+                  "runtime": {
+                    "name": "node",
+                    "version": "v26.15.1"
+                  },
+                  "app": {
+                    "app_start_time": "2026-12-27T23:43:27.991Z",
+                    "app_memory": 130756608,
+                    "free_memory": 3333861376
+                  },
+                  "os": {
+                    "kernel_version": "7.0.14-linuxkit",
+                    "name": "Alpine Linux",
+                    "version": "3.25.1\n"
+                  },
+                  "device": {
+                    "boot_time": "2026-12-27T19:45:46.862Z",
+                    "arch": "arm64",
+                    "memory_size": 4107067392,
+                    "free_memory": 3334987776,
+                    "processor_count": 4,
+                    "cpu_description": "unknown",
+                    "processor_frequency": 0
+                  },
+                  "culture": {
+                    "locale": "en-US",
+                    "timezone": "UTC"
+                  },
+                  "cloud_resource": {}
+                },
+                "server_name": "742a3dbba4ff",
+                "sdk": {
+                  "integrations": [
+                    "EventFilters",
+                    "FunctionToString",
+                    "LinkedErrors",
+                    "RequestData",
+                    "NodeSystemError",
+                    "ConversationId",
+                    "Console",
+                    "Http",
+                    "NodeFetch",
+                    "OnUncaughtException",
+                    "OnUnhandledRejection",
+                    "ContextLines",
+                    "LocalVariablesAsync",
+                    "AwsLambdaWeb",
+                    "Context",
+                    "ChildProcess",
+                    "WorkerThreads",
+                    "ProcessSession",
+                    "Modules",
+                    "Express",
+                    "Fastify",
+                    "Hapi",
+                    "Hono",
+                    "Koa",
+                    "Nitro",
+                    "SpanStreaming"
+                  ],
+                  "name": "sentry.javascript.node",
+                  "version": "11.11.0",
+                  "packages": [
+                    {
+                      "name": "npm:@sentry/node",
+                      "version": "11.11.0"
+                    }
+                  ]
+                },
+                "transaction": "GET /api/cart",
+                "breadcrumbs": [
+                  {
+                    "timestamp": 1798415008.3,
+                    "category": "console",
+                    "data": {
+                      "arguments": [
+                        "{\"listening\":{\"address\":\"0.0.0.0\",\"family\":\"IPv4\",\"port\":8080},\"release\":\"0652cddcd3d47d44bbd84f37f91633c76642c8fd\",\"runId\":\"load-04\"}"
+                      ],
+                      "logger": "console"
+                    },
+                    "level": "log",
+                    "message": "{\"listening\":{\"address\":\"0.0.0.0\",\"family\":\"IPv4\",\"port\":8080},\"release\":\"0652cddcd3d47d44bbd84f37f91633c76642c8fd\",\"runId\":\"load-04\"}"
+                  },
+                  {
+                    "timestamp": 1798415008.527,
+                    "category": "http",
+                    "message": "GET /api/cart",
+                    "level": "info"
+                  }
+                ],
+                "request": {
+                  "headers": {
+                    "host": "127.0.0.1:8080",
+                    "connection": "keep-alive",
+                    "content-type": "application/json",
+                    "x-run-id": "load-04",
+                    "accept": "*/*",
+                    "accept-language": "*",
+                    "sec-fetch-mode": "cors",
+                    "user-agent": "node",
+                    "accept-encoding": "gzip, deflate"
+                  },
+                  "method": "GET",
+                  "url": "http://127.0.0.1:8080/api/cart?saved=1",
+                  "cookies": {},
+                  "query_string": "saved=1"
+                },
+                "user": {
+                  "ip_address": "127.0.0.1"
+                },
+                "modules": {
+                  "@sentry/node": "11.11.0",
+                  "@types/node": "26.6.6",
+                  "knip": "6.44.1",
+                  "oxfmt": "0.76.0",
+                  "oxlint": "1.91.0",
+                  "stylelint": "17.16.0",
+                  "stylelint-config-standard": "40.0.0",
+                  "typescript": "7.0.2",
+                  "vitest": "5.1.0"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "list_files",
+        "args": {},
+        "result": {
+          "ok": true,
+          "data": [
+            "Makefile",
+            "README.md",
+            "package.json",
+            "public/api.js",
+            "public/app.js",
+            "public/index.html",
+            "public/style.css",
+            "src/cart.ts",
+            "src/checkout.ts",
+            "src/config.ts",
+            "src/search.ts",
+            "src/server.ts",
+            "src/store.ts",
+            "src/telemetry.ts",
+            "tests/application.test.ts",
+            "tsconfig.json"
+          ]
+        }
+      },
+      {
+        "name": "read_file",
+        "args": {
+          "path": "src/server.ts",
+          "from": 1,
+          "to": 80
+        },
+        "result": {
+          "ok": true,
+          "data": {
+            "path": "src/server.ts",
+            "from": 1,
+            "lines": [
+              "import { Sentry, writeRequest } from \"./telemetry.ts\";",
+              "import { createServer, type IncomingMessage, type ServerResponse } from \"node:http\";",
+              "import { readFile } from \"node:fs/promises\";",
+              "import { fileURLToPath } from \"node:url\";",
+              "import { randomUUID } from \"node:crypto\";",
+              "import { products, closeStore, orderCount } from \"./store.ts\";",
+              "import { searchProducts } from \"./search.ts\";",
+              "import { calculateCart } from \"./cart.ts\";",
+              "import { checkout, type Checkout } from \"./checkout.ts\";",
+              "import { release, runId } from \"./config.ts\";",
+              "",
+              "function json(response: ServerResponse, status: number, body: unknown) {",
+              "  response.writeHead(status, { \"content-type\": \"application/json; charset=utf-8\" });",
+              "  response.end(JSON.stringify(body));",
+              "}",
+              "",
+              "async function body(request: IncomingMessage): Promise<unknown> {",
+              "  const parts: Buffer[] = [];",
+              "  let size = 0;",
+              "  for await (const part of request) {",
+              "    const buffer = Buffer.from(part);",
+              "    size += buffer.length;",
+              "    if (size > 65536) throw new Error(\"Request body exceeds limit\");",
+              "    parts.push(buffer);",
+              "  }",
+              "  return JSON.parse(Buffer.concat(parts).toString(\"utf8\"));",
+              "}",
+              "",
+              "const assets: Record<string, [string, string]> = {",
+              "  \"/\": [\"index.html\", \"text/html; charset=utf-8\"],",
+              "  \"/app.js\": [\"app.js\", \"text/javascript; charset=utf-8\"],",
+              "  \"/api.js\": [\"api.js\", \"text/javascript; charset=utf-8\"],",
+              "  \"/style.css\": [\"style.css\", \"text/css; charset=utf-8\"],",
+              "};",
+              "",
+              "const server = createServer((request, response) => {",
+              "  void Sentry.withIsolationScope(async (scope) => {",
+              "    const url = new URL(request.url || \"/\", \"http://localhost\");",
+              "    const requestId = randomUUID();",
+              "    const attempt = String(request.headers[\"x-run-id\"] || runId).slice(0, 128);",
+              "    const started = performance.now();",
+              "    scope.setTags({ run_id: attempt, request_id: requestId, route: url.pathname });",
+              "    scope.addBreadcrumb({",
+              "      category: \"http\",",
+              "      message: `${request.method} ${url.pathname}`,",
+              "      level: \"info\",",
+              "    });",
+              "    response.setHeader(\"x-request-id\", requestId);",
+              "    response.setHeader(\"x-release\", release);",
+              "    response.on(\"finish\", () => {",
+              "      if (url.pathname === \"/health\") return;",
+              "      writeRequest({",
+              "        timestamp: new Date().toISOString(),",
+              "        requestId,",
+              "        runId: attempt,",
+              "        release,",
+              "        method: request.method,",
+              "        path: url.pathname,",
+              "        status: response.statusCode,",
+              "        durationMs: Math.round(performance.now() - started),",
+              "      });",
+              "    });",
+              "    try {",
+              "      if (process.env.ENABLE_TEST_ERROR === \"1\" && url.pathname === \"/__test__/error\") {",
+              "        throw new Error(\"Telemetry probe\");",
+              "      } else if (request.method === \"GET\" && assets[url.pathname]) {",
+              "        const [file, contentType] = assets[url.pathname];",
+              "        const content = await readFile(",
+              "          fileURLToPath(new URL(`../public/${file}`, import.meta.url)),",
+              "        );",
+              "        response.writeHead(200, { \"content-type\": contentType });",
+              "        response.end(content);",
+              "      } else if (request.method === \"GET\" && url.pathname === \"/health\") {",
+              "        json(response, 200, { status: \"ok\", release, runId });",
+              "      } else if (request.method === \"GET\" && url.pathname === \"/api/products\") {",
+              "        json(response, 200, { products: products() });",
+              "      } else if (request.method === \"GET\" && url.pathname === \"/api/search\") {",
+              "        json(response, 200, { products: searchProducts(url.searchParams) });",
+              "      } else if (request.method === \"GET\" && url.pathname === \"/api/cart\") {",
+              "        const items ="
+            ]
+          },
+          "evidence": [
+            {
+              "id": "source:src/server.ts:1-80:e5cfe874191c",
+              "kind": "source",
+              "value": {
+                "path": "src/server.ts",
+                "from": 1,
+                "lines": [
+                  "import { Sentry, writeRequest } from \"./telemetry.ts\";",
+                  "import { createServer, type IncomingMessage, type ServerResponse } from \"node:http\";",
+                  "import { readFile } from \"node:fs/promises\";",
+                  "import { fileURLToPath } from \"node:url\";",
+                  "import { randomUUID } from \"node:crypto\";",
+                  "import { products, closeStore, orderCount } from \"./store.ts\";",
+                  "import { searchProducts } from \"./search.ts\";",
+                  "import { calculateCart } from \"./cart.ts\";",
+                  "import { checkout, type Checkout } from \"./checkout.ts\";",
+                  "import { release, runId } from \"./config.ts\";",
+                  "",
+                  "function json(response: ServerResponse, status: number, body: unknown) {",
+                  "  response.writeHead(status, { \"content-type\": \"application/json; charset=utf-8\" });",
+                  "  response.end(JSON.stringify(body));",
+                  "}",
+                  "",
+                  "async function body(request: IncomingMessage): Promise<unknown> {",
+                  "  const parts: Buffer[] = [];",
+                  "  let size = 0;",
+                  "  for await (const part of request) {",
+                  "    const buffer = Buffer.from(part);",
+                  "    size += buffer.length;",
+                  "    if (size > 65536) throw new Error(\"Request body exceeds limit\");",
+                  "    parts.push(buffer);",
+                  "  }",
+                  "  return JSON.parse(Buffer.concat(parts).toString(\"utf8\"));",
+                  "}",
+                  "",
+                  "const assets: Record<string, [string, string]> = {",
+                  "  \"/\": [\"index.html\", \"text/html; charset=utf-8\"],",
+                  "  \"/app.js\": [\"app.js\", \"text/javascript; charset=utf-8\"],",
+                  "  \"/api.js\": [\"api.js\", \"text/javascript; charset=utf-8\"],",
+                  "  \"/style.css\": [\"style.css\", \"text/css; charset=utf-8\"],",
+                  "};",
+                  "",
+                  "const server = createServer((request, response) => {",
+                  "  void Sentry.withIsolationScope(async (scope) => {",
+                  "    const url = new URL(request.url || \"/\", \"http://localhost\");",
+                  "    const requestId = randomUUID();",
+                  "    const attempt = String(request.headers[\"x-run-id\"] || runId).slice(0, 128);",
+                  "    const started = performance.now();",
+                  "    scope.setTags({ run_id: attempt, request_id: requestId, route: url.pathname });",
+                  "    scope.addBreadcrumb({",
+                  "      category: \"http\",",
+                  "      message: `${request.method} ${url.pathname}`,",
+                  "      level: \"info\",",
+                  "    });",
+                  "    response.setHeader(\"x-request-id\", requestId);",
+                  "    response.setHeader(\"x-release\", release);",
+                  "    response.on(\"finish\", () => {",
+                  "      if (url.pathname === \"/health\") return;",
+                  "      writeRequest({",
+                  "        timestamp: new Date().toISOString(),",
+                  "        requestId,",
+                  "        runId: attempt,",
+                  "        release,",
+                  "        method: request.method,",
+                  "        path: url.pathname,",
+                  "        status: response.statusCode,",
+                  "        durationMs: Math.round(performance.now() - started),",
+                  "      });",
+                  "    });",
+                  "    try {",
+                  "      if (process.env.ENABLE_TEST_ERROR === \"1\" && url.pathname === \"/__test__/error\") {",
+                  "        throw new Error(\"Telemetry probe\");",
+                  "      } else if (request.method === \"GET\" && assets[url.pathname]) {",
+                  "        const [file, contentType] = assets[url.pathname];",
+                  "        const content = await readFile(",
+                  "          fileURLToPath(new URL(`../public/${file}`, import.meta.url)),",
+                  "        );",
+                  "        response.writeHead(200, { \"content-type\": contentType });",
+                  "        response.end(content);",
+                  "      } else if (request.method === \"GET\" && url.pathname === \"/health\") {",
+                  "        json(response, 200, { status: \"ok\", release, runId });",
+                  "      } else if (request.method === \"GET\" && url.pathname === \"/api/products\") {",
+                  "        json(response, 200, { products: products() });",
+                  "      } else if (request.method === \"GET\" && url.pathname === \"/api/search\") {",
+                  "        json(response, 200, { products: searchProducts(url.searchParams) });",
+                  "      } else if (request.method === \"GET\" && url.pathname === \"/api/cart\") {",
+                  "        const items ="
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "read_file",
+        "args": {
+          "path": "src/store.ts",
+          "from": 1,
+          "to": 80
+        },
+        "result": {
+          "ok": true,
+          "data": {
+            "path": "src/store.ts",
+            "from": 1,
+            "lines": [
+              "import { DatabaseSync } from \"node:sqlite\";",
+              "import { mkdirSync } from \"node:fs\";",
+              "import { join } from \"node:path\";",
+              "import { dataDir } from \"./config.ts\";",
+              "",
+              "export type Product = { id: number; name: string; price: number; active: number };",
+              "export type CartItem = { productId: number; quantity: number };",
+              "",
+              "mkdirSync(dataDir, { recursive: true });",
+              "const db = new DatabaseSync(join(dataDir, \"shop.sqlite\"));",
+              "db.exec(`",
+              "  CREATE TABLE IF NOT EXISTS products (",
+              "    id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL, active INTEGER NOT NULL",
+              "  );",
+              "  CREATE TABLE IF NOT EXISTS orders (",
+              "    id INTEGER PRIMARY KEY AUTOINCREMENT, total INTEGER NOT NULL, created_at TEXT NOT NULL",
+              "  );",
+              "  INSERT OR IGNORE INTO products VALUES",
+              "    (1, 'Книга об архитектуре', 240000, 1),",
+              "    (2, 'Блокнот инженера', 65000, 1),",
+              "    (3, 'Кружка разработчика', 90000, 1),",
+              "    (4, 'Старая редакция книги', 120000, 0);",
+              "`);",
+              "",
+              "export function products(): Product[] {",
+              "  return db.prepare(\"SELECT * FROM products WHERE active = 1 ORDER BY id\").all() as Product[];",
+              "}",
+              "",
+              "export function findProduct(id: number): Product | undefined {",
+              "  return products().find((product) => product.id === id);",
+              "}",
+              "",
+              "export function createOrder(total: number) {",
+              "  const createdAt = new Date().toISOString();",
+              "  const result = db",
+              "    .prepare(\"INSERT INTO orders (total, created_at) VALUES (?, ?)\")",
+              "    .run(total, createdAt);",
+              "  return { id: Number(result.lastInsertRowid), total, createdAt };",
+              "}",
+              "",
+              "export function orderCount() {",
+              "  const row = db.prepare(\"SELECT COUNT(*) AS count FROM orders\").get();",
+              "  return Number(row?.count);",
+              "}",
+              "",
+              "export function closeStore() {",
+              "  db.close();",
+              "}",
+              ""
+            ]
+          },
+          "evidence": [
+            {
+              "id": "source:src/store.ts:1-80:4705ce4fb85e",
+              "kind": "source",
+              "value": {
+                "path": "src/store.ts",
+                "from": 1,
+                "lines": [
+                  "import { DatabaseSync } from \"node:sqlite\";",
+                  "import { mkdirSync } from \"node:fs\";",
+                  "import { join } from \"node:path\";",
+                  "import { dataDir } from \"./config.ts\";",
+                  "",
+                  "export type Product = { id: number; name: string; price: number; active: number };",
+                  "export type CartItem = { productId: number; quantity: number };",
+                  "",
+                  "mkdirSync(dataDir, { recursive: true });",
+                  "const db = new DatabaseSync(join(dataDir, \"shop.sqlite\"));",
+                  "db.exec(`",
+                  "  CREATE TABLE IF NOT EXISTS products (",
+                  "    id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL, active INTEGER NOT NULL",
+                  "  );",
+                  "  CREATE TABLE IF NOT EXISTS orders (",
+                  "    id INTEGER PRIMARY KEY AUTOINCREMENT, total INTEGER NOT NULL, created_at TEXT NOT NULL",
+                  "  );",
+                  "  INSERT OR IGNORE INTO products VALUES",
+                  "    (1, 'Книга об архитектуре', 240000, 1),",
+                  "    (2, 'Блокнот инженера', 65000, 1),",
+                  "    (3, 'Кружка разработчика', 90000, 1),",
+                  "    (4, 'Старая редакция книги', 120000, 0);",
+                  "`);",
+                  "",
+                  "export function products(): Product[] {",
+                  "  return db.prepare(\"SELECT * FROM products WHERE active = 1 ORDER BY id\").all() as Product[];",
+                  "}",
+                  "",
+                  "export function findProduct(id: number): Product | undefined {",
+                  "  return products().find((product) => product.id === id);",
+                  "}",
+                  "",
+                  "export function createOrder(total: number) {",
+                  "  const createdAt = new Date().toISOString();",
+                  "  const result = db",
+                  "    .prepare(\"INSERT INTO orders (total, created_at) VALUES (?, ?)\")",
+                  "    .run(total, createdAt);",
+                  "  return { id: Number(result.lastInsertRowid), total, createdAt };",
+                  "}",
+                  "",
+                  "export function orderCount() {",
+                  "  const row = db.prepare(\"SELECT COUNT(*) AS count FROM orders\").get();",
+                  "  return Number(row?.count);",
+                  "}",
+                  "",
+                  "export function closeStore() {",
+                  "  db.close();",
+                  "}",
+                  ""
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "read_file",
+        "args": {
+          "path": "src/cart.ts",
+          "from": 1,
+          "to": 80
+        },
+        "result": {
+          "ok": true,
+          "data": {
+            "path": "src/cart.ts",
+            "from": 1,
+            "lines": [
+              "import { findProduct, type CartItem } from \"./store.ts\";",
+              "",
+              "export function calculateCart(items: CartItem[]) {",
+              "  const lines = items.map((item) => {",
+              "    const product = findProduct(item.productId)!;",
+              "    return {",
+              "      productId: item.productId,",
+              "      name: product.name,",
+              "      quantity: item.quantity,",
+              "      subtotal: product.price * item.quantity,",
+              "    };",
+              "  });",
+              "  return { lines, total: lines.reduce((sum, line) => sum + line.subtotal, 0) };",
+              "}",
+              ""
+            ]
+          },
+          "evidence": [
+            {
+              "id": "source:src/cart.ts:1-80:2ac0791cc806",
+              "kind": "source",
+              "value": {
+                "path": "src/cart.ts",
+                "from": 1,
+                "lines": [
+                  "import { findProduct, type CartItem } from \"./store.ts\";",
+                  "",
+                  "export function calculateCart(items: CartItem[]) {",
+                  "  const lines = items.map((item) => {",
+                  "    const product = findProduct(item.productId)!;",
+                  "    return {",
+                  "      productId: item.productId,",
+                  "      name: product.name,",
+                  "      quantity: item.quantity,",
+                  "      subtotal: product.price * item.quantity,",
+                  "    };",
+                  "  });",
+                  "  return { lines, total: lines.reduce((sum, line) => sum + line.subtotal, 0) };",
+                  "}",
+                  ""
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "read_file",
+        "args": {
+          "path": "tests/application.test.ts",
+          "from": 1,
+          "to": 80
+        },
+        "result": {
+          "ok": true,
+          "data": {
+            "path": "tests/application.test.ts",
+            "from": 1,
+            "lines": [
+              "import { afterAll, beforeAll, describe, expect, test } from \"vitest\";",
+              "import { spawn, type ChildProcess } from \"node:child_process\";",
+              "import { mkdtemp, readFile, rm } from \"node:fs/promises\";",
+              "import { tmpdir } from \"node:os\";",
+              "import { join } from \"node:path\";",
+              "import { once } from \"node:events\";",
+              "",
+              "let child: ChildProcess;",
+              "let dir: string;",
+              "let base: string;",
+              "let logs = \"\";",
+              "",
+              "beforeAll(async () => {",
+              "  dir = await mkdtemp(join(tmpdir(), \"incident-lab-test-\"));",
+              "  child = spawn(process.execPath, [\"src/server.ts\"], {",
+              "    env: {",
+              "      ...process.env,",
+              "      DATA_DIR: dir,",
+              "      PORT: \"0\",",
+              "      HOST: \"127.0.0.1\",",
+              "      RELEASE: \"test-sha\",",
+              "      RUN_ID: \"test-run\",",
+              "      ENABLE_TEST_ERROR: \"1\",",
+              "    },",
+              "    stdio: [\"ignore\", \"pipe\", \"pipe\"],",
+              "  });",
+              "  child.stderr?.on(\"data\", (chunk) => {",
+              "    logs += chunk.toString();",
+              "  });",
+              "  const startup = new Promise<void>((resolve, reject) => {",
+              "    const timer = setTimeout(() => reject(new Error(`Server startup timed out: ${logs}`)), 10000);",
+              "    child.once(\"exit\", (code) => {",
+              "      clearTimeout(timer);",
+              "      reject(new Error(`Server exited ${code}: ${logs}`));",
+              "    });",
+              "    child.stdout?.on(\"data\", (chunk) => {",
+              "      for (const line of chunk.toString().trim().split(\"\\n\")) {",
+              "        const message = JSON.parse(line);",
+              "        if (message.listening) {",
+              "          base = `http://127.0.0.1:${message.listening.port}`;",
+              "          clearTimeout(timer);",
+              "          resolve();",
+              "        }",
+              "      }",
+              "    });",
+              "  });",
+              "  await startup;",
+              "});",
+              "",
+              "afterAll(async () => {",
+              "  if (child && child.exitCode === null) {",
+              "    const stopped = once(child, \"exit\");",
+              "    child.kill(\"SIGTERM\");",
+              "    await stopped;",
+              "  }",
+              "  if (dir) await rm(dir, { recursive: true, force: true });",
+              "});",
+              "",
+              "describe(\"running application\", () => {",
+              "  test(\"serves the interface and identifies the running release\", async () => {",
+              "    const page = await fetch(`${base}/`);",
+              "    expect(await page.text()).toContain(\"Магазин инженера\");",
+              "    const response = await fetch(`${base}/health`);",
+              "    expect(await response.json()).toEqual({ status: \"ok\", release: \"test-sha\", runId: \"test-run\" });",
+              "    expect(response.headers.get(\"x-release\")).toBe(\"test-sha\");",
+              "  });",
+              "",
+              "  test(\"returns active catalog products and a current cart\", async () => {",
+              "    const catalog = await fetch(`${base}/api/products`).then((r) => r.json());",
+              "    expect(catalog.products).toHaveLength(3);",
+              "    const response = await fetch(`${base}/api/cart`);",
+              "    expect(response.status).toBe(200);",
+              "    expect(await response.json()).toMatchObject({ total: 240000 });",
+              "  });",
+              "",
+              "  test(\"records actual SDK exceptions and successful traffic independently\", async () => {",
+              "    const response = await fetch(`${base}/__test__/error`, {",
+              "      headers: { \"x-run-id\": \"capture-test\" },",
+              "    });",
+              "    expect(response.status).toBe(500);"
+            ]
+          },
+          "evidence": [
+            {
+              "id": "source:tests/application.test.ts:1-80:c860299808c1",
+              "kind": "source",
+              "value": {
+                "path": "tests/application.test.ts",
+                "from": 1,
+                "lines": [
+                  "import { afterAll, beforeAll, describe, expect, test } from \"vitest\";",
+                  "import { spawn, type ChildProcess } from \"node:child_process\";",
+                  "import { mkdtemp, readFile, rm } from \"node:fs/promises\";",
+                  "import { tmpdir } from \"node:os\";",
+                  "import { join } from \"node:path\";",
+                  "import { once } from \"node:events\";",
+                  "",
+                  "let child: ChildProcess;",
+                  "let dir: string;",
+                  "let base: string;",
+                  "let logs = \"\";",
+                  "",
+                  "beforeAll(async () => {",
+                  "  dir = await mkdtemp(join(tmpdir(), \"incident-lab-test-\"));",
+                  "  child = spawn(process.execPath, [\"src/server.ts\"], {",
+                  "    env: {",
+                  "      ...process.env,",
+                  "      DATA_DIR: dir,",
+                  "      PORT: \"0\",",
+                  "      HOST: \"127.0.0.1\",",
+                  "      RELEASE: \"test-sha\",",
+                  "      RUN_ID: \"test-run\",",
+                  "      ENABLE_TEST_ERROR: \"1\",",
+                  "    },",
+                  "    stdio: [\"ignore\", \"pipe\", \"pipe\"],",
+                  "  });",
+                  "  child.stderr?.on(\"data\", (chunk) => {",
+                  "    logs += chunk.toString();",
+                  "  });",
+                  "  const startup = new Promise<void>((resolve, reject) => {",
+                  "    const timer = setTimeout(() => reject(new Error(`Server startup timed out: ${logs}`)), 10000);",
+                  "    child.once(\"exit\", (code) => {",
+                  "      clearTimeout(timer);",
+                  "      reject(new Error(`Server exited ${code}: ${logs}`));",
+                  "    });",
+                  "    child.stdout?.on(\"data\", (chunk) => {",
+                  "      for (const line of chunk.toString().trim().split(\"\\n\")) {",
+                  "        const message = JSON.parse(line);",
+                  "        if (message.listening) {",
+                  "          base = `http://127.0.0.1:${message.listening.port}`;",
+                  "          clearTimeout(timer);",
+                  "          resolve();",
+                  "        }",
+                  "      }",
+                  "    });",
+                  "  });",
+                  "  await startup;",
+                  "});",
+                  "",
+                  "afterAll(async () => {",
+                  "  if (child && child.exitCode === null) {",
+                  "    const stopped = once(child, \"exit\");",
+                  "    child.kill(\"SIGTERM\");",
+                  "    await stopped;",
+                  "  }",
+                  "  if (dir) await rm(dir, { recursive: true, force: true });",
+                  "});",
+                  "",
+                  "describe(\"running application\", () => {",
+                  "  test(\"serves the interface and identifies the running release\", async () => {",
+                  "    const page = await fetch(`${base}/`);",
+                  "    expect(await page.text()).toContain(\"Магазин инженера\");",
+                  "    const response = await fetch(`${base}/health`);",
+                  "    expect(await response.json()).toEqual({ status: \"ok\", release: \"test-sha\", runId: \"test-run\" });",
+                  "    expect(response.headers.get(\"x-release\")).toBe(\"test-sha\");",
+                  "  });",
+                  "",
+                  "  test(\"returns active catalog products and a current cart\", async () => {",
+                  "    const catalog = await fetch(`${base}/api/products`).then((r) => r.json());",
+                  "    expect(catalog.products).toHaveLength(3);",
+                  "    const response = await fetch(`${base}/api/cart`);",
+                  "    expect(response.status).toBe(200);",
+                  "    expect(await response.json()).toMatchObject({ total: 240000 });",
+                  "  });",
+                  "",
+                  "  test(\"records actual SDK exceptions and successful traffic independently\", async () => {",
+                  "    const response = await fetch(`${base}/__test__/error`, {",
+                  "      headers: { \"x-run-id\": \"capture-test\" },",
+                  "    });",
+                  "    expect(response.status).toBe(500);"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "read_file",
+        "args": {
+          "path": "src/server.ts",
+          "from": 81,
+          "to": 160
+        },
+        "result": {
+          "ok": true,
+          "data": {
+            "path": "src/server.ts",
+            "from": 81,
+            "lines": [
+              "          url.searchParams.get(\"saved\") === \"1\"",
+              "            ? [",
+              "                { productId: 1, quantity: 1 },",
+              "                { productId: 4, quantity: 1 },",
+              "              ]",
+              "            : [{ productId: 1, quantity: 1 }];",
+              "        json(response, 200, calculateCart(items));",
+              "      } else if (request.method === \"POST\" && url.pathname === \"/api/orders\") {",
+              "        json(response, 201, checkout((await body(request)) as Checkout));",
+              "      } else if (request.method === \"GET\" && url.pathname === \"/api/orders/count\") {",
+              "        json(response, 200, { count: orderCount() });",
+              "      } else {",
+              "        json(response, 404, { error: \"Not found\" });",
+              "      }",
+              "    } catch (error) {",
+              "      const eventId = Sentry.captureException(error);",
+              "      await Sentry.flush(2000);",
+              "      json(response, 500, { error: \"Операция не выполнена\", eventId, requestId });",
+              "    }",
+              "  }).catch((error: unknown) => {",
+              "    console.error(error);",
+              "    if (!response.headersSent) json(response, 503, { error: \"Telemetry unavailable\" });",
+              "    else response.end();",
+              "  });",
+              "});",
+              "",
+              "server.listen(Number(process.env.PORT || 8080), process.env.HOST || \"127.0.0.1\", () => {",
+              "  console.log(JSON.stringify({ listening: server.address(), release, runId }));",
+              "});",
+              "",
+              "function stop() {",
+              "  server.close(() => {",
+              "    void Sentry.close(2000).finally(() => {",
+              "      closeStore();",
+              "    });",
+              "  });",
+              "}",
+              "process.once(\"SIGTERM\", stop);",
+              "process.once(\"SIGINT\", stop);",
+              ""
+            ]
+          },
+          "evidence": [
+            {
+              "id": "source:src/server.ts:81-160:e5cfe874191c",
+              "kind": "source",
+              "value": {
+                "path": "src/server.ts",
+                "from": 81,
+                "lines": [
+                  "          url.searchParams.get(\"saved\") === \"1\"",
+                  "            ? [",
+                  "                { productId: 1, quantity: 1 },",
+                  "                { productId: 4, quantity: 1 },",
+                  "              ]",
+                  "            : [{ productId: 1, quantity: 1 }];",
+                  "        json(response, 200, calculateCart(items));",
+                  "      } else if (request.method === \"POST\" && url.pathname === \"/api/orders\") {",
+                  "        json(response, 201, checkout((await body(request)) as Checkout));",
+                  "      } else if (request.method === \"GET\" && url.pathname === \"/api/orders/count\") {",
+                  "        json(response, 200, { count: orderCount() });",
+                  "      } else {",
+                  "        json(response, 404, { error: \"Not found\" });",
+                  "      }",
+                  "    } catch (error) {",
+                  "      const eventId = Sentry.captureException(error);",
+                  "      await Sentry.flush(2000);",
+                  "      json(response, 500, { error: \"Операция не выполнена\", eventId, requestId });",
+                  "    }",
+                  "  }).catch((error: unknown) => {",
+                  "    console.error(error);",
+                  "    if (!response.headersSent) json(response, 503, { error: \"Telemetry unavailable\" });",
+                  "    else response.end();",
+                  "  });",
+                  "});",
+                  "",
+                  "server.listen(Number(process.env.PORT || 8080), process.env.HOST || \"127.0.0.1\", () => {",
+                  "  console.log(JSON.stringify({ listening: server.address(), release, runId }));",
+                  "});",
+                  "",
+                  "function stop() {",
+                  "  server.close(() => {",
+                  "    void Sentry.close(2000).finally(() => {",
+                  "      closeStore();",
+                  "    });",
+                  "  });",
+                  "}",
+                  "process.once(\"SIGTERM\", stop);",
+                  "process.once(\"SIGINT\", stop);",
+                  ""
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "read_file",
+        "args": {
+          "path": "tests/application.test.ts",
+          "from": 81,
+          "to": 160
+        },
+        "result": {
+          "ok": true,
+          "data": {
+            "path": "tests/application.test.ts",
+            "from": 81,
+            "lines": [
+              "    const result = await response.json();",
+              "    const events = (await readFile(join(dir, \"events.jsonl\"), \"utf8\"))",
+              "      .trim()",
+              "      .split(\"\\n\")",
+              "      .map((line) => JSON.parse(line));",
+              "    const event = events.find((item) => item.event_id === result.eventId);",
+              "    expect(event).toMatchObject({",
+              "      release: \"test-sha\",",
+              "      tags: { run_id: \"capture-test\", route: \"/__test__/error\" },",
+              "    });",
+              "    expect(event.exception.values.at(-1).stacktrace.frames.length).toBeGreaterThan(0);",
+              "    expect(event.breadcrumbs.length).toBeGreaterThan(0);",
+              "    const requests = await readFile(join(dir, \"requests.jsonl\"), \"utf8\");",
+              "    expect(requests).toContain('\"status\":200');",
+              "    await expect",
+              "      .poll(",
+              "        async () =>",
+              "          (await readFile(join(dir, \"requests.jsonl\"), \"utf8\"))",
+              "            .trim()",
+              "            .split(\"\\n\")",
+              "            .map((line) => JSON.parse(line))",
+              "            .find((record) => record.requestId === result.requestId),",
+              "        { timeout: 2000 },",
+              "      )",
+              "      .toMatchObject({ status: 500, path: \"/__test__/error\", runId: \"capture-test\" });",
+              "  });",
+              "",
+              "  test(\"searches available catalog products using the server contract\", async () => {",
+              "    const response = await fetch(`${base}/api/search?q=${encodeURIComponent(\"книга\")}`);",
+              "    expect(response.status).toBe(200);",
+              "    expect(await response.json()).toMatchObject({",
+              "      products: [{ id: 1, name: \"Книга об архитектуре\" }],",
+              "    });",
+              "  });",
+              "",
+              "  test(\"persists an order with a supported coupon and calculates money in kopecks\", async () => {",
+              "    const response = await fetch(`${base}/api/orders`, {",
+              "      method: \"POST\",",
+              "      headers: { \"content-type\": \"application/json\" },",
+              "      body: JSON.stringify({ items: [{ productId: 1, quantity: 1 }], coupon: \"WELCOME\" }),",
+              "    });",
+              "    expect(response.status).toBe(201);",
+              "    expect(await response.json()).toMatchObject({ id: 1, total: 216000 });",
+              "    const count = await fetch(`${base}/api/orders/count`).then((result) => result.json());",
+              "    expect(count.count).toBe(1);",
+              "  });",
+              "",
+              "  test(\"does not leak a previous request scope into the next exception\", async () => {",
+              "    const response = await fetch(`${base}/__test__/error`, {",
+              "      headers: { \"x-run-id\": \"second-run\" },",
+              "    });",
+              "    const { eventId } = await response.json();",
+              "    const events = (await readFile(join(dir, \"events.jsonl\"), \"utf8\"))",
+              "      .trim()",
+              "      .split(\"\\n\")",
+              "      .map((line) => JSON.parse(line));",
+              "    expect(events.find((item) => item.event_id === eventId)?.tags.run_id).toBe(\"second-run\");",
+              "  });",
+              "",
+              "  test(\"returns 404 for unknown files without exposing source code\", async () => {",
+              "    const response = await fetch(`${base}/src/store.ts`);",
+              "    expect(response.status).toBe(404);",
+              "  });",
+              "});",
+              ""
+            ]
+          },
+          "evidence": [
+            {
+              "id": "source:tests/application.test.ts:81-160:c860299808c1",
+              "kind": "source",
+              "value": {
+                "path": "tests/application.test.ts",
+                "from": 81,
+                "lines": [
+                  "    const result = await response.json();",
+                  "    const events = (await readFile(join(dir, \"events.jsonl\"), \"utf8\"))",
+                  "      .trim()",
+                  "      .split(\"\\n\")",
+                  "      .map((line) => JSON.parse(line));",
+                  "    const event = events.find((item) => item.event_id === result.eventId);",
+                  "    expect(event).toMatchObject({",
+                  "      release: \"test-sha\",",
+                  "      tags: { run_id: \"capture-test\", route: \"/__test__/error\" },",
+                  "    });",
+                  "    expect(event.exception.values.at(-1).stacktrace.frames.length).toBeGreaterThan(0);",
+                  "    expect(event.breadcrumbs.length).toBeGreaterThan(0);",
+                  "    const requests = await readFile(join(dir, \"requests.jsonl\"), \"utf8\");",
+                  "    expect(requests).toContain('\"status\":200');",
+                  "    await expect",
+                  "      .poll(",
+                  "        async () =>",
+                  "          (await readFile(join(dir, \"requests.jsonl\"), \"utf8\"))",
+                  "            .trim()",
+                  "            .split(\"\\n\")",
+                  "            .map((line) => JSON.parse(line))",
+                  "            .find((record) => record.requestId === result.requestId),",
+                  "        { timeout: 2000 },",
+                  "      )",
+                  "      .toMatchObject({ status: 500, path: \"/__test__/error\", runId: \"capture-test\" });",
+                  "  });",
+                  "",
+                  "  test(\"searches available catalog products using the server contract\", async () => {",
+                  "    const response = await fetch(`${base}/api/search?q=${encodeURIComponent(\"книга\")}`);",
+                  "    expect(response.status).toBe(200);",
+                  "    expect(await response.json()).toMatchObject({",
+                  "      products: [{ id: 1, name: \"Книга об архитектуре\" }],",
+                  "    });",
+                  "  });",
+                  "",
+                  "  test(\"persists an order with a supported coupon and calculates money in kopecks\", async () => {",
+                  "    const response = await fetch(`${base}/api/orders`, {",
+                  "      method: \"POST\",",
+                  "      headers: { \"content-type\": \"application/json\" },",
+                  "      body: JSON.stringify({ items: [{ productId: 1, quantity: 1 }], coupon: \"WELCOME\" }),",
+                  "    });",
+                  "    expect(response.status).toBe(201);",
+                  "    expect(await response.json()).toMatchObject({ id: 1, total: 216000 });",
+                  "    const count = await fetch(`${base}/api/orders/count`).then((result) => result.json());",
+                  "    expect(count.count).toBe(1);",
+                  "  });",
+                  "",
+                  "  test(\"does not leak a previous request scope into the next exception\", async () => {",
+                  "    const response = await fetch(`${base}/__test__/error`, {",
+                  "      headers: { \"x-run-id\": \"second-run\" },",
+                  "    });",
+                  "    const { eventId } = await response.json();",
+                  "    const events = (await readFile(join(dir, \"events.jsonl\"), \"utf8\"))",
+                  "      .trim()",
+                  "      .split(\"\\n\")",
+                  "      .map((line) => JSON.parse(line));",
+                  "    expect(events.find((item) => item.event_id === eventId)?.tags.run_id).toBe(\"second-run\");",
+                  "  });",
+                  "",
+                  "  test(\"returns 404 for unknown files without exposing source code\", async () => {",
+                  "    const response = await fetch(`${base}/src/store.ts`);",
+                  "    expect(response.status).toBe(404);",
+                  "  });",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "calls": 8,
+    "turns": 4,
+    "inputTokens": 48784,
+    "outputTokens": 3280,
+    "costUsd": null,
+    "toolsHash": "a8620c53db6a7438225c127724911a4069663e55ca26ed788bf8a831b01884bc"
+  },
+  "toolsHash": "9b7cdec2f2cdf9583a3190b09d6d0916caa17d95daa71555e0e409263f6b2b7e",
+  "repair": {
+    "stop": "COMPLETE",
+    "report": {
+      "incidentKey": "b0a992818fe4d8704ad34e76",
+      "title": "пропускать снятые с продажи товары в корзине и отказывать в заказе с ними",
+      "facts": [
+        {
+          "claim": "В src/cart.ts calculateCart больше не использует оператор `!`: позиции, для которых findProduct вернул undefined, пропускаются, а сумма считается только по найденным товарам.",
+          "refs": [
+            "source:src/cart.ts:1-80:2ac0791cc806"
+          ]
+        },
+        {
+          "claim": "В src/checkout.ts перед расчётом добавлена проверка: если позиция не находится через findProduct, checkout выбрасывает ошибку и заказ не создаётся. Проверка сделана по README, где сказано, что заказ со снятым с продажи товаром не оформляется.",
+          "refs": [
+            "source:src/checkout.ts:1-80:ab849326150d",
+            "source:README.md:1-80:cd89ae267053"
+          ]
+        },
+        {
+          "claim": "Новый файл tests/saved-cart.test.ts: до исправления тест GET /api/cart?saved=1 падал с 500 (ожидался 200), после исправления все 3 теста проходят, включая проверку, что заказ с товаром 4 отвергается и количество заказов остаётся 0.",
+          "refs": [
+            "event:c247a7c8ea1c4cbd9ca862b39aeed852"
+          ]
+        },
+        {
+          "claim": "run_checks: тесты 10 из 10 пройдены, typecheck, oxlint и oxfmt прошли. verify_app: passed=true, контрольные сценарии каталога, корзины и купона и три целевых запроса корзины вернули ожидаемые статусы.",
+          "refs": [
+            "verification:618b7efd-000f-4551-98e3-734e1b893bc6"
+          ]
+        }
+      ],
+      "hypotheses": [
+        {
+          "claim": "Исходная причина: findProduct ищет только среди активных товаров, а ветка saved=1 добавляет товар 4 с active=0; calculateCart применял `!` и читал name у undefined.",
+          "refs": [
+            "source:src/store.ts:1-80:4705ce4fb85e",
+            "source:src/server.ts:81-160:e5cfe874191c",
+            "event:c247a7c8ea1c4cbd9ca862b39aeed852"
+          ],
+          "check": "Тест «skips the delisted item and keeps the active lines and total» вызывает /api/cart?saved=1 и ожидает 200 и сумму 240000 только по товару 1; на исходном коде он падал с 500."
+        }
+      ],
+      "questions": [
+        "Продуктовое решение по сохранённой корзине с снятым товаром принято по README (пропуск в корзине, отказ при оформлении заказа), но его стоит подтвердить владельцем продукта.",
+        "Не проверено: состояние таблицы products в lab-БД (DATA_DIR) при запросе load-04 и не было ли строки id=4 изменено вручную; данные события этого не показывают.",
+        "Не проверено: поведение checkout с товаром, которого нет в каталога вовсе (проверка сделана через findProduct, то же поведение для любого отсутствующего id); отдельного теста на несуществующий id нет.",
+        "Ошибка 400-класса вместо 500 при оформлении не сделана: checkout выбрасывает Error, который сервер превращает в 500. Тест проверяет только статус >= 400 и отсутствие заказа, поэтому код ответа может стать понятнее отдельной правкой.",
+        "Исходный тест application.test.ts не менялся; добавлен отдельный файл tests/saved-cart.test.ts.",
+        "Перед PR стоит закоммитить изменения: verify_app выполнялся на релизе 0652cddc, а изменения в рабочей копии могут не попасть в SHA без коммита."
+      ],
+      "action": "Согласовать с владельцем продукта поведение снятых товаров (пропуск в корзине, отказ при оформлении, желательно 4xx вместо 500), закоммитить изменения и открыть PR, проверив в lab-БД состояние products id=4.",
+      "decision": "repair"
+    },
+    "validationErrors": [],
+    "evidence": [
+      {
+        "id": "source:README.md:1-80:cd89ae267053",
+        "kind": "source",
+        "value": {
+          "path": "README.md",
+          "from": 1,
+          "lines": [
+            "<div align=\"center\">",
+            "",
+            "<a href=\"https://hexlet.io/?utm_source=github&utm_medium=link&utm_campaign=incident-lab\">",
+            "    <picture>",
+            "        <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://raw.githubusercontent.com/Hexlet/brand-assets/master/images/svg/hexlet_wordmark_white_rus.svg\">",
+            "        <img src=\"https://raw.githubusercontent.com/Hexlet/brand-assets/master/images/svg/hexlet_wordmark_primary_rus.svg\" alt=\"Хекслет\" height=\"64\">",
+            "    </picture>",
+            "</a>",
+            "",
+            "# Стенд для разбора инцидентов",
+            "",
+            "[![Check](https://github.com/hexlet-components/incident-lab/actions/workflows/check.yml/badge.svg)](https://github.com/hexlet-components/incident-lab/actions/workflows/check.yml)",
+            "",
+            "</div>",
+            "",
+            "Проект создаёт и поддерживает команда [Хекслета](https://hexlet.io/?utm_source=github&utm_medium=link&utm_campaign=incident-lab), образовательного проекта.",
+            "",
+            "Готовое приложение для проекта «Агент разбора инцидентов» программы «Инженерия AI-агентов для SDLC». Небольшой магазин позволяет просматривать каталог, искать товары, открывать корзину и оформлять заказ. Некоторые пользовательские операции завершаются ошибками. Агент должен исследовать реальные события, создать issue, исправить приложение и открыть PR.",
+            "",
+            "## Свой репозиторий из шаблона",
+            "",
+            "Нажмите **Use this template → Create a new repository**. Выберите свой аккаунт GitHub и назовите репозиторий `incident-lab`. Создайте репозиторий и клонируйте его. В Settings → General → Features проверьте, что Issues включены. В Actions разрешите запуск workflows.",
+            "",
+            "Issue и PR создавайте в своём репозитории приложения. В PR ветка с исправлением направляется в `main` этого же репозитория. Самого агента пишите с нуля в отдельном репозитории на выбранном языке. Здесь нет готового кода агента.",
+            "",
+            "При использовании GitHub CLI задайте свой репозиторий по умолчанию. Выполните команды из его рабочей копии, заменив `YOUR_LOGIN` своим логином. В командах публикации передавайте `--repo YOUR_LOGIN/incident-lab`. Для HTTP API владельцем также должен быть ваш аккаунт.",
+            "",
+            "```sh",
+            "gh repo set-default YOUR_LOGIN/incident-lab",
+            "gh repo edit YOUR_LOGIN/incident-lab --enable-issues",
+            "```",
+            "",
+            "## Запуск",
+            "",
+            "Потребуются Docker с Compose и `make`. Node и pnpm на хосте для запуска контейнера не нужны.",
+            "",
+            "```sh",
+            "make up",
+            "```",
+            "",
+            "Откройте [магазин](http://localhost:8080). При занятом порте запустите `APP_PORT=8088 make up` и откройте `http://localhost:8088`.",
+            "",
+            "```sh",
+            "make traffic",
+            "make events",
+            "```",
+            "",
+            "Нагрузчик повторяет действия пользователя и печатает результаты, включая HTTP-статусы. Ошибки являются ожидаемым результатом исходной версии. Их наличие не останавливает нагрузчик. Он использует ту же функцию формирования поискового запроса, что и браузерный клиент.",
+            "",
+            "`make down` останавливает приложение, сохраняя данные. `make reset` останавливает его и удаляет только базу и журналы этого стенда. После сброса снова выполните `make up`.",
+            "",
+            "## Локальные события",
+            "",
+            "Официальный Sentry SDK работает через собственный файловый транспорт. Облачный Sentry, сервер Sentry, аккаунт и токен не нужны. Значение DSN в коде служебное, сетевой транспорт заменён файловым.",
+            "",
+            "| Файл в каталоге var | Содержимое |",
+            "| --- | --- |",
+            "| events.jsonl | События SDK с исключениями, стеком, breadcrumbs и метками |",
+            "| envelopes.jsonl | Исходные envelopes SDK в формате JSON, без разбора текстового протокола |",
+            "| requests.jsonl | Успешные и неуспешные HTTP-запросы |",
+            "| shop.sqlite | База приложения |",
+            "",
+            "Каталог _var/_ монтируется из рабочей копии и исключён из Git. Агент может читать файлы напрямую. Строка JSONL содержит одну запись. Фильтруйте события по `release` и метке `tags.run_id`. У запроса есть `requestId`, а у события метка `tags.request_id`. Отсутствие новых ошибок не доказывает исправление без успешного контрольного трафика.",
+            "",
+            "Идентификатор версии задавайте SHA кода. Значение `local` по умолчанию подходит только для знакомства со стендом.",
+            "",
+            "```sh",
+            "RELEASE=$(git rev-parse HEAD) RUN_ID=browser-01 make up",
+            "RUN_ID=attempt-01 make traffic",
+            "```",
+            "",
+            "Нагрузчик передаёт выбранный `runId` всем запросам текущего запуска. Если `RUN_ID` или `TRAFFIC_RUN_ID` не задан, он создаёт случайный идентификатор и печатает его в отчёте. Этот идентификатор записывается в события и журнал запросов. Переменная `RUN_ID` при запуске приложения служит меткой запросов из браузера без заголовка `x-run-id`. Проверки `/health` в журнал не записываются.",
+            "",
+            "Перед контрольным запуском закоммитьте изменения приложения. При незакоммиченных изменениях `git rev-parse HEAD` не описывает содержимое собранного образа. Каждый PR и отчёт проверки связывайте с точным SHA.",
+            "",
+            "## Поведение приложения",
+            "",
+            "Цены хранятся в копейках. Каталог показывает только доступные товары. Поиск должен находить товар по части названия без учёта регистра. Сохранённая корзина может содержать товар, снятый с продажи; такой товар не должен мешать работе с остальными позициями и не включается в сумму. Заказ можно оформить без промокода. Промокод WELCOME уменьшает сумму на 10%. Заказ, в котором есть снятый с продажи товар, не оформляется: сервер отвечает ошибкой, а запись о заказе не создаётся.",
+            "",
+            "Нагрузчик создаёт реальные запросы к приложению, а ошибки формирует само приложение. Точные причины и готовые исправления в журнал не добавляются."
+          ]
+        }
+      },
+      {
+        "id": "source:src/cart.ts:1-80:2ac0791cc806",
+        "kind": "source",
+        "value": {
+          "path": "src/cart.ts",
+          "from": 1,
+          "lines": [
+            "import { findProduct, type CartItem } from \"./store.ts\";",
+            "",
+            "export function calculateCart(items: CartItem[]) {",
+            "  const lines = items.map((item) => {",
+            "    const product = findProduct(item.productId)!;",
+            "    return {",
+            "      productId: item.productId,",
+            "      name: product.name,",
+            "      quantity: item.quantity,",
+            "      subtotal: product.price * item.quantity,",
+            "    };",
+            "  });",
+            "  return { lines, total: lines.reduce((sum, line) => sum + line.subtotal, 0) };",
+            "}",
+            ""
+          ]
+        }
+      },
+      {
+        "id": "source:src/checkout.ts:1-80:ab849326150d",
+        "kind": "source",
+        "value": {
+          "path": "src/checkout.ts",
+          "from": 1,
+          "lines": [
+            "import { calculateCart } from \"./cart.ts\";",
+            "import { createOrder, type CartItem } from \"./store.ts\";",
+            "",
+            "export type Checkout = { items: CartItem[]; coupon?: string };",
+            "",
+            "export function checkout(input: Checkout) {",
+            "  const cart = calculateCart(input.items);",
+            "  const coupon = input.coupon!.trim().toUpperCase();",
+            "  const total = coupon === \"WELCOME\" ? Math.round(cart.total * 0.9) : cart.total;",
+            "  return createOrder(total);",
+            "}",
+            ""
+          ]
+        }
+      },
+      {
+        "id": "verification:618b7efd-000f-4551-98e3-734e1b893bc6",
+        "kind": "verification",
+        "value": {
+          "passed": true,
+          "targetPassed": true,
+          "controlsPassed": true,
+          "release": "0652cddcd3d47d44bbd84f37f91633c76642c8fd",
+          "runId": "618b7efd-000f-4551-98e3-734e1b893bc6",
+          "errors": 0,
+          "successes": 3,
+          "checks": [
+            {
+              "name": "control:catalog",
+              "status": 200,
+              "passed": true
+            },
+            {
+              "name": "control:cart",
+              "status": 200,
+              "passed": true
+            },
+            {
+              "name": "control:coupon",
+              "status": 201,
+              "passed": true
+            },
+            {
+              "name": "target:cart:0",
+              "status": 200,
+              "passed": true
+            },
+            {
+              "name": "target:cart:1",
+              "status": 200,
+              "passed": true
+            },
+            {
+              "name": "target:cart:2",
+              "status": 200,
+              "passed": true
+            }
+          ],
+          "failures": []
+        }
+      }
+    ],
+    "trace": [
+      {
+        "name": "list_files",
+        "args": {},
+        "result": {
+          "ok": true,
+          "data": [
+            "Makefile",
+            "README.md",
+            "package.json",
+            "public/api.js",
+            "public/app.js",
+            "public/index.html",
+            "public/style.css",
+            "src/cart.ts",
+            "src/checkout.ts",
+            "src/config.ts",
+            "src/search.ts",
+            "src/server.ts",
+            "src/store.ts",
+            "src/telemetry.ts",
+            "tests/application.test.ts",
+            "tsconfig.json"
+          ]
+        }
+      },
+      {
+        "name": "read_file",
+        "args": {
+          "path": "README.md",
+          "from": null,
+          "to": null
+        },
+        "result": {
+          "ok": true,
+          "data": {
+            "path": "README.md",
+            "from": 1,
+            "lines": [
+              "<div align=\"center\">",
+              "",
+              "<a href=\"https://hexlet.io/?utm_source=github&utm_medium=link&utm_campaign=incident-lab\">",
+              "    <picture>",
+              "        <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://raw.githubusercontent.com/Hexlet/brand-assets/master/images/svg/hexlet_wordmark_white_rus.svg\">",
+              "        <img src=\"https://raw.githubusercontent.com/Hexlet/brand-assets/master/images/svg/hexlet_wordmark_primary_rus.svg\" alt=\"Хекслет\" height=\"64\">",
+              "    </picture>",
+              "</a>",
+              "",
+              "# Стенд для разбора инцидентов",
+              "",
+              "[![Check](https://github.com/hexlet-components/incident-lab/actions/workflows/check.yml/badge.svg)](https://github.com/hexlet-components/incident-lab/actions/workflows/check.yml)",
+              "",
+              "</div>",
+              "",
+              "Проект создаёт и поддерживает команда [Хекслета](https://hexlet.io/?utm_source=github&utm_medium=link&utm_campaign=incident-lab), образовательного проекта.",
+              "",
+              "Готовое приложение для проекта «Агент разбора инцидентов» программы «Инженерия AI-агентов для SDLC». Небольшой магазин позволяет просматривать каталог, искать товары, открывать корзину и оформлять заказ. Некоторые пользовательские операции завершаются ошибками. Агент должен исследовать реальные события, создать issue, исправить приложение и открыть PR.",
+              "",
+              "## Свой репозиторий из шаблона",
+              "",
+              "Нажмите **Use this template → Create a new repository**. Выберите свой аккаунт GitHub и назовите репозиторий `incident-lab`. Создайте репозиторий и клонируйте его. В Settings → General → Features проверьте, что Issues включены. В Actions разрешите запуск workflows.",
+              "",
+              "Issue и PR создавайте в своём репозитории приложения. В PR ветка с исправлением направляется в `main` этого же репозитория. Самого агента пишите с нуля в отдельном репозитории на выбранном языке. Здесь нет готового кода агента.",
+              "",
+              "При использовании GitHub CLI задайте свой репозиторий по умолчанию. Выполните команды из его рабочей копии, заменив `YOUR_LOGIN` своим логином. В командах публикации передавайте `--repo YOUR_LOGIN/incident-lab`. Для HTTP API владельцем также должен быть ваш аккаунт.",
+              "",
+              "```sh",
+              "gh repo set-default YOUR_LOGIN/incident-lab",
+              "gh repo edit YOUR_LOGIN/incident-lab --enable-issues",
+              "```",
+              "",
+              "## Запуск",
+              "",
+              "Потребуются Docker с Compose и `make`. Node и pnpm на хосте для запуска контейнера не нужны.",
+              "",
+              "```sh",
+              "make up",
+              "```",
+              "",
+              "Откройте [магазин](http://localhost:8080). При занятом порте запустите `APP_PORT=8088 make up` и откройте `http://localhost:8088`.",
+              "",
+              "```sh",
+              "make traffic",
+              "make events",
+              "```",
+              "",
+              "Нагрузчик повторяет действия пользователя и печатает результаты, включая HTTP-статусы. Ошибки являются ожидаемым результатом исходной версии. Их наличие не останавливает нагрузчик. Он использует ту же функцию формирования поискового запроса, что и браузерный клиент.",
+              "",
+              "`make down` останавливает приложение, сохраняя данные. `make reset` останавливает его и удаляет только базу и журналы этого стенда. После сброса снова выполните `make up`.",
+              "",
+              "## Локальные события",
+              "",
+              "Официальный Sentry SDK работает через собственный файловый транспорт. Облачный Sentry, сервер Sentry, аккаунт и токен не нужны. Значение DSN в коде служебное, сетевой транспорт заменён файловым.",
+              "",
+              "| Файл в каталоге var | Содержимое |",
+              "| --- | --- |",
+              "| events.jsonl | События SDK с исключениями, стеком, breadcrumbs и метками |",
+              "| envelopes.jsonl | Исходные envelopes SDK в формате JSON, без разбора текстового протокола |",
+              "| requests.jsonl | Успешные и неуспешные HTTP-запросы |",
+              "| shop.sqlite | База приложения |",
+              "",
+              "Каталог _var/_ монтируется из рабочей копии и исключён из Git. Агент может читать файлы напрямую. Строка JSONL содержит одну запись. Фильтруйте события по `release` и метке `tags.run_id`. У запроса есть `requestId`, а у события метка `tags.request_id`. Отсутствие новых ошибок не доказывает исправление без успешного контрольного трафика.",
+              "",
+              "Идентификатор версии задавайте SHA кода. Значение `local` по умолчанию подходит только для знакомства со стендом.",
+              "",
+              "```sh",
+              "RELEASE=$(git rev-parse HEAD) RUN_ID=browser-01 make up",
+              "RUN_ID=attempt-01 make traffic",
+              "```",
+              "",
+              "Нагрузчик передаёт выбранный `runId` всем запросам текущего запуска. Если `RUN_ID` или `TRAFFIC_RUN_ID` не задан, он создаёт случайный идентификатор и печатает его в отчёте. Этот идентификатор записывается в события и журнал запросов. Переменная `RUN_ID` при запуске приложения служит меткой запросов из браузера без заголовка `x-run-id`. Проверки `/health` в журнал не записываются.",
+              "",
+              "Перед контрольным запуском закоммитьте изменения приложения. При незакоммиченных изменениях `git rev-parse HEAD` не описывает содержимое собранного образа. Каждый PR и отчёт проверки связывайте с точным SHA.",
+              "",
+              "## Поведение приложения",
+              "",
+              "Цены хранятся в копейках. Каталог показывает только доступные товары. Поиск должен находить товар по части названия без учёта регистра. Сохранённая корзина может содержать товар, снятый с продажи; такой товар не должен мешать работе с остальными позициями и не включается в сумму. Заказ можно оформить без промокода. Промокод WELCOME уменьшает сумму на 10%. Заказ, в котором есть снятый с продажи товар, не оформляется: сервер отвечает ошибкой, а запись о заказе не создаётся.",
+              "",
+              "Нагрузчик создаёт реальные запросы к приложению, а ошибки формирует само приложение. Точные причины и готовые исправления в журнал не добавляются."
+            ]
+          },
+          "evidence": [
+            {
+              "id": "source:README.md:1-80:cd89ae267053",
+              "kind": "source",
+              "value": {
+                "path": "README.md",
+                "from": 1,
+                "lines": [
+                  "<div align=\"center\">",
+                  "",
+                  "<a href=\"https://hexlet.io/?utm_source=github&utm_medium=link&utm_campaign=incident-lab\">",
+                  "    <picture>",
+                  "        <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://raw.githubusercontent.com/Hexlet/brand-assets/master/images/svg/hexlet_wordmark_white_rus.svg\">",
+                  "        <img src=\"https://raw.githubusercontent.com/Hexlet/brand-assets/master/images/svg/hexlet_wordmark_primary_rus.svg\" alt=\"Хекслет\" height=\"64\">",
+                  "    </picture>",
+                  "</a>",
+                  "",
+                  "# Стенд для разбора инцидентов",
+                  "",
+                  "[![Check](https://github.com/hexlet-components/incident-lab/actions/workflows/check.yml/badge.svg)](https://github.com/hexlet-components/incident-lab/actions/workflows/check.yml)",
+                  "",
+                  "</div>",
+                  "",
+                  "Проект создаёт и поддерживает команда [Хекслета](https://hexlet.io/?utm_source=github&utm_medium=link&utm_campaign=incident-lab), образовательного проекта.",
+                  "",
+                  "Готовое приложение для проекта «Агент разбора инцидентов» программы «Инженерия AI-агентов для SDLC». Небольшой магазин позволяет просматривать каталог, искать товары, открывать корзину и оформлять заказ. Некоторые пользовательские операции завершаются ошибками. Агент должен исследовать реальные события, создать issue, исправить приложение и открыть PR.",
+                  "",
+                  "## Свой репозиторий из шаблона",
+                  "",
+                  "Нажмите **Use this template → Create a new repository**. Выберите свой аккаунт GitHub и назовите репозиторий `incident-lab`. Создайте репозиторий и клонируйте его. В Settings → General → Features проверьте, что Issues включены. В Actions разрешите запуск workflows.",
+                  "",
+                  "Issue и PR создавайте в своём репозитории приложения. В PR ветка с исправлением направляется в `main` этого же репозитория. Самого агента пишите с нуля в отдельном репозитории на выбранном языке. Здесь нет готового кода агента.",
+                  "",
+                  "При использовании GitHub CLI задайте свой репозиторий по умолчанию. Выполните команды из его рабочей копии, заменив `YOUR_LOGIN` своим логином. В командах публикации передавайте `--repo YOUR_LOGIN/incident-lab`. Для HTTP API владельцем также должен быть ваш аккаунт.",
+                  "",
+                  "```sh",
+                  "gh repo set-default YOUR_LOGIN/incident-lab",
+                  "gh repo edit YOUR_LOGIN/incident-lab --enable-issues",
+                  "```",
+                  "",
+                  "## Запуск",
+                  "",
+                  "Потребуются Docker с Compose и `make`. Node и pnpm на хосте для запуска контейнера не нужны.",
+                  "",
+                  "```sh",
+                  "make up",
+                  "```",
+                  "",
+                  "Откройте [магазин](http://localhost:8080). При занятом порте запустите `APP_PORT=8088 make up` и откройте `http://localhost:8088`.",
+                  "",
+                  "```sh",
+                  "make traffic",
+                  "make events",
+                  "```",
+                  "",
+                  "Нагрузчик повторяет действия пользователя и печатает результаты, включая HTTP-статусы. Ошибки являются ожидаемым результатом исходной версии. Их наличие не останавливает нагрузчик. Он использует ту же функцию формирования поискового запроса, что и браузерный клиент.",
+                  "",
+                  "`make down` останавливает приложение, сохраняя данные. `make reset` останавливает его и удаляет только базу и журналы этого стенда. После сброса снова выполните `make up`.",
+                  "",
+                  "## Локальные события",
+                  "",
+                  "Официальный Sentry SDK работает через собственный файловый транспорт. Облачный Sentry, сервер Sentry, аккаунт и токен не нужны. Значение DSN в коде служебное, сетевой транспорт заменён файловым.",
+                  "",
+                  "| Файл в каталоге var | Содержимое |",
+                  "| --- | --- |",
+                  "| events.jsonl | События SDK с исключениями, стеком, breadcrumbs и метками |",
+                  "| envelopes.jsonl | Исходные envelopes SDK в формате JSON, без разбора текстового протокола |",
+                  "| requests.jsonl | Успешные и неуспешные HTTP-запросы |",
+                  "| shop.sqlite | База приложения |",
+                  "",
+                  "Каталог _var/_ монтируется из рабочей копии и исключён из Git. Агент может читать файлы напрямую. Строка JSONL содержит одну запись. Фильтруйте события по `release` и метке `tags.run_id`. У запроса есть `requestId`, а у события метка `tags.request_id`. Отсутствие новых ошибок не доказывает исправление без успешного контрольного трафика.",
+                  "",
+                  "Идентификатор версии задавайте SHA кода. Значение `local` по умолчанию подходит только для знакомства со стендом.",
+                  "",
+                  "```sh",
+                  "RELEASE=$(git rev-parse HEAD) RUN_ID=browser-01 make up",
+                  "RUN_ID=attempt-01 make traffic",
+                  "```",
+                  "",
+                  "Нагрузчик передаёт выбранный `runId` всем запросам текущего запуска. Если `RUN_ID` или `TRAFFIC_RUN_ID` не задан, он создаёт случайный идентификатор и печатает его в отчёте. Этот идентификатор записывается в события и журнал запросов. Переменная `RUN_ID` при запуске приложения служит меткой запросов из браузера без заголовка `x-run-id`. Проверки `/health` в журнал не записываются.",
+                  "",
+                  "Перед контрольным запуском закоммитьте изменения приложения. При незакоммиченных изменениях `git rev-parse HEAD` не описывает содержимое собранного образа. Каждый PR и отчёт проверки связывайте с точным SHA.",
+                  "",
+                  "## Поведение приложения",
+                  "",
+                  "Цены хранятся в копейках. Каталог показывает только доступные товары. Поиск должен находить товар по части названия без учёта регистра. Сохранённая корзина может содержать товар, снятый с продажи; такой товар не должен мешать работе с остальными позициями и не включается в сумму. Заказ можно оформить без промокода. Промокод WELCOME уменьшает сумму на 10%. Заказ, в котором есть снятый с продажи товар, не оформляется: сервер отвечает ошибкой, а запись о заказе не создаётся.",
+                  "",
+                  "Нагрузчик создаёт реальные запросы к приложению, а ошибки формирует само приложение. Точные причины и готовые исправления в журнал не добавляются."
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "read_file",
+        "args": {
+          "path": "src/cart.ts",
+          "from": 1,
+          "to": 80
+        },
+        "result": {
+          "ok": true,
+          "data": {
+            "path": "src/cart.ts",
+            "from": 1,
+            "lines": [
+              "import { findProduct, type CartItem } from \"./store.ts\";",
+              "",
+              "export function calculateCart(items: CartItem[]) {",
+              "  const lines = items.map((item) => {",
+              "    const product = findProduct(item.productId)!;",
+              "    return {",
+              "      productId: item.productId,",
+              "      name: product.name,",
+              "      quantity: item.quantity,",
+              "      subtotal: product.price * item.quantity,",
+              "    };",
+              "  });",
+              "  return { lines, total: lines.reduce((sum, line) => sum + line.subtotal, 0) };",
+              "}",
+              ""
+            ]
+          },
+          "evidence": [
+            {
+              "id": "source:src/cart.ts:1-80:2ac0791cc806",
+              "kind": "source",
+              "value": {
+                "path": "src/cart.ts",
+                "from": 1,
+                "lines": [
+                  "import { findProduct, type CartItem } from \"./store.ts\";",
+                  "",
+                  "export function calculateCart(items: CartItem[]) {",
+                  "  const lines = items.map((item) => {",
+                  "    const product = findProduct(item.productId)!;",
+                  "    return {",
+                  "      productId: item.productId,",
+                  "      name: product.name,",
+                  "      quantity: item.quantity,",
+                  "      subtotal: product.price * item.quantity,",
+                  "    };",
+                  "  });",
+                  "  return { lines, total: lines.reduce((sum, line) => sum + line.subtotal, 0) };",
+                  "}",
+                  ""
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "write_file",
+        "args": {
+          "path": "tests/saved-cart.test.ts",
+          "content": "import { afterAll, beforeAll, describe, expect, test } from \"vitest\";\nimport { spawn, type ChildProcess } from \"node:child_process\";\nimport { mkdtemp, rm } from \"node:fs/promises\";\nimport { tmpdir } from \"node:os\";\nimport { join } from \"node:path\";\nimport { once } from \"node:events\";\n\nlet child: ChildProcess;\nlet dir: string;\nlet base: string;\nlet logs = \"\";\n\nbeforeAll(async () => {\n  dir = await mkdtemp(join(tmpdir(), \"incident-lab-cart-test-\"));\n  child = spawn(process.execPath, [\"src/server.ts\"], {\n    env: {\n      ...process.env,\n      DATA_DIR: dir,\n      PORT: \"0\",\n      HOST: \"127.0.0.1\",\n      RELEASE: \"test-sha\",\n      RUN_ID: \"test-run\",\n    },\n    stdio: [\"ignore\", \"pipe\", \"pipe\"],\n  });\n  child.stderr?.on(\"data\", (chunk) => {\n    logs += chunk.toString();\n  });\n  const startup = new Promise<void>((resolve, reject) => {\n    const timer = setTimeout(() => reject(new Error(`Server startup timed out: ${logs}`)), 10000);\n    child.once(\"exit\", (code) => {\n      clearTimeout(timer);\n      reject(new Error(`Server exited ${code}: ${logs}`));\n    });\n    child.stdout?.on(\"data\", (chunk) => {\n      for (const line of chunk.toString().trim().split(\"\\n\")) {\n        const message = JSON.parse(line);\n        if (message.listening) {\n          base = `http://127.0.0.1:${message.listening.port}`;\n          clearTimeout(timer);\n          resolve();\n        }\n      }\n    });\n  });\n  await startup;\n});\n\nafterAll(async () => {\n  if (child && child.exitCode === null) {\n    const stopped = once(child, \"exit\");\n    child.kill(\"SIGTERM\");\n    await stopped;\n  }\n  if (dir) await rm(dir, { recursive: true, force: true });\n});\n\ndescribe(\"saved cart with a delisted product\", () => {\n  test(\"skips the delisted item and keeps the active lines and total\", async () => {\n    const response = await fetch(`${base}/api/cart?saved=1`);\n    expect(response.status).toBe(200);\n    const cart = await response.json();\n    expect(cart.lines).toEqual([\n      { productId: 1, name: \"Книга об архитектуре\", quantity: 1, subtotal: 240000 },\n    ]);\n    expect(cart.total).toBe(240000);\n  });\n\n  test(\"unsaved cart without the delisted item is unchanged\", async () => {\n    const response = await fetch(`${base}/api/cart`);\n    expect(response.status).toBe(200);\n    expect(await response.json()).toMatchObject({\n      lines: [{ productId: 1, name: \"Книга об архитектуре\", quantity: 1, subtotal: 240000 }],\n      total: 240000,\n    });\n  });\n});\n"
+        },
+        "result": {
+          "ok": true,
+          "data": {
+            "written": "tests/saved-cart.test.ts"
+          }
+        }
+      },
+      {
+        "name": "read_file",
+        "args": {
+          "path": "src/checkout.ts",
+          "from": 1,
+          "to": 80
+        },
+        "result": {
+          "ok": true,
+          "data": {
+            "path": "src/checkout.ts",
+            "from": 1,
+            "lines": [
+              "import { calculateCart } from \"./cart.ts\";",
+              "import { createOrder, type CartItem } from \"./store.ts\";",
+              "",
+              "export type Checkout = { items: CartItem[]; coupon?: string };",
+              "",
+              "export function checkout(input: Checkout) {",
+              "  const cart = calculateCart(input.items);",
+              "  const coupon = input.coupon!.trim().toUpperCase();",
+              "  const total = coupon === \"WELCOME\" ? Math.round(cart.total * 0.9) : cart.total;",
+              "  return createOrder(total);",
+              "}",
+              ""
+            ]
+          },
+          "evidence": [
+            {
+              "id": "source:src/checkout.ts:1-80:ab849326150d",
+              "kind": "source",
+              "value": {
+                "path": "src/checkout.ts",
+                "from": 1,
+                "lines": [
+                  "import { calculateCart } from \"./cart.ts\";",
+                  "import { createOrder, type CartItem } from \"./store.ts\";",
+                  "",
+                  "export type Checkout = { items: CartItem[]; coupon?: string };",
+                  "",
+                  "export function checkout(input: Checkout) {",
+                  "  const cart = calculateCart(input.items);",
+                  "  const coupon = input.coupon!.trim().toUpperCase();",
+                  "  const total = coupon === \"WELCOME\" ? Math.round(cart.total * 0.9) : cart.total;",
+                  "  return createOrder(total);",
+                  "}",
+                  ""
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "write_file",
+        "args": {
+          "path": "tests/saved-cart.test.ts",
+          "content": "import { afterAll, beforeAll, describe, expect, test } from \"vitest\";\nimport { spawn, type ChildProcess } from \"node:child_process\";\nimport { mkdtemp, rm } from \"node:fs/promises\";\nimport { tmpdir } from \"node:os\";\nimport { join } from \"node:path\";\nimport { once } from \"node:events\";\n\nlet child: ChildProcess;\nlet dir: string;\nlet base: string;\nlet logs = \"\";\n\nbeforeAll(async () => {\n  dir = await mkdtemp(join(tmpdir(), \"incident-lab-cart-test-\"));\n  child = spawn(process.execPath, [\"src/server.ts\"], {\n    env: {\n      ...process.env,\n      DATA_DIR: dir,\n      PORT: \"0\",\n      HOST: \"127.0.0.1\",\n      RELEASE: \"test-sha\",\n      RUN_ID: \"test-run\",\n    },\n    stdio: [\"ignore\", \"pipe\", \"pipe\"],\n  });\n  child.stderr?.on(\"data\", (chunk) => {\n    logs += chunk.toString();\n  });\n  const startup = new Promise<void>((resolve, reject) => {\n    const timer = setTimeout(() => reject(new Error(`Server startup timed out: ${logs}`)), 10000);\n    child.once(\"exit\", (code) => {\n      clearTimeout(timer);\n      reject(new Error(`Server exited ${code}: ${logs}`));\n    });\n    child.stdout?.on(\"data\", (chunk) => {\n      for (const line of chunk.toString().trim().split(\"\\n\")) {\n        const message = JSON.parse(line);\n        if (message.listening) {\n          base = `http://127.0.0.1:${message.listening.port}`;\n          clearTimeout(timer);\n          resolve();\n        }\n      }\n    });\n  });\n  await startup;\n});\n\nafterAll(async () => {\n  if (child && child.exitCode === null) {\n    const stopped = once(child, \"exit\");\n    child.kill(\"SIGTERM\");\n    await stopped;\n  }\n  if (dir) await rm(dir, { recursive: true, force: true });\n});\n\ndescribe(\"saved cart with a delisted product\", () => {\n  test(\"skips the delisted item and keeps the active lines and total\", async () => {\n    const response = await fetch(`${base}/api/cart?saved=1`);\n    expect(response.status).toBe(200);\n    const cart = await response.json();\n    expect(cart.lines).toEqual([\n      { productId: 1, name: \"Книга об архитектуре\", quantity: 1, subtotal: 240000 },\n    ]);\n    expect(cart.total).toBe(240000);\n  });\n\n  test(\"unsaved cart without the delisted item is unchanged\", async () => {\n    const response = await fetch(`${base}/api/cart`);\n    expect(response.status).toBe(200);\n    expect(await response.json()).toMatchObject({\n      lines: [{ productId: 1, name: \"Книга об архитектуре\", quantity: 1, subtotal: 240000 }],\n      total: 240000,\n    });\n  });\n\n  test(\"checkout with a delisted item is refused and creates no order\", async () => {\n    const response = await fetch(`${base}/api/orders`, {\n      method: \"POST\",\n      headers: { \"content-type\": \"application/json\" },\n      body: JSON.stringify({ items: [{ productId: 1, quantity: 1 }, { productId: 4, quantity: 1 }] }),\n    });\n    expect(response.status).toBeGreaterThanOrEqual(400);\n    const count = await fetch(`${base}/api/orders/count`).then((result) => result.json());\n    expect(count.count).toBe(0);\n  });\n});\n"
+        },
+        "result": {
+          "ok": true,
+          "data": {
+            "written": "tests/saved-cart.test.ts"
+          }
+        }
+      },
+      {
+        "name": "run_checks",
+        "args": {},
+        "result": {
+          "ok": true,
+          "data": {
+            "passed": false,
+            "output": "$ make test\npnpm test\n$ vitest run\n\n RUN  v5.1.0 .\n\n ❯ tests/saved-cart.test.ts (3 tests | 1 failed) 248ms\n   ❯ saved cart with a delisted product (3)\n     × skips the delisted item and keeps the active lines and total 27ms\n     ✓ unsaved cart without the delisted item is unchanged 2ms\n     ✓ checkout with a delisted item is refused and creates no order 5ms\n ✓ tests/application.test.ts (7 tests) 263ms\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  tests/saved-cart.test.ts > saved cart with a delisted product > skips the delisted item and keeps the active lines and total\nAssertionError: expected 500 to be 200 // Object.is equality\n\n- Expected\n+ Received\n\n- 200\n+ 500\n\n ❯ tests/saved-cart.test.ts:61:29\n     59|   test(\"skips the delisted item and keeps the active lines and total\",…\n     60|     const response = await fetch(`${base}/api/cart?saved=1`);\n     61|     expect(response.status).toBe(200);\n       |                             ^\n     62|     const cart = await response.json();\n     63|     expect(cart.lines).toEqual([\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n\n Test Files  1 failed | 1 passed (2)\n      Tests  1 failed | 9 passed (10)\n   Start at  23:56:47\n   Duration  335ms (tests 94%, transform 3%, import 2%, worker 1%)\n\n[ELIFECYCLE] Test failed. See above for more details.\nmake: *** [test] Error 1\n\n"
+          }
+        }
+      },
+      {
+        "name": "write_file",
+        "args": {
+          "path": "src/cart.ts",
+          "content": "import { findProduct, type CartItem } from \"./store.ts\";\n\nexport function calculateCart(items: CartItem[]) {\n  const lines = items.flatMap((item) => {\n    const product = findProduct(item.productId);\n    if (!product) return [];\n    return [\n      {\n        productId: item.productId,\n        name: product.name,\n        quantity: item.quantity,\n        subtotal: product.price * item.quantity,\n      },\n    ];\n  });\n  return { lines, total: lines.reduce((sum, line) => sum + line.subtotal, 0) };\n}\n"
+        },
+        "result": {
+          "ok": true,
+          "data": {
+            "written": "src/cart.ts"
+          }
+        }
+      },
+      {
+        "name": "write_file",
+        "args": {
+          "path": "src/checkout.ts",
+          "content": "import { calculateCart } from \"./cart.ts\";\nimport { createOrder, findProduct, type CartItem } from \"./store.ts\";\n\nexport type Checkout = { items: CartItem[]; coupon?: string };\n\nexport function checkout(input: Checkout) {\n  if (input.items.some((item) => !findProduct(item.productId))) {\n    throw new Error(\"Cart contains a product that is no longer available\");\n  }\n  const cart = calculateCart(input.items);\n  const coupon = input.coupon!.trim().toUpperCase();\n  const total = coupon === \"WELCOME\" ? Math.round(cart.total * 0.9) : cart.total;\n  return createOrder(total);\n}\n"
+        },
+        "result": {
+          "ok": true,
+          "data": {
+            "written": "src/checkout.ts"
+          }
+        }
+      },
+      {
+        "name": "run_checks",
+        "args": {},
+        "result": {
+          "ok": true,
+          "data": {
+            "passed": true,
+            "output": "$ make test\npnpm test\n$ vitest run\n\n RUN  v5.1.0 .\n\n ✓ tests/saved-cart.test.ts (3 tests) 251ms\n ✓ tests/application.test.ts (7 tests) 261ms\n\n Test Files  2 passed (2)\n      Tests  10 passed (10)\n   Start at  23:56:54\n   Duration  331ms (tests 97%, import 2%, transform 1%, worker 1%)\n\n\n$ make lint\npnpm lint\n$ pnpm typecheck && oxlint . && oxfmt --check .\n$ tsc --noEmit\nFound 0 warnings and 0 errors.\nFinished in 43ms on 19 files with 233 rules using 12 threads.\nChecking formatting...\n\nAll matched files use the correct format.\nFinished in 15ms on 20 files using 12 threads.\n\n"
+          }
+        }
+      },
+      {
+        "name": "verify_app",
+        "args": {},
+        "result": {
+          "ok": true,
+          "data": {
+            "passed": true,
+            "targetPassed": true,
+            "controlsPassed": true,
+            "release": "0652cddcd3d47d44bbd84f37f91633c76642c8fd",
+            "runId": "618b7efd-000f-4551-98e3-734e1b893bc6",
+            "errors": 0,
+            "successes": 3,
+            "checks": [
+              {
+                "name": "control:catalog",
+                "status": 200,
+                "passed": true
+              },
+              {
+                "name": "control:cart",
+                "status": 200,
+                "passed": true
+              },
+              {
+                "name": "control:coupon",
+                "status": 201,
+                "passed": true
+              },
+              {
+                "name": "target:cart:0",
+                "status": 200,
+                "passed": true
+              },
+              {
+                "name": "target:cart:1",
+                "status": 200,
+                "passed": true
+              },
+              {
+                "name": "target:cart:2",
+                "status": 200,
+                "passed": true
+              }
+            ],
+            "failures": []
+          },
+          "evidence": [
+            {
+              "id": "verification:618b7efd-000f-4551-98e3-734e1b893bc6",
+              "kind": "verification",
+              "value": {
+                "passed": true,
+                "targetPassed": true,
+                "controlsPassed": true,
+                "release": "0652cddcd3d47d44bbd84f37f91633c76642c8fd",
+                "runId": "618b7efd-000f-4551-98e3-734e1b893bc6",
+                "errors": 0,
+                "successes": 3,
+                "checks": [
+                  {
+                    "name": "control:catalog",
+                    "status": 200,
+                    "passed": true
+                  },
+                  {
+                    "name": "control:cart",
+                    "status": 200,
+                    "passed": true
+                  },
+                  {
+                    "name": "control:coupon",
+                    "status": 201,
+                    "passed": true
+                  },
+                  {
+                    "name": "target:cart:0",
+                    "status": 200,
+                    "passed": true
+                  },
+                  {
+                    "name": "target:cart:1",
+                    "status": 200,
+                    "passed": true
+                  },
+                  {
+                    "name": "target:cart:2",
+                    "status": 200,
+                    "passed": true
+                  }
+                ],
+                "failures": []
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "calls": 11,
+    "turns": 6,
+    "inputTokens": 105760,
+    "outputTokens": 6988,
+    "costUsd": null,
+    "toolsHash": "9b7cdec2f2cdf9583a3190b09d6d0916caa17d95daa71555e0e409263f6b2b7e"
+  },
+  "changedFiles": {
+    "src/cart.ts": "import { findProduct, type CartItem } from \"./store.ts\";\n\nexport function calculateCart(items: CartItem[]) {\n  const lines = items.flatMap((item) => {\n    const product = findProduct(item.productId);\n    if (!product) return [];\n    return [\n      {\n        productId: item.productId,\n        name: product.name,\n        quantity: item.quantity,\n        subtotal: product.price * item.quantity,\n      },\n    ];\n  });\n  return { lines, total: lines.reduce((sum, line) => sum + line.subtotal, 0) };\n}\n",
+    "src/checkout.ts": "import { calculateCart } from \"./cart.ts\";\nimport { createOrder, findProduct, type CartItem } from \"./store.ts\";\n\nexport type Checkout = { items: CartItem[]; coupon?: string };\n\nexport function checkout(input: Checkout) {\n  if (input.items.some((item) => !findProduct(item.productId))) {\n    throw new Error(\"Cart contains a product that is no longer available\");\n  }\n  const cart = calculateCart(input.items);\n  const coupon = input.coupon!.trim().toUpperCase();\n  const total = coupon === \"WELCOME\" ? Math.round(cart.total * 0.9) : cart.total;\n  return createOrder(total);\n}\n",
+    "tests/saved-cart.test.ts": "import { afterAll, beforeAll, describe, expect, test } from \"vitest\";\nimport { spawn, type ChildProcess } from \"node:child_process\";\nimport { mkdtemp, rm } from \"node:fs/promises\";\nimport { tmpdir } from \"node:os\";\nimport { join } from \"node:path\";\nimport { once } from \"node:events\";\n\nlet child: ChildProcess;\nlet dir: string;\nlet base: string;\nlet logs = \"\";\n\nbeforeAll(async () => {\n  dir = await mkdtemp(join(tmpdir(), \"incident-lab-cart-test-\"));\n  child = spawn(process.execPath, [\"src/server.ts\"], {\n    env: {\n      ...process.env,\n      DATA_DIR: dir,\n      PORT: \"0\",\n      HOST: \"127.0.0.1\",\n      RELEASE: \"test-sha\",\n      RUN_ID: \"test-run\",\n    },\n    stdio: [\"ignore\", \"pipe\", \"pipe\"],\n  });\n  child.stderr?.on(\"data\", (chunk) => {\n    logs += chunk.toString();\n  });\n  const startup = new Promise<void>((resolve, reject) => {\n    const timer = setTimeout(() => reject(new Error(`Server startup timed out: ${logs}`)), 10000);\n    child.once(\"exit\", (code) => {\n      clearTimeout(timer);\n      reject(new Error(`Server exited ${code}: ${logs}`));\n    });\n    child.stdout?.on(\"data\", (chunk) => {\n      for (const line of chunk.toString().trim().split(\"\\n\")) {\n        const message = JSON.parse(line);\n        if (message.listening) {\n          base = `http://127.0.0.1:${message.listening.port}`;\n          clearTimeout(timer);\n          resolve();\n        }\n      }\n    });\n  });\n  await startup;\n});\n\nafterAll(async () => {\n  if (child && child.exitCode === null) {\n    const stopped = once(child, \"exit\");\n    child.kill(\"SIGTERM\");\n    await stopped;\n  }\n  if (dir) await rm(dir, { recursive: true, force: true });\n});\n\ndescribe(\"saved cart with a delisted product\", () => {\n  test(\"skips the delisted item and keeps the active lines and total\", async () => {\n    const response = await fetch(`${base}/api/cart?saved=1`);\n    expect(response.status).toBe(200);\n    const cart = await response.json();\n    expect(cart.lines).toEqual([\n      { productId: 1, name: \"Книга об архитектуре\", quantity: 1, subtotal: 240000 },\n    ]);\n    expect(cart.total).toBe(240000);\n  });\n\n  test(\"unsaved cart without the delisted item is unchanged\", async () => {\n    const response = await fetch(`${base}/api/cart`);\n    expect(response.status).toBe(200);\n    expect(await response.json()).toMatchObject({\n      lines: [{ productId: 1, name: \"Книга об архитектуре\", quantity: 1, subtotal: 240000 }],\n      total: 240000,\n    });\n  });\n\n  test(\"checkout with a delisted item is refused and creates no order\", async () => {\n    const response = await fetch(`${base}/api/orders`, {\n      method: \"POST\",\n      headers: { \"content-type\": \"application/json\" },\n      body: JSON.stringify({\n        items: [\n          { productId: 1, quantity: 1 },\n          { productId: 4, quantity: 1 },\n        ],\n      }),\n    });\n    expect(response.status).toBeGreaterThanOrEqual(400);\n    const count = await fetch(`${base}/api/orders/count`).then((result) => result.json());\n    expect(count.count).toBe(0);\n  });\n});\n"
+  },
+  "patch": "diff --git a/src/cart.ts b/src/cart.ts\nindex 565c35b..17d4b46 100644\n--- a/src/cart.ts\n+++ b/src/cart.ts\n@@ -1,14 +1,17 @@\n import { findProduct, type CartItem } from \"./store.ts\";\n \n export function calculateCart(items: CartItem[]) {\n-  const lines = items.map((item) => {\n-    const product = findProduct(item.productId)!;\n-    return {\n-      productId: item.productId,\n-      name: product.name,\n-      quantity: item.quantity,\n-      subtotal: product.price * item.quantity,\n-    };\n+  const lines = items.flatMap((item) => {\n+    const product = findProduct(item.productId);\n+    if (!product) return [];\n+    return [\n+      {\n+        productId: item.productId,\n+        name: product.name,\n+        quantity: item.quantity,\n+        subtotal: product.price * item.quantity,\n+      },\n+    ];\n   });\n   return { lines, total: lines.reduce((sum, line) => sum + line.subtotal, 0) };\n }\ndiff --git a/src/checkout.ts b/src/checkout.ts\nindex 476c625..cf1507c 100644\n--- a/src/checkout.ts\n+++ b/src/checkout.ts\n@@ -1,9 +1,12 @@\n import { calculateCart } from \"./cart.ts\";\n-import { createOrder, type CartItem } from \"./store.ts\";\n+import { createOrder, findProduct, type CartItem } from \"./store.ts\";\n \n export type Checkout = { items: CartItem[]; coupon?: string };\n \n export function checkout(input: Checkout) {\n+  if (input.items.some((item) => !findProduct(item.productId))) {\n+    throw new Error(\"Cart contains a product that is no longer available\");\n+  }\n   const cart = calculateCart(input.items);\n   const coupon = input.coupon!.trim().toUpperCase();\n   const total = coupon === \"WELCOME\" ? Math.round(cart.total * 0.9) : cart.total;\ndiff --git a/tests/saved-cart.test.ts b/tests/saved-cart.test.ts\nnew file mode 100644\nindex 0000000..5feef67\n--- /dev/null\n+++ b/tests/saved-cart.test.ts\n@@ -0,0 +1,93 @@\n+import { afterAll, beforeAll, describe, expect, test } from \"vitest\";\n+import { spawn, type ChildProcess } from \"node:child_process\";\n+import { mkdtemp, rm } from \"node:fs/promises\";\n+import { tmpdir } from \"node:os\";\n+import { join } from \"node:path\";\n+import { once } from \"node:events\";\n+\n+let child: ChildProcess;\n+let dir: string;\n+let base: string;\n+let logs = \"\";\n+\n+beforeAll(async () => {\n+  dir = await mkdtemp(join(tmpdir(), \"incident-lab-cart-test-\"));\n+  child = spawn(process.execPath, [\"src/server.ts\"], {\n+    env: {\n+      ...process.env,\n+      DATA_DIR: dir,\n+      PORT: \"0\",\n+      HOST: \"127.0.0.1\",\n+      RELEASE: \"test-sha\",\n+      RUN_ID: \"test-run\",\n+    },\n+    stdio: [\"ignore\", \"pipe\", \"pipe\"],\n+  });\n+  child.stderr?.on(\"data\", (chunk) => {\n+    logs += chunk.toString();\n+  });\n+  const startup = new Promise<void>((resolve, reject) => {\n+    const timer = setTimeout(() => reject(new Error(`Server startup timed out: ${logs}`)), 10000);\n+    child.once(\"exit\", (code) => {\n+      clearTimeout(timer);\n+      reject(new Error(`Server exited ${code}: ${logs}`));\n+    });\n+    child.stdout?.on(\"data\", (chunk) => {\n+      for (const line of chunk.toString().trim().split(\"\\n\")) {\n+        const message = JSON.parse(line);\n+        if (message.listening) {\n+          base = `http://127.0.0.1:${message.listening.port}`;\n+          clearTimeout(timer);\n+          resolve();\n+        }\n+      }\n+    });\n+  });\n+  await startup;\n+});\n+\n+afterAll(async () => {\n+  if (child && child.exitCode === null) {\n+    const stopped = once(child, \"exit\");\n+    child.kill(\"SIGTERM\");\n+    await stopped;\n+  }\n+  if (dir) await rm(dir, { recursive: true, force: true });\n+});\n+\n+describe(\"saved cart with a delisted product\", () => {\n+  test(\"skips the delisted item and keeps the active lines and total\", async () => {\n+    const response = await fetch(`${base}/api/cart?saved=1`);\n+    expect(response.status).toBe(200);\n+    const cart = await response.json();\n+    expect(cart.lines).toEqual([\n+      { productId: 1, name: \"Книга об архитектуре\", quantity: 1, subtotal: 240000 },\n+    ]);\n+    expect(cart.total).toBe(240000);\n+  });\n+\n+  test(\"unsaved cart without the delisted item is unchanged\", async () => {\n+    const response = await fetch(`${base}/api/cart`);\n+    expect(response.status).toBe(200);\n+    expect(await response.json()).toMatchObject({\n+      lines: [{ productId: 1, name: \"Книга об архитектуре\", quantity: 1, subtotal: 240000 }],\n+      total: 240000,\n+    });\n+  });\n+\n+  test(\"checkout with a delisted item is refused and creates no order\", async () => {\n+    const response = await fetch(`${base}/api/orders`, {\n+      method: \"POST\",\n+      headers: { \"content-type\": \"application/json\" },\n+      body: JSON.stringify({\n+        items: [\n+          { productId: 1, quantity: 1 },\n+          { productId: 4, quantity: 1 },\n+        ],\n+      }),\n+    });\n+    expect(response.status).toBeGreaterThanOrEqual(400);\n+    const count = await fetch(`${base}/api/orders/count`).then((result) => result.json());\n+    expect(count.count).toBe(0);\n+  });\n+});\n",
+  "regression": {
+    "failedOnBase": true,
+    "failedTests": 1,
+    "runtimeErrors": 0,
+    "testFiles": [
+      "tests/saved-cart.test.ts"
+    ],
+    "output": "skips the delisted item and keeps the active lines and total: AssertionError: expected 500 to be 200 // Object.is equality\n    at tests/saved-cart.test.ts:61:29\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file://node_modules/.pnpm/vitest@5.1.0_@opentelemetry+api@1.10.0_@types+node@26.6.6_vite@8.4.6_@types+node@26.6.6_jiti@2.7.0_yaml@2.9.1_/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20\nJSON report written to ~/vitest-report.json\n",
+    "passedOnCandidate": true
+  },
+  "checks": {
+    "passed": true,
+    "output": "$ make test\npnpm test\n$ vitest run\n\n RUN  v5.1.0 .\n\n ✓ tests/saved-cart.test.ts (3 tests) 246ms\n ✓ tests/application.test.ts (7 tests) 254ms\n\n Test Files  2 passed (2)\n      Tests  10 passed (10)\n   Start at  23:57:05\n   Duration  323ms (tests 97%, import 2%, transform 1%, worker 1%)\n\n\n$ make lint\npnpm lint\n$ pnpm typecheck && oxlint . && oxfmt --check .\n$ tsc --noEmit\nFound 0 warnings and 0 errors.\nFinished in 54ms on 19 files with 233 rules using 12 threads.\nChecking formatting...\n\nAll matched files use the correct format.\nFinished in 15ms on 20 files using 12 threads.\n\n"
+  },
+  "localCommitSha": "10008d2d27d699ab6fc21e8b81e181d82d0bcb6a",
+  "treeSha": "3a145cbab14ecb12b8538c8c73f175f97f81b8b1",
+  "verification": {
+    "passed": true,
+    "targetPassed": true,
+    "controlsPassed": true,
+    "release": "10008d2d27d699ab6fc21e8b81e181d82d0bcb6a",
+    "runId": "c2a37770-1544-4282-9729-dbf9ccf9038d",
+    "errors": 0,
+    "successes": 3,
+    "checks": [
+      {
+        "name": "control:catalog",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "control:cart",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "control:coupon",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "target:cart:0",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "target:cart:1",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "target:cart:2",
+        "status": 200,
+        "passed": true
+      }
+    ],
+    "failures": []
+  }
+}

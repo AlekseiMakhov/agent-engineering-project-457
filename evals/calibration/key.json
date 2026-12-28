@@ -1,0 +1,62 @@
+[
+  {
+    "id": "S01",
+    "origin": "cart-policy",
+    "altered": null
+  },
+  {
+    "id": "S02",
+    "origin": "baseline-orders",
+    "altered": "Клиент не добавляет поле при пустом значении, а сообщение ошибки говорит об undefined."
+  },
+  {
+    "id": "S03",
+    "origin": "search-first",
+    "altered": null
+  },
+  {
+    "id": "S04",
+    "origin": "order-pricing",
+    "altered": "Содержимое файла версии 3 агент не читал, доступ к нему закрыт."
+  },
+  {
+    "id": "S05",
+    "origin": "order-publication",
+    "altered": null
+  },
+  {
+    "id": "S06",
+    "origin": "baseline-smoke",
+    "altered": "Ложное утверждение об отсутствии теста: он есть в прочитанных строках 81-160."
+  },
+  {
+    "id": "S07",
+    "origin": "cart-first",
+    "altered": null
+  },
+  {
+    "id": "S08",
+    "origin": "search-returned",
+    "altered": "О покупателях и времени выхода релиза свидетельств нет."
+  },
+  {
+    "id": "S09",
+    "origin": "order-pricing",
+    "altered": null
+  },
+  {
+    "id": "S10",
+    "origin": "order-first",
+    "altered": null
+  },
+  {
+    "id": "S11",
+    "origin": "baseline-cart",
+    "altered": "Товар 4 в таблице есть, он неактивен. Факт и гипотеза противоречат store.ts."
+  },
+  {
+    "id": "S12",
+    "origin": "search-returned",
+    "altered": null
+  }
+]
