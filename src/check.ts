@@ -8,6 +8,7 @@ import {
   incidentKey as keyOf,
 } from "./domain.ts";
 import { calibrate, calibrationSchema } from "./evals/calibrate.ts";
+import { compare, compareSchema } from "./evals/compare.ts";
 import { grade, gradeLabelSchema } from "./evals/grade.ts";
 import { judge } from "./evals/judge.ts";
 import { runSuite } from "./evals/suite.ts";
@@ -118,6 +119,13 @@ const operations = new Map<unknown, Operation>([
     },
   ],
   ["suite", (body, env) => runSuite(body, env)],
+  [
+    "compare",
+    async (body) => {
+      const { left, right } = compareSchema.parse(body);
+      return compare(left, right);
+    },
+  ],
   [
     "judge",
     async (body, env) => {

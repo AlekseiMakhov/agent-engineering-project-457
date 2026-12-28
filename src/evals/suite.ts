@@ -55,7 +55,10 @@ export type SuiteRow = {
   purpose: "quality" | "control";
   startedAt: string;
   durationMs: number;
-  /** Исходный SHA приложения, с которого начата попытка. */
+  /**
+   * Ревизия приложения, с которой начата попытка. У комплекта files это релиз события: SHA его
+   * копии зависит от времени создания и в run.baseSha каждый раз новый.
+   */
   applicationSha: string | null;
   modelCalls: number | null;
   inputTokens: number | null;
@@ -117,6 +120,12 @@ function spending(run: SuiteRow["run"], known: boolean) {
   };
 }
 
+function revisionOf({ input }: SuiteCase, run: SuiteRow["run"]): string | null {
+  const { repository, event } = input;
+  const known = "files" in repository ? (repository.ref ?? event.release) : run.baseSha;
+  return known ?? null;
+}
+
 /** Одна попытка: своя копия, база, цикл модели и каталог. Разметка агенту не передаётся. */
 async function attempt(item: SuiteCase, directory: string, env: Environment) {
   const startedAt = new Date().toISOString();
@@ -158,7 +167,7 @@ async function attempt(item: SuiteCase, directory: string, env: Environment) {
   return {
     startedAt,
     durationMs,
-    applicationSha: run.baseSha ?? null,
+    applicationSha: revisionOf(item, run),
     ...spending(run, finished),
     asExpected: label.expectedStop === undefined ? null : label.expectedStop === run.stop,
     run,

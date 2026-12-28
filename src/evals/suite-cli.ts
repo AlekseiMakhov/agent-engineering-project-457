@@ -7,8 +7,6 @@ import { applicationIsBuilt, loadCases, loadLabels, runInput } from "./corpus.ts
 import { summarize } from "./suite-report.ts";
 import { runSuite } from "./suite.ts";
 
-/** Запуск корпуса. Отложенная часть здесь недоступна, она нужна только для итоговой проверки. */
-const SPLIT = "dev";
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
@@ -18,8 +16,13 @@ const { values, positionals } = parseArgs({
     "max-model-calls": { type: "string" },
     "max-minutes": { type: "string" },
     concurrency: { type: "string", default: "3" },
+    /** Только quality, для сравнения версий. */
+    quality: { type: "boolean", default: false },
+    /** Отложенная часть: один раз, на уже выбранной версии. */
+    final: { type: "boolean", default: false },
   },
 });
+const SPLIT = values.final ? "holdout" : "dev";
 const number = (value: string | undefined) => (value === undefined ? undefined : Number(value));
 
 exitOnSignals();
@@ -34,6 +37,7 @@ try {
   const labels = new Map(loadLabels(SPLIT).map((label) => [label.id, label]));
   const cases = all
     .filter((item) => positionals.length === 0 || positionals.includes(item.id))
+    .filter((item) => !values.quality || item.purpose === "quality")
     .map((item) => {
       const { expected, requiredEventId, requiredPaths, behavior, expectedStop } = labels.get(
         item.id,

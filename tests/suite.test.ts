@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, test } from "node:test";
+import { setTimeout as sleep } from "node:timers/promises";
 import { check } from "../src/check.ts";
+import type { Comparison } from "../src/evals/compare.ts";
 import { readRun } from "../src/evals/samples.ts";
 import { describeSuite, summarize, totalOf } from "../src/evals/suite-report.ts";
 import type { SuiteResult, SuiteRow, SuiteState } from "../src/evals/suite.ts";
@@ -62,7 +64,12 @@ describe("раннер", { concurrency: 3 }, () => {
       assert.equal(run.publication, undefined);
       assert.ok(!JSON.stringify(run).includes(secret));
     }
-    assert.equal(first!.baseSha, second!.baseSha);
+    // SHA копии из files зависит от времени, поэтому сравниваются ревизия и содержимое.
+    const revision = makeEvent().release;
+    assert.deepEqual(
+      result.rows.map((row) => row.applicationSha),
+      [revision, revision],
+    );
     assert.equal(first!.treeSha, second!.treeSha);
     assert.notEqual(first!.baseline?.runId, second!.baseline?.runId);
     assert.equal(first!.investigation?.turns, second!.investigation?.turns);
@@ -86,6 +93,29 @@ describe("раннер", { concurrency: 3 }, () => {
       "grade.json",
       "run.json",
     ]);
+  });
+
+  test("отчёты одного корпуса из files сравниваются, хотя их копии созданы в разное время", async (t) => {
+    const env = makeEnvironment(t);
+    const input = {
+      repository: { files: applicationFiles },
+      event: makeEvent(),
+      model: { provider: "scripted", replies: [{ calls: [readEvent] }] },
+      config: { maxTurns: 1 },
+    };
+    const run = async () => {
+      const cases = [{ id: "one", input, label }];
+      const result = (await check({ operation: "suite", cases }, env)) as SuiteResult;
+      // Живой режим подставлен, чтобы проверить именно сравнение пар.
+      for (const row of result.rows) row.run.mode = "live";
+      return result;
+    };
+    const left = await run();
+    await sleep(1_100);
+    const right = await run();
+    assert.notEqual(left.rows[0]!.run.baseSha, right.rows[0]!.run.baseSha);
+    const reply = (await check({ operation: "compare", left, right }, env)) as Comparison;
+    assert.deepEqual([reply.count, reply.wins, reply.left.unfinished], [1, 0, 1]);
   });
 
   test("бюджет попыток оставляет читаемый частичный отчёт", async (t) => {
