@@ -148,8 +148,16 @@ const identity = {
   GIT_COMMITTER_EMAIL: EMAIL,
 };
 
+/** Время входит в SHA коммита. С постоянным временем одинаковые файлы дают один исходный SHA. */
+const BASE_TIME = "2026-01-01T00:00:00Z";
+const baseDates = { GIT_AUTHOR_DATE: BASE_TIME, GIT_COMMITTER_DATE: BASE_TIME };
+
 /** Git получает только PATH: ключи модели, токен и личные настройки ему не видны. */
-async function gitOutput(cwd: string, ...args: string[]): Promise<string> {
+async function runGit(
+  cwd: string,
+  args: string[],
+  dates: Partial<typeof baseDates> = {},
+): Promise<string> {
   // Код приложения мог изменить .git/config, поэтому запускаемые Git программы отключены.
   const safe = ["-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false"];
   const { stdout } = await run("git", [...safe, ...args], {
@@ -160,6 +168,7 @@ async function gitOutput(cwd: string, ...args: string[]): Promise<string> {
       PATH: process.env.PATH,
       // Без автора Git ищет имя компьютера в сети и без неё ждёт пять секунд.
       ...identity,
+      ...dates,
       GIT_CONFIG_GLOBAL: "/dev/null",
       GIT_CONFIG_NOSYSTEM: "1",
       GIT_TERMINAL_PROMPT: "0",
@@ -169,6 +178,7 @@ async function gitOutput(cwd: string, ...args: string[]): Promise<string> {
   return stdout;
 }
 
+const gitOutput = (cwd: string, ...args: string[]) => runGit(cwd, args);
 const git = async (cwd: string, ...args: string[]) => (await gitOutput(cwd, ...args)).trim();
 
 function assertFilePath(path: string): void {
@@ -203,7 +213,7 @@ async function fromFiles(root: string, files: Record<string, string>): Promise<v
   }
   await git(root, "init", "--quiet", "--initial-branch=main");
   await git(root, "add", "--all", "--force");
-  await git(root, "commit", "--quiet", "--allow-empty", "--message=Base");
+  await runGit(root, ["commit", "--quiet", "--allow-empty", "--message=Base"], baseDates);
 }
 
 async function fromUrl(root: string, url: string, ref: string | undefined): Promise<void> {

@@ -56,8 +56,8 @@ export type SuiteRow = {
   startedAt: string;
   durationMs: number;
   /**
-   * Ревизия приложения, с которой начата попытка. У комплекта files это релиз события: SHA его
-   * копии зависит от времени создания и в run.baseSha каждый раз новый.
+   * Ревизия приложения, с которой начата попытка. У комплекта files это релиз события, а SHA
+   * его локальной копии записан в run.baseSha.
    */
   applicationSha: string | null;
   modelCalls: number | null;

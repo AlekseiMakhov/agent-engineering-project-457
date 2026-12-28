@@ -64,7 +64,8 @@ describe("раннер", { concurrency: 3 }, () => {
       assert.equal(run.publication, undefined);
       assert.ok(!JSON.stringify(run).includes(secret));
     }
-    // SHA копии из files зависит от времени, поэтому сравниваются ревизия и содержимое.
+    assert.equal(first!.baseSha, second!.baseSha);
+    assert.deepEqual(first!.changedFiles, second!.changedFiles);
     const revision = makeEvent().release;
     assert.deepEqual(
       result.rows.map((row) => row.applicationSha),
@@ -95,7 +96,7 @@ describe("раннер", { concurrency: 3 }, () => {
     ]);
   });
 
-  test("отчёты одного корпуса из files сравниваются, хотя их копии созданы в разное время", async (t) => {
+  test("копии из files, созданные в разное время, имеют один исходный SHA и сравниваются", async (t) => {
     const env = makeEnvironment(t);
     const input = {
       repository: { files: applicationFiles },
@@ -113,7 +114,8 @@ describe("раннер", { concurrency: 3 }, () => {
     const left = await run();
     await sleep(1_100);
     const right = await run();
-    assert.notEqual(left.rows[0]!.run.baseSha, right.rows[0]!.run.baseSha);
+    assert.match(left.rows[0]!.run.baseSha!, /^[\da-f]{40}$/);
+    assert.equal(left.rows[0]!.run.baseSha, right.rows[0]!.run.baseSha);
     const reply = (await check({ operation: "compare", left, right }, env)) as Comparison;
     assert.deepEqual([reply.count, reply.wins, reply.left.unfinished], [1, 0, 1]);
   });
