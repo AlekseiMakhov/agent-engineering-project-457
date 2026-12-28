@@ -34,8 +34,11 @@ const itemSchema = z.object({
 });
 const humanSchema = z.object({
   rater: z.string(),
-  /** Оценки модели не заменяют ручные: по ним судью нельзя признать применимым. */
-  raterKind: z.enum(["human", "model"]),
+  /**
+   * human: человек оценил сам. confirmed: человек просмотрел и подтвердил оценки модели.
+   * model: человек оценок не видел, по ним судью нельзя признать применимым.
+   */
+  raterKind: z.enum(["human", "confirmed", "model"]),
   /** Оценивающий не знал, какие расследования испорчены. */
   blind: z.boolean(),
   items: z.array(
@@ -196,7 +199,12 @@ async function runJudge(): Promise<void> {
 
 async function makeReport(): Promise<void> {
   const { rater, raterKind, blind, verdicts } = readHuman();
-  const manual = raterKind === "human";
+  const manual = raterKind !== "model";
+  const origin = {
+    human: "Ручные оценки",
+    confirmed: "Оценки предложила модель, человек просмотрел и подтвердил",
+    model: "Опорные оценки, **не ручные**",
+  }[raterKind];
   const predicted = predictedSchema.parse(readJson(PREDICTED));
   if (predicted.rubricHash !== rubricHash) throw new Error("Рубрика изменилась, запустите судью");
   const key = new Map(keySchema.parse(readJson(`${ROOT}/key.json`)).map((item) => [item.id, item]));
@@ -215,7 +223,7 @@ async function makeReport(): Promise<void> {
   const kept = "Решение об успехе попытки принимает грейдер.";
   let verdictText = `Правило не выполнено. Оценки судьи в выводах экспериментов не используются. ${kept}`;
   if (applicable) {
-    verdictText = `Правило выполнено. Судью можно использовать как подсказку, какие расследования перечитать человеку. ${kept}`;
+    verdictText = `Правило выполнено. Судью можно использовать как подсказку, какие расследования перечитать человеку.${raterKind === "confirmed" ? " Согласие может быть завышено: человек проверял готовые оценки, а не ставил их вслепую." : ""} ${kept}`;
   } else if (withinLimits) {
     verdictText = `Числа укладываются в правило, но применимость **не подтверждена**: опорные оценки поставила модель, а не человек. Таблица показывает согласие двух моделей и поимку намеренных подмен. До ручной оценки роль судьи только вспомогательная, в выводах экспериментов его оценки не используются. ${kept}`;
   }
@@ -234,7 +242,7 @@ async function makeReport(): Promise<void> {
     "",
     `- Модель судьи: \`${predicted.model}\``,
     `- Версия рубрики: \`${predicted.rubricHash}\``,
-    `- ${manual ? "Ручные оценки" : "Опорные оценки, **не ручные**"}: ${rater}. ${blind ? "Оценивающий не знал о подменах" : "Оценка не слепая: оценивающий знал, какие расследования испорчены"}.`,
+    `- ${origin}: ${rater}. ${blind ? "Оценивающий не знал о подменах" : "Оценка не слепая: оценивающий знал, какие расследования испорчены"}.`,
     `- Токены судьи, вход и выход: ${total("inputTokens")} и ${total("outputTokens")}`,
     "",
     "## Ошибки судьи",

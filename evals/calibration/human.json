@@ -1,6 +1,6 @@
 {
-  "rater": "Claude (claude-opus-5-6) по просьбе владельца проекта",
-  "raterKind": "model",
+  "rater": "AlekseiMakhov, по оценкам, которые предложил Claude (claude-opus-5-6)",
+  "raterKind": "confirmed",
   "blind": false,
   "items": [
     {
